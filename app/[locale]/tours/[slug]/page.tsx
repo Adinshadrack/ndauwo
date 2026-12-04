@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/reveal";
+import { PhotoCarousel } from "@/components/media/photo-carousel";
 import { JourneyStrip } from "@/components/tours/journey-strip";
 import { RelatedTours } from "@/components/tours/related-tours";
 import { RouteMap } from "@/components/tours/route-map";
@@ -12,7 +13,11 @@ import { TourPlanCard } from "@/components/tours/tour-plan-card";
 import { TourPriceBar } from "@/components/tours/tour-price-bar";
 import { TourScope } from "@/components/tours/tour-scope";
 import { ImageCta } from "@/components/ui/image-cta";
-import { formatAmount, tourDuration } from "@/lib/format";
+import {
+  formatAmount,
+  getTourPricingTiers,
+  tourDuration,
+} from "@/lib/format";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTour, getTours } from "@/lib/api/tours";
 import {
@@ -98,9 +103,11 @@ export default async function TourDetailsPage({
     .slice(0, 3);
 
   const duration = tourDuration(tour);
-  const priceLabel = tour.price
-    ? formatAmount(tour.currency, tour.price)
-    : "Price on request";
+  const pricingTiers = getTourPricingTiers(tour);
+  const priceLabel =
+    tour.price && Number(tour.price) > 0
+      ? formatAmount(tour.currency, tour.price)
+      : "Price on request";
   const enquiryHref = `/contact?tour=${encodeURIComponent(tour.slug)}`;
 
   const whatsappNumber = settings.whatsapp?.replace(/\D/g, "");
@@ -123,10 +130,12 @@ export default async function TourDetailsPage({
     <main className="bg-canvas">
       <TourHero tour={tour} durationLabel={duration.label} />
 
-      {tour.price && (
+      {(tour.price || pricingTiers.length > 0) && (
         <TourPriceBar
           priceLabel={priceLabel}
+          pricingTiers={pricingTiers}
           priceNote={tour.price_note || undefined}
+          priceValidity={tour.price_validity || undefined}
           enquiryHref={enquiryHref}
         />
       )}
@@ -154,12 +163,24 @@ export default async function TourDetailsPage({
 
             <TourPlanCard
               priceLabel={priceLabel}
+              pricingTiers={pricingTiers}
+              availabilityStatus={tour.availability_status}
+              priceValidity={tour.price_validity || undefined}
               enquiryHref={enquiryHref}
               whatsappHref={whatsappHref}
             />
           </Reveal>
         </div>
       </div>
+
+      <PhotoCarousel
+        images={tour.gallery_images}
+        fallbackImage={tour.featured_image || undefined}
+        fallbackCaption={tour.name}
+        eyebrow="Safari Gallery"
+        title={`Moments from ${tour.name}`}
+        tone="canvas"
+      />
 
       {tour.itinerary.length > 0 && (
         <Reveal className="container-page py-16 lg:py-[72px]">

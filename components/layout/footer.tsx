@@ -8,6 +8,7 @@ import type { SiteSettings } from "@/types/api";
 
 const exploreLinks = [
   { label: "Safaris", href: "/tours" },
+  { label: "Categories", href: "/categories" },
   { label: "Destinations", href: "/destinations" },
   { label: "Gallery", href: "/gallery" },
   { label: "Travel Journal", href: "/blog" },

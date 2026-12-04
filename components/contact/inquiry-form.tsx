@@ -21,6 +21,7 @@ interface TourOption {
 interface InquiryFormProps {
   tours: TourOption[];
   selectedTourSlug?: string;
+  selectedExperience?: string;
 }
 
 const initialValues: InquiryFormValues = {
@@ -103,16 +104,22 @@ function SelectChevron() {
   );
 }
 
-export function InquiryForm({ tours, selectedTourSlug }: InquiryFormProps) {
-  // A deep link (?tour=slug) seeds the form once, instead of syncing in an effect.
+export function InquiryForm({
+  tours,
+  selectedTourSlug,
+  selectedExperience,
+}: InquiryFormProps) {
+  // A deep link (?tour=slug or ?experience=name) seeds the form once.
   const [values, setValues] = useState<InquiryFormValues>(() => {
     const preselected = selectedTourSlug
       ? tours.find((tour) => tour.slug === selectedTourSlug)
       : undefined;
 
-    return preselected
-      ? { ...initialValues, tour_id: preselected.id }
-      : initialValues;
+    return {
+      ...initialValues,
+      tour_id: preselected ? preselected.id : null,
+      experience: selectedExperience ?? "",
+    };
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -289,6 +296,21 @@ export function InquiryForm({ tours, selectedTourSlug }: InquiryFormProps) {
                 <option value="Budget Safari">Budget Safari</option>
                 <option value="Cultural Experience">Cultural Experience</option>
                 <option value="Beach & Safari">Beach &amp; Safari</option>
+                {selectedExperience &&
+                  ![
+                    "Wildlife Safari",
+                    "Big Five Safari",
+                    "Family Safari",
+                    "Luxury Safari",
+                    "Budget Safari",
+                    "Cultural Experience",
+                    "Beach & Safari",
+                    "Other",
+                  ].includes(selectedExperience) && (
+                    <option value={selectedExperience}>
+                      {selectedExperience}
+                    </option>
+                  )}
                 <option value="Other">Other</option>
               </select>
 

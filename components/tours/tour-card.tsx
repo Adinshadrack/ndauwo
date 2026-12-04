@@ -3,7 +3,12 @@ import { ArrowRight, Clock } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { Pill } from "@/components/ui/pill";
-import { formatAmount, tourDuration } from "@/lib/format";
+import {
+  formatAmount,
+  formatAvailabilityStatus,
+  getTourPricingTiers,
+  tourDuration,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Tour } from "@/types/tour";
 
@@ -14,9 +19,10 @@ interface TourCardProps {
   /**
    * "showcase" carries the destination, a short summary and an action disc for
    * the homepage and related tours; "minimal" is the listing card — photo,
-   * name, duration and price only.
+   * name, duration and pricing tiers.
    */
   variant?: TourCardVariant;
+  showEnquire?: boolean;
 }
 
 function discountInfo(tour: Tour) {
@@ -39,7 +45,11 @@ function discountInfo(tour: Tour) {
   const percentage = computedPercentage ?? storedPercentage;
 
   return percentage
-    ? { original, percentage, discounted: Math.round(original * (1 - percentage / 100)) }
+    ? {
+        original,
+        percentage,
+        discounted: Math.round(original * (1 - percentage / 100)),
+      }
     : null;
 }
 
@@ -58,25 +68,33 @@ function tourEyebrow(tour: Tour) {
   return tour.destination?.name?.trim() || tour.category?.trim() || "Tanzania";
 }
 
-export function TourCard({ tour, variant = "showcase" }: TourCardProps) {
+export function TourCard({
+  tour,
+  variant = "showcase",
+  showEnquire = false,
+}: TourCardProps) {
   const discount = discountInfo(tour);
   const duration = durationLabel(tour);
-  const price = tour.price
-    ? formatAmount(tour.currency, tour.price)
-    : "Price on request";
+  const tiers = getTourPricingTiers(tour);
+  const singlePrice =
+    tour.price && Number(tour.price) > 0
+      ? formatAmount(tour.currency, tour.price)
+      : "Price on request";
+  const showAvailabilityBadge =
+    tour.availability_status && tour.availability_status !== "available";
 
   return (
-    <Link
-      href={`/tours/${tour.slug}`}
+    <article
       className={cn(
         "group flex h-full flex-col overflow-hidden rounded-[20px] border border-ink/8 bg-white",
-        "shadow-card transition-transform duration-300 hover:-translate-y-1",
+        "shadow-card transition-transform duration-300 hover:-translate-y-1"
       )}
     >
-      <div
+      <Link
+        href={`/tours/${tour.slug}`}
         className={cn(
-          "relative shrink-0 overflow-hidden bg-sand",
-          variant === "showcase" ? "aspect-[3/2]" : "aspect-[4/3]",
+          "relative block shrink-0 overflow-hidden bg-sand",
+          variant === "showcase" ? "aspect-[3/2]" : "aspect-[4/3]"
         )}
       >
         {tour.featured_image ? (
@@ -108,29 +126,38 @@ export function TourCard({ tour, variant = "showcase" }: TourCardProps) {
             <span />
           )}
 
-          {discount && (
-            <span className="rounded-full bg-clay px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
-              {discount.percentage}% off
-            </span>
-          )}
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            {showAvailabilityBadge && (
+              <span className="rounded-full bg-forest-900/85 px-2.5 py-1 text-[9.5px] font-bold uppercase leading-none tracking-[0.08em] text-white backdrop-blur-sm">
+                {formatAvailabilityStatus(tour.availability_status)}
+              </span>
+            )}
+            {discount && (
+              <span className="rounded-full bg-clay px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
+                {discount.percentage}% off
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         {variant === "showcase" && (
           <p className="type-badge text-ember">{tourEyebrow(tour)}</p>
         )}
 
-        <h2
-          className={cn(
-            "line-clamp-2 font-extrabold tracking-[-0.025em] text-ink",
-            variant === "showcase"
-              ? "mt-2 text-[1.15rem] leading-[1.25]"
-              : "text-[1.0625rem] leading-snug",
-          )}
-        >
-          {tour.name}
-        </h2>
+        <Link href={`/tours/${tour.slug}`} className="block">
+          <h2
+            className={cn(
+              "line-clamp-2 font-extrabold tracking-[-0.025em] text-ink transition-colors group-hover:text-ember",
+              variant === "showcase"
+                ? "mt-2 text-[1.15rem] leading-[1.25]"
+                : "text-[1.0625rem] leading-snug"
+            )}
+          >
+            {tour.name}
+          </h2>
+        </Link>
 
         {variant === "minimal" && duration && (
           <p className="mt-2 flex items-center gap-1.5 text-[0.75rem] text-ink-muted">
@@ -145,54 +172,111 @@ export function TourCard({ tour, variant = "showcase" }: TourCardProps) {
           </p>
         )}
 
-        <div className="mt-auto pt-5">
-          <div
-            className={cn(
-              "flex items-end justify-between gap-3",
-              variant === "showcase" && "border-t border-ink/10 pt-4",
-            )}
-          >
-            <div className="min-w-0">
-              {discount && (
-                <p className="font-tour text-[10.5px] font-semibold leading-none text-ink-soft line-through">
-                  {formatAmount(tour.currency, discount.original)}
-                </p>
-              )}
-
-              <p
-                className={cn(
-                  "type-price text-ink",
-                  variant === "showcase"
-                    ? "mt-1 text-[1.25rem]"
-                    : "text-[1.1rem]",
-                )}
+        {tour.accommodation_options && tour.accommodation_options.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {tour.accommodation_options.slice(0, 3).map((option) => (
+              <span
+                key={option}
+                className="rounded-full bg-sand-muted px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted"
               >
-                {price}
-              </p>
-
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
-                per person
-              </p>
-            </div>
-
-            {variant === "showcase" ? (
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-forest-900 text-white transition-colors duration-300 group-hover:bg-ember">
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
+                {option}
               </span>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-auto pt-4">
+          {tiers.length > 0 ? (
+            <div className="rounded-xl bg-stone-soft px-3.5 py-3">
+              <div className="flex items-center justify-between gap-2 pb-1.5">
+                <span className="type-badge text-ink-soft">Pricing display</span>
+                <span className="text-[10px] font-medium text-ink-soft">
+                  per person
+                </span>
+              </div>
+
+              <dl className="space-y-1 border-t border-ink/8 pt-2">
+                {tiers.map((tier) => (
+                  <div
+                    key={tier.tier}
+                    className="flex items-baseline justify-between gap-2 text-[0.78125rem]"
+                  >
+                    <dt className="font-semibold text-ink-muted">{tier.tier}:</dt>
+                    <dd className="font-tour font-bold text-ink">
+                      {tier.rangeLabel}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : (
+            <div
+              className={cn(
+                "flex items-end justify-between gap-3",
+                variant === "showcase" && "border-t border-ink/10 pt-4"
+              )}
+            >
+              <div className="min-w-0">
+                {discount && (
+                  <p className="font-tour text-[10.5px] font-semibold leading-none text-ink-soft line-through">
+                    {formatAmount(tour.currency, discount.original)}
+                  </p>
+                )}
+
+                <p
+                  className={cn(
+                    "type-price text-ink",
+                    variant === "showcase"
+                      ? "mt-1 text-[1.25rem]"
+                      : "text-[1.1rem]"
+                  )}
+                >
+                  {singlePrice}
+                </p>
+
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
+                  per person
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-3 flex items-center justify-between gap-3 pt-1">
+            {showEnquire ? (
+              <Link
+                href={`/contact?tour=${encodeURIComponent(tour.slug)}`}
+                className="pill pill-primary h-9 px-4 text-[11.5px]"
+              >
+                Enquire
+              </Link>
             ) : (
+              <Link
+                href={`/tours/${tour.slug}`}
+                className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-forest-900 transition-colors hover:text-ember"
+              >
+                View package
+              </Link>
+            )}
+
+            <Link
+              href={`/tours/${tour.slug}`}
+              aria-label={`View ${tour.name}`}
+              className={cn(
+                "flex h-9 w-9 flex-none items-center justify-center rounded-full transition-colors duration-300",
+                variant === "showcase" || showEnquire
+                  ? "bg-forest-900 text-white hover:bg-ember"
+                  : "bg-sand-muted text-ink hover:bg-ember hover:text-white"
+              )}
+            >
               <ArrowRight
-                className="mb-1 h-4 w-4 flex-none text-ink-soft transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ember"
-                strokeWidth={2}
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                strokeWidth={2.2}
                 aria-hidden="true"
               />
-            )}
+            </Link>
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -2,24 +2,42 @@
 
 import Image from "next/image";
 import { ChevronDown, Compass, MapPin, Star } from "lucide-react";
-import type { Tour, Destination } from "@/types/api";
+import type { Tour, TourCategory, Destination } from "@/types/api";
 import { Link, usePathname } from "@/i18n/navigation";
 interface DesktopNavProps {
   tours: Tour[];
+  categories?: TourCategory[];
   destinations: Destination[];
 }
 
-export function DesktopNav({ tours, destinations }: DesktopNavProps) {
+export function DesktopNav({
+  tours,
+  categories = [],
+  destinations,
+}: DesktopNavProps) {
   const pathname = usePathname();
-  const safariStyles = Array.from(
-    new Set(tours.map((tour) => tour.category.trim()).filter(Boolean))
-  );
+  const safariStyles =
+    categories.length > 0
+      ? categories.map((cat) => ({
+          label: cat.name,
+          href: `/categories/${cat.slug}`,
+        }))
+      : Array.from(
+          new Set(tours.map((tour) => tour.category.trim()).filter(Boolean))
+        ).map((name) => ({
+          label: name,
+          href: `/tours?category=${encodeURIComponent(name)}`,
+        }));
   const regions = Array.from(
     new Set(destinations.map((destination) => destination.region.trim()).filter(Boolean))
   ).slice(0, 5);
   // Helper to format price
-  const formatPrice = (price: string, currency: string) => {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD", maximumFractionDigits: 0 }).format(Number(price));
+  const formatPrice = (price: string | number, currency: string) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: currency || "USD",
+      maximumFractionDigits: 0,
+    }).format(Number(price));
   };
 
   return (
@@ -121,13 +139,21 @@ export function DesktopNav({ tours, destinations }: DesktopNavProps) {
         <Link
           href="/tours"
           className={`flex items-center gap-1 text-[14px] font-semibold transition-colors ${
-            pathname.startsWith("/tours") ? "text-[#0B3D1F]" : "text-[#11110F] hover:text-[#0B3D1F]"
+            pathname.startsWith("/tours") || pathname.startsWith("/categories")
+              ? "text-[#0B3D1F]"
+              : "text-[#11110F] hover:text-[#0B3D1F]"
           }`}
         >
           <span>Safaris</span>
           <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-[#0B3D1F] transition-transform group-hover:rotate-180" />
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-[#F67A05] transition-all duration-300 ${pathname.startsWith("/tours") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span
+          className={`absolute bottom-4 left-0 h-[2px] bg-[#F67A05] transition-all duration-300 ${
+            pathname.startsWith("/tours") || pathname.startsWith("/categories")
+              ? "w-full"
+              : "w-0 group-hover:w-full"
+          }`}
+        />
 
         {/* MEGA MENU DROPDOWN — same viewport anchoring as destinations. */}
         <div className="invisible fixed left-1/2 top-[114px] w-[min(1000px,calc(100vw-2rem))] -translate-x-1/2 pt-2 opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
@@ -143,16 +169,25 @@ export function DesktopNav({ tours, destinations }: DesktopNavProps) {
                   BROWSE ALL SAFARIS
                   <span className="transition-transform group-hover/link:translate-x-1">→</span>
                 </Link>
+                {categories.length > 0 && (
+                  <Link
+                    href="/categories"
+                    className="group/link mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F67A05] hover:text-[#C52A0E]"
+                  >
+                    SAFARI CATEGORIES
+                    <span className="transition-transform group-hover/link:translate-x-1">→</span>
+                  </Link>
+                )}
               </div>
               
               {/* Col 2 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Safari Styles</h4>
+                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Safari Categories</h4>
                 <ul className="space-y-2">
-                  {safariStyles.map(s => (
-                    <li key={s}>
-                      <Link href={`/tours?category=${encodeURIComponent(s)}`} className="flex items-center gap-2 text-[13px] font-medium text-gray-700 hover:text-[#F67A05]">
-                        <Compass className="h-4 w-4 text-[#F67A05]" /> {s}
+                  {safariStyles.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className="flex items-center gap-2 text-[13px] font-medium text-gray-700 hover:text-[#F67A05]">
+                        <Compass className="h-4 w-4 text-[#F67A05]" /> {item.label}
                       </Link>
                     </li>
                   ))}

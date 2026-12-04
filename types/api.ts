@@ -1,8 +1,34 @@
+import type { GalleryImageItem, Tour } from "@/types/tour";
+
 export type {
+  GalleryImageItem,
+  PricingTier,
   Tour,
+  TourCategoryRef,
   TourDestination,
   TourItineraryItem,
 } from "@/types/tour";
+
+export interface TourCategory {
+  id: number;
+  name: string;
+  slug: string;
+  short_description: string;
+  introduction: string;
+  featured_image: string;
+  gallery_images?: GalleryImageItem[];
+  potential_inclusions?: string[];
+  potential_exclusions?: string[];
+  seo_title: string;
+  seo_description: string;
+  order: number;
+  is_featured: boolean;
+  is_published: boolean;
+  tour_count: number;
+  tours?: Tour[];
+  created_at?: string;
+  updated_at?: string;
+}
 
 export interface Destination {
   id: number;
@@ -12,6 +38,7 @@ export interface Destination {
 
   description: string;
   image_url: string;
+  gallery_images?: GalleryImageItem[];
 
   region: string;
 

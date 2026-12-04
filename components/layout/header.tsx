@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { SiteSettings, Tour, Destination } from "@/types/api";
+import type { SiteSettings, Tour, TourCategory, Destination } from "@/types/api";
 
 // Custom Google Icon with official colors
 const GoogleIcon = ({ className }: { className?: string }) => (
@@ -72,10 +72,16 @@ const translationLanguages: LanguageOption[] = [
 interface HeaderProps {
   settings: SiteSettings;
   tours: Tour[];
+  categories?: TourCategory[];
   destinations: Destination[];
 }
 
-export function Header({ settings, tours, destinations }: HeaderProps) {
+export function Header({
+  settings,
+  tours,
+  categories = [],
+  destinations,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { currentLanguage, changeLanguage, languages } = useGoogleTranslate({
@@ -206,7 +212,11 @@ export function Header({ settings, tours, destinations }: HeaderProps) {
             </Link>
 
             {/* Desktop Nav Links (Now handles Mega Menus) */}
-            <DesktopNav tours={tours} destinations={destinations} />
+            <DesktopNav
+              tours={tours}
+              categories={categories}
+              destinations={destinations}
+            />
 
             {/* Right Actions */}
             <div className="hidden items-center gap-5 lg:flex">

@@ -6,6 +6,7 @@ import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTours } from "@/lib/api/tours";
+import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
 import { LocalBusinessSchema } from "@/components/seo/local-business-schema";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -76,9 +77,10 @@ export default async function RootLayout({
 
   setRequestLocale(locale);
 
-  const [settings, tours, destinations] = await Promise.all([
+  const [settings, tours, categories, destinations] = await Promise.all([
     getSiteSettings(),
     getTours(),
+    getCategories(),
     getDestinations(),
   ]);
   const messages = await getMessages();
@@ -90,7 +92,12 @@ export default async function RootLayout({
           <MotionConfig reducedMotion="user">
             <LocalBusinessSchema />
             <ScrollToTop />
-            <Header settings={settings} tours={tours} destinations={destinations} />
+            <Header
+              settings={settings}
+              tours={tours}
+              categories={categories}
+              destinations={destinations}
+            />
             <main className="pt-[88px] sm:pt-[100px] lg:pt-[114px]">{children}</main>
             <Footer settings={settings} />
             <FloatingWhatsApp settings={settings} />

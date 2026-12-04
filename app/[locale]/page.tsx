@@ -1,4 +1,5 @@
 import { getTours } from "@/lib/api/tours";
+import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
 import { getTestimonials } from "@/lib/api/testimonials";
 import { getSiteSettings } from "@/lib/api/settings";
@@ -14,21 +15,21 @@ import { HomeCTA } from "@/components/home/home-cta";
 import { FAQs } from "@/components/home/faqs";
 
 export default async function HomePage() {
-  const [tours, destinations, testimonials, settings, faqs] = await Promise.all([
-    getTours(),
-    getDestinations(),
-    getTestimonials(),
-    getSiteSettings(),
-    getFAQs(),
-  ]);
-
-  const featuredTours = tours.filter((tour) => tour.is_featured);
+  const [tours, categories, destinations, testimonials, settings, faqs] =
+    await Promise.all([
+      getTours(),
+      getCategories(),
+      getDestinations(),
+      getTestimonials(),
+      getSiteSettings(),
+      getFAQs(),
+    ]);
 
   return (
     <>
       <Hero settings={settings} tours={tours} />
       <MeetTheTeam />
-      <FeaturedTours tours={featuredTours.length ? featuredTours : tours} />
+      <FeaturedTours categories={categories} tours={tours} />
       <Destinations destinations={destinations} tours={tours} />
       <WhyChooseUs />
       <Testimonials testimonials={testimonials} />

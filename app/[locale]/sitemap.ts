@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getTours } from "@/lib/api/tours";
+import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
 import { getBlogPosts } from "@/lib/api/blog";
 
@@ -8,8 +9,9 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://ndauwosafaris.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [tours, destinations, posts] = await Promise.all([
+  const [tours, categories, destinations, posts] = await Promise.all([
     getTours(),
+    getCategories(),
     getDestinations(),
     getBlogPosts(),
   ]);
@@ -22,6 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/tours`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/categories`,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -87,8 +94,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
+  const categoryPages: MetadataRoute.Sitemap = categories
+    .filter((category) => category.is_published)
+    .map((category) => ({
+      url: `${SITE_URL}/categories/${category.slug}`,
+      lastModified: category.updated_at
+        ? new Date(category.updated_at)
+        : undefined,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
+
   return [
     ...staticPages,
+    ...categoryPages,
     ...tourPages,
     ...destinationPages,
     ...blogPages,

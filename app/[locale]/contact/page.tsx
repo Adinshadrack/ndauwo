@@ -17,15 +17,14 @@ export const metadata: Metadata = {
 interface ContactPageProps {
   searchParams: Promise<{
     tour?: string;
+    experience?: string;
+    category?: string;
   }>;
 }
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const [{ tour: selectedTour }, settings, tours] = await Promise.all([
-    searchParams,
-    getSiteSettings(),
-    getTours(),
-  ]);
+  const [{ tour: selectedTour, experience, category }, settings, tours] =
+    await Promise.all([searchParams, getSiteSettings(), getTours()]);
 
   const whatsappNumber = settings.whatsapp?.replace(/\D/g, "");
   const whatsappUrl = whatsappNumber
@@ -70,6 +69,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       slug: tour.slug,
                     }))}
                     selectedTourSlug={selectedTour}
+                    selectedExperience={experience || category}
                   />
                 </div>
               </div>

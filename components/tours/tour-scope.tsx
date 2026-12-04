@@ -11,6 +11,8 @@ interface TourScopeProps {
   photo?: string;
   /** A second photograph, desaturated, for where the price stops. */
   asidePhoto?: string;
+  title?: string;
+  description?: string;
 }
 
 type ScopeTone = "included" | "excluded";
@@ -149,6 +151,8 @@ export function TourScope({
   excluded,
   photo,
   asidePhoto,
+  title = "What the price covers",
+  description = "Anything outside these two lists is quoted separately before you confirm.",
 }: TourScopeProps) {
   if (included.length === 0 && excluded.length === 0) return null;
 
@@ -156,11 +160,10 @@ export function TourScope({
     <section id="included" className="bg-sand-muted py-16 lg:py-[72px]">
       <div className="container-page">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="type-section-title">What the price covers</h2>
+          <h2 className="type-section-title">{title}</h2>
 
           <p className="max-w-[46ch] text-[0.8125rem] leading-relaxed text-ink-muted">
-            Anything outside these two lists is quoted separately before you
-            confirm.
+            {description}
           </p>
         </div>
 

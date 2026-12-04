@@ -1,6 +1,7 @@
 import { ChevronRight, MapPin } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { PhotoCarousel } from "@/components/media/photo-carousel";
 import { Reveal } from "@/components/motion/reveal";
 import { TourCard } from "@/components/tours/tour-card";
 import { CtaLink } from "@/components/ui/cta";
@@ -139,6 +140,16 @@ export function DestinationDetail({
           </Reveal>
         </div>
       </section>
+
+      {/* Destination image carousel */}
+      <PhotoCarousel
+        images={destination.gallery_images}
+        fallbackImage={destination.image_url || undefined}
+        fallbackCaption={destination.name}
+        eyebrow="Destination Gallery"
+        title={`Scenes from ${destination.name}`}
+        tone="sand"
+      />
 
       {/* The programmes that reach it, in the same card as the rest of the site. */}
       <section className="border-t border-ink/10 py-14 lg:py-16">

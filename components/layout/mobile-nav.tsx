@@ -21,6 +21,7 @@ import type { SiteSettings } from "@/types/api";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
+  { label: "Categories", href: "/categories" },
   { label: "Safaris", href: "/tours" },
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
