@@ -13,6 +13,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import { isLocale } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 import "flag-icons/css/flag-icons.min.css";
 
@@ -86,6 +87,7 @@ export default async function RootLayout({
   const messages = await getMessages();
   return (
     <html lang="en">
+      <Analytics />
       <body className="font-body antialiased bg-[#FCFAF4]">
         <NextIntlClientProvider messages={messages} locale={locale}>
           {/* Every motion component honours the visitor's reduced-motion setting. */}
