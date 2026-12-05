@@ -15,6 +15,7 @@ export interface InquiryResponse {
   id: number;
   message?: string;
   email_sent: boolean;
+  confirmation_sent: boolean;
 }
 
 /**
