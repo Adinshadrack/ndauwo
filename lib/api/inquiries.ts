@@ -14,6 +14,7 @@ export interface InquiryPayload {
 export interface InquiryResponse {
   id: number;
   message?: string;
+  email_sent: boolean;
 }
 
 /**

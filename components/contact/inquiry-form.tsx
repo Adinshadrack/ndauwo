@@ -57,6 +57,7 @@ async function submitInquiry(values: InquiryFormValues) {
 
   const payload = (await response.json().catch(() => null)) as {
     message?: string;
+    email_sent?: boolean;
   } | null;
 
   if (!response.ok) {
@@ -124,6 +125,7 @@ export function InquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const [serverError, setServerError] = useState("");
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -162,8 +164,14 @@ export function InquiryForm({
     try {
       setSubmitting(true);
 
-      await submitInquiry(result.data);
+      const response = await submitInquiry(result.data);
 
+      setSuccessMessage(
+        response?.message ||
+          (response?.email_sent === false
+            ? "Your inquiry was saved, but the team could not be notified by email."
+            : "Your inquiry was sent to the team. No payment is needed at this stage.")
+      );
       setSuccess(true);
       setValues(initialValues);
       setErrors({});
@@ -199,8 +207,7 @@ export function InquiryForm({
         </h3>
 
         <p className="mx-auto mt-2 max-w-sm text-[0.8125rem] leading-[1.75] text-ink-muted">
-          The team will reply with a route and a quotation. No payment is needed
-          at this stage.
+          {successMessage}
         </p>
 
         <CtaButton
