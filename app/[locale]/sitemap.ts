@@ -4,9 +4,7 @@ import { getTours } from "@/lib/api/tours";
 import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
 import { getBlogPosts } from "@/lib/api/blog";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://ndauwosafaris.com";
+import { SITE_URL } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [tours, categories, destinations, posts] = await Promise.all([

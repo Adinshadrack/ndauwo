@@ -14,13 +14,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { isLocale } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next"
+import { SITE_URL_OBJECT } from "@/lib/site-url";
 import "./globals.css";
 import "flag-icons/css/flag-icons.min.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://ndauwosafaris.com"
-  ),
+  metadataBase: SITE_URL_OBJECT,
   title: {
     default: "Ndauwo Safaris | Tanzania Safari Adventures",
     template: "%s | Ndauwo Safaris",
