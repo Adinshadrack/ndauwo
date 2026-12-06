@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useRef, useState } from "react";
-import { motion } from "motion/react";
-import { Check, ChevronDown } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowRight, Check, MapPin, Pencil } from "lucide-react";
 
 import { CtaButton } from "@/components/ui/cta";
 import {
@@ -16,6 +16,9 @@ interface TourOption {
   id: number;
   name: string;
   slug: string;
+  days?: number | null;
+  price?: number | string | null;
+  destination?: string | null;
 }
 
 interface InquiryFormProps {
@@ -24,31 +27,79 @@ interface InquiryFormProps {
   selectedExperience?: string;
 }
 
+/** Spring-ish easing shared by every step transition. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const STEPS = ["Plan", "Trip", "You", "Send"] as const;
+
+const EXPERIENCES = [
+  "Wildlife Safari",
+  "Big Five Safari",
+  "Family Safari",
+  "Luxury Safari",
+  "Budget Safari",
+  "Cultural Experience",
+  "Beach & Safari",
+] as const;
+
+const LENGTHS = ["3–4 days", "5–7 days", "8–10 days", "More than 10 days"] as const;
+
 const initialValues: InquiryFormValues = {
   name: "",
   email: "",
   phone: "",
-  travelers: 1,
+  travelers: 2,
   preferred_date: "",
   experience: "",
   message: "",
   tour_id: null,
 };
 
-/* Filled, borderless fields on the card's white ground. */
+/** Which fields a step is allowed to complain about. */
+const STEP_FIELDS: Array<Array<keyof InquiryFormValues>> = [
+  [],
+  ["travelers"],
+  ["name", "email", "phone"],
+  ["message"],
+];
+
 const fieldClass =
-  "w-full rounded-lg bg-field px-3.5 py-3 text-[0.84375rem] text-ink outline-none transition-shadow placeholder:text-ink-soft focus:ring-2 focus:ring-ember/30 aria-invalid:ring-2 aria-invalid:ring-clay/45";
+  "w-full rounded-[10px] border border-transparent bg-field px-3.5 py-3 text-[0.84rem] text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-ink-soft focus:border-ember/55 focus:shadow-[0_0_0_3px_rgba(246,122,5,0.13)] aria-invalid:border-clay/50";
 
-const selectClass = cn(fieldClass, "appearance-none pr-10");
+const labelClass = "mb-1.5 block text-[0.72rem] font-bold text-ink";
 
-const labelClass = "mb-1.5 block text-[0.8125rem] font-semibold text-ink";
+function formatDate(value?: string) {
+  if (!value) return "";
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
 
-/**
- * Posts to the site's own `/api/inquiries`. The API is called by that route on
- * the server, so the browser never makes a cross-origin request and no CORS
- * allowlist can block the form from a custom domain or a preview deployment.
- */
-async function submitInquiry(values: InquiryFormValues) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+function formatPrice(value: TourOption["price"]) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount) || amount <= 0) return "";
+
+  return `from $${new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 0,
+  }).format(amount)}`;
+}
+
+function tourMeta(tour: TourOption) {
+  return [
+    tour.days ? `${tour.days} days` : null,
+    tour.destination,
+    formatPrice(tour.price),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+async function postInquiry(values: InquiryFormValues) {
   const response = await fetch("/api/inquiries", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -69,15 +120,23 @@ async function submitInquiry(values: InquiryFormValues) {
   return payload;
 }
 
-interface FieldProps {
+/* ------------------------------------------------------------------ */
+/* Small pieces                                                        */
+/* ------------------------------------------------------------------ */
+
+function Field({
+  id,
+  label,
+  error,
+  className,
+  children,
+}: {
   id: string;
   label: string;
   error?: string;
   className?: string;
   children: ReactNode;
-}
-
-function Field({ id, label, error, className, children }: FieldProps) {
+}) {
   return (
     <div className={className}>
       <label htmlFor={id} className={labelClass}>
@@ -87,7 +146,7 @@ function Field({ id, label, error, className, children }: FieldProps) {
       {children}
 
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-[0.6875rem] text-clay">
+        <p id={`${id}-error`} className="mt-1.5 text-[0.7rem] font-semibold text-clay">
           {error}
         </p>
       )}
@@ -95,41 +154,187 @@ function Field({ id, label, error, className, children }: FieldProps) {
   );
 }
 
-function SelectChevron() {
+function Route({
+  step,
+  furthest,
+  onJump,
+}: {
+  step: number;
+  furthest: number;
+  onJump: (index: number) => void;
+}) {
   return (
-    <ChevronDown
-      aria-hidden="true"
-      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft"
-      strokeWidth={1.8}
-    />
+    <nav
+      aria-label="Inquiry progress"
+      className="flex items-center border-b border-ink/10 pb-3.5 pt-1"
+    >
+      {STEPS.map((label, index) => {
+        const done = index < step;
+        const current = index === step;
+        const reachable = index <= furthest;
+
+        return (
+          <div key={label} className="flex flex-1 items-center last:flex-none">
+            <button
+              type="button"
+              onClick={() => reachable && onJump(index)}
+              disabled={!reachable}
+              aria-current={current ? "step" : undefined}
+              className="flex items-center gap-2 disabled:cursor-default"
+            >
+              <span
+                className={cn(
+                  "flex h-[13px] w-[13px] items-center justify-center rounded-full border-2 transition-colors duration-300",
+                  done
+                    ? "border-forest-900 bg-forest-900 text-white"
+                    : current
+                      ? "border-ember bg-ember text-white shadow-[0_0_0_4px_rgba(246,122,5,0.15)]"
+                      : "border-ink/25 bg-white text-transparent"
+                )}
+              >
+                {done && <Check className="h-2 w-2" strokeWidth={3.4} aria-hidden="true" />}
+              </span>
+
+              <span
+                className={cn(
+                  "text-[0.6rem] font-bold uppercase tracking-[0.14em] transition-colors duration-300",
+                  current ? "text-ink" : done ? "text-ink-muted" : "text-ink-soft"
+                )}
+              >
+                {label}
+              </span>
+            </button>
+
+            {index < STEPS.length - 1 && (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "mx-2.5 h-0.5 min-w-4 flex-1 rounded-full transition-colors duration-500",
+                  index < step ? "bg-ember" : "bg-ink/10"
+                )}
+              />
+            )}
+          </div>
+        );
+      })}
+    </nav>
   );
 }
+
+function ManifestRow({
+  label,
+  value,
+  origin,
+  onRemove,
+  children,
+}: {
+  label: string;
+  value?: ReactNode;
+  origin?: string;
+  onRemove?: () => void;
+  children?: ReactNode;
+}) {
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.28, ease: EASE }}
+      className={cn(
+        "rounded-[9px] bg-white px-2.5 py-2.5",
+        origin && "shadow-[inset_0_0_0_1px_rgba(246,122,5,0.35)]"
+      )}
+    >
+      <span className="block text-[0.56rem] font-bold uppercase tracking-[0.13em] text-ink-soft">
+        {label}
+      </span>
+
+      {value && (
+        <span className="mt-0.5 block text-[0.78rem] font-bold leading-snug text-ink">
+          {value}
+        </span>
+      )}
+
+      {children}
+
+      {origin && (
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <span className="text-[0.55rem] font-bold uppercase leading-tight tracking-[0.08em] text-clay">
+            {origin}
+          </span>
+
+          {onRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              className="text-[0.6rem] font-bold text-ink-soft underline underline-offset-2 transition-colors hover:text-ink"
+            >
+              Remove
+            </button>
+          )}
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Form                                                                */
+/* ------------------------------------------------------------------ */
 
 export function InquiryForm({
   tours,
   selectedTourSlug,
   selectedExperience,
 }: InquiryFormProps) {
-  // A deep link (?tour=slug or ?experience=name) seeds the form once.
-  const [values, setValues] = useState<InquiryFormValues>(() => {
-    const preselected = selectedTourSlug
-      ? tours.find((tour) => tour.slug === selectedTourSlug)
-      : undefined;
+  const prefilledTour = useMemo(
+    () => tours.find((tour) => tour.slug === selectedTourSlug),
+    [tours, selectedTourSlug]
+  );
 
-    return {
-      ...initialValues,
-      tour_id: preselected ? preselected.id : null,
-      experience: selectedExperience ?? "",
-    };
-  });
+  const [values, setValues] = useState<InquiryFormValues>(() => ({
+    ...initialValues,
+    tour_id: prefilledTour?.id ?? null,
+    experience: selectedExperience ?? "",
+  }));
+  const [step, setStep] = useState(0);
+  const [furthest, setFurthest] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [length, setLength] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
   const [serverError, setServerError] = useState("");
-  const formRef = useRef<HTMLDivElement>(null);
+  const [success, setSuccess] = useState<{ message: string } | null>(null);
+  const [manifestOpen, setManifestOpen] = useState(false);
+  const topRef = useRef<HTMLDivElement>(null);
 
-  function updateField<K extends keyof InquiryFormValues>(
+  const selectedTour = useMemo(
+    () => tours.find((tour) => tour.id === values.tour_id) ?? null,
+    [tours, values.tour_id]
+  );
+
+  const experienceOptions = useMemo(() => {
+    const extra =
+      values.experience &&
+      !(EXPERIENCES as readonly string[]).includes(values.experience)
+        ? [values.experience]
+        : [];
+
+    return [...extra, ...EXPERIENCES];
+  }, [values.experience]);
+
+  /** The chosen package is lifted to the top; the rest stay reachable. */
+  const packageOptions = useMemo(() => {
+    if (!selectedTour) return tours;
+
+    return [
+      selectedTour,
+      ...tours.filter((tour) => tour.id !== selectedTour.id),
+    ];
+  }, [selectedTour, tours]);
+
+  function update<K extends keyof InquiryFormValues>(
     field: K,
     value: InquiryFormValues[K]
   ) {
@@ -138,45 +343,108 @@ export function InquiryForm({
     setServerError("");
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function canSubmit() {
+    return Boolean(
+      values.name.trim().length >= 2 &&
+        values.email.trim() &&
+        values.phone.trim().length >= 7 &&
+        values.message.trim().length >= 10
+    );
+  }
 
-    setSuccess(false);
-    setServerError("");
+  /** Collect only this step's problems, so later steps stay quiet. */
+  function validateStep(index: number) {
+    const result = inquirySchema.safeParse(values);
 
+    if (result.success) return true;
+
+    const next: Record<string, string> = {};
+
+    result.error.issues.forEach((issue) => {
+      const field = issue.path[0] as keyof InquiryFormValues;
+
+      if (STEP_FIELDS[index]?.includes(field) && !next[field]) {
+        next[field] = issue.message;
+      }
+    });
+
+    setErrors(next);
+
+    return Object.keys(next).length === 0;
+  }
+
+  /** Keep the new step's heading under the sticky header, not above it. */
+  function revealTop() {
+    const panel = topRef.current;
+
+    if (panel && panel.getBoundingClientRect().top < 90) {
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function goTo(next: number) {
+    if (next === step) return;
+
+    setDirection(next > step ? 1 : -1);
+    setStep(next as 0 | 1 | 2 | 3);
+    setFurthest((current) => Math.max(current, next));
+    setManifestOpen(false);
+    revealTop();
+  }
+
+  function advance() {
+    if (!validateStep(step)) return;
+    if (step === STEPS.length - 1) {
+      void handleSubmit();
+      return;
+    }
+    goTo(step + 1);
+  }
+
+  async function handleSubmit() {
     const result = inquirySchema.safeParse(values);
 
     if (!result.success) {
-      const nextErrors: Record<string, string> = {};
+      const next: Record<string, string> = {};
 
       result.error.issues.forEach((issue) => {
         const field = issue.path[0];
-
-        if (typeof field === "string" && !nextErrors[field]) {
-          nextErrors[field] = issue.message;
+        if (typeof field === "string" && !next[field]) {
+          next[field] = issue.message;
         }
       });
 
-      setErrors(nextErrors);
+      setErrors(next);
+
+      // Send the visitor to the first step that actually has a problem.
+      const firstBad = STEP_FIELDS.findIndex((fields) =>
+        fields.some((field) => next[field])
+      );
+
+      if (firstBad > -1) goTo(firstBad);
+
       return;
     }
 
+    const message = length
+      ? `Trip length: ${length}.\n\n${result.data.message}`
+      : result.data.message;
+
     try {
       setSubmitting(true);
+      setServerError("");
 
-      const response = await submitInquiry(result.data);
+      const response = await postInquiry({ ...result.data, message });
 
-      setSuccessMessage(
-        response?.message ||
-          (response?.email_sent === false
-            ? "Your inquiry was saved, but the team could not be notified by email."
-            : "Your inquiry was sent to the team. No payment is needed at this stage.")
-      );
-      setSuccess(true);
+      setSuccess({
+        message:
+          response?.message ||
+          "Your inquiry was sent. A confirmation email is on its way.",
+      });
       setValues(initialValues);
-      setErrors({});
-
-      formRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      setLength("");
+      setStep(0);
+      setFurthest(0);
     } catch (error) {
       setServerError(
         error instanceof Error
@@ -191,11 +459,10 @@ export function InquiryForm({
   if (success) {
     return (
       <motion.div
-        ref={formRef}
         role="status"
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: EASE }}
         className="rounded-2xl bg-field px-6 py-10 text-center"
       >
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember text-white">
@@ -207,14 +474,14 @@ export function InquiryForm({
         </h3>
 
         <p className="mx-auto mt-2 max-w-sm text-[0.8125rem] leading-[1.75] text-ink-muted">
-          {successMessage}
+          {success.message}
         </p>
 
         <CtaButton
           shape="pill"
           variant="dark"
           className="mt-6"
-          onClick={() => setSuccess(false)}
+          onClick={() => setSuccess(null)}
         >
           Send another message
         </CtaButton>
@@ -222,210 +489,492 @@ export function InquiryForm({
     );
   }
 
+  const manifest = (
+    <>
+      <div className="mb-3.5 flex items-baseline justify-between gap-2">
+        <p className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-ink/55">
+          Your inquiry
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setManifestOpen((open) => !open)}
+          className="text-[0.62rem] font-bold text-ink-soft lg:hidden"
+        >
+          {manifestOpen ? "Hide" : "Show"}
+        </button>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <AnimatePresence initial={false}>
+          {selectedTour && (
+            <ManifestRow
+              key={`tour-${selectedTour.id}`}
+              label="Package"
+              value={selectedTour.name}
+              origin={
+                selectedTour.id === prefilledTour?.id
+                  ? "From the tour you were viewing"
+                  : undefined
+              }
+              onRemove={() => update("tour_id", null)}
+            />
+          )}
+
+          {values.experience && (
+            <ManifestRow
+              key="experience"
+              label="Experience"
+              value={values.experience}
+            />
+          )}
+
+          {values.preferred_date && (
+            <ManifestRow
+              key="date"
+              label="Start date"
+              value={formatDate(values.preferred_date)}
+            />
+          )}
+
+          <ManifestRow
+            key="pax"
+            label="Travellers"
+            value={`${values.travelers} ${
+              values.travelers === 1 ? "adult" : "adults"
+            }`}
+          />
+
+          {length && (
+            <ManifestRow key="length" label="Length" value={length} />
+          )}
+
+          {values.name.trim() && (
+            <ManifestRow key="contact" label="Contact" value={values.name}>
+              <span className="mt-0.5 block truncate text-[0.7rem] font-medium text-ink-muted">
+                {values.email}
+              </span>
+            </ManifestRow>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <p className="mt-auto pt-3.5 text-[0.65rem] leading-relaxed text-ink/50">
+        Name, email and phone come next. Nothing is paid at this stage.
+      </p>
+
+      <button
+        type="button"
+        onClick={() => void handleSubmit()}
+        disabled={submitting || !canSubmit()}
+        className="mt-3 h-11 rounded-full bg-forest-900 text-[0.8rem] font-bold text-white transition-colors hover:bg-forest-800 disabled:cursor-default disabled:opacity-40"
+      >
+        {submitting ? "Sending…" : "Send inquiry"}
+        <span className="mt-px block text-[0.6rem] font-semibold opacity-75">
+          {canSubmit() ? "Goes to the Arusha team" : "Add your details first"}
+        </span>
+      </button>
+    </>
+  );
+
   return (
-    <div ref={formRef}>
-      <form onSubmit={handleSubmit} noValidate>
-        {serverError && (
-          <div
-            role="alert"
-            className="mb-5 rounded-lg border-l-2 border-clay bg-clay/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-clay"
-          >
-            {serverError}
-          </div>
-        )}
+    <div ref={topRef} className="scroll-mt-[124px]">
+      <Route step={step} furthest={furthest} onJump={goTo} />
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field id="inquiry-name" label="Name" error={errors.name}>
-            <input
-              id="inquiry-name"
-              type="text"
-              value={values.name}
-              onChange={(event) => updateField("name", event.target.value)}
-              placeholder="Your full name"
-              autoComplete="name"
-              className={fieldClass}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "inquiry-name-error" : undefined}
-            />
-          </Field>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_218px]">
+        <div className="flex min-h-[26rem] min-w-0 flex-col">
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
+            <motion.div
+              key={step}
+              custom={direction}
+              initial={{ opacity: 0, x: direction * 22 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction * -22 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="flex flex-1 flex-col"
+            >
+              {serverError && (
+                <div
+                  role="alert"
+                  className="mb-4 rounded-lg border-l-2 border-clay bg-clay/10 px-4 py-3 text-[0.8rem] leading-relaxed text-clay"
+                >
+                  {serverError}
+                </div>
+              )}
 
-          <Field id="inquiry-email" label="Email" error={errors.email}>
-            <input
-              id="inquiry-email"
-              type="email"
-              value={values.email}
-              onChange={(event) => updateField("email", event.target.value)}
-              placeholder="you@example.com"
-              autoComplete="email"
-              className={fieldClass}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "inquiry-email-error" : undefined}
-            />
-          </Field>
+              {step === 0 && (
+                <>
+                  {selectedTour && (
+                    <div className="mb-4 flex items-start gap-3 rounded-xl border border-ember/30 bg-sand-muted px-3 py-2.5">
+                      <span className="mt-0.5 flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-ember text-white">
+                        <MapPin className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                      </span>
 
-          <Field id="inquiry-phone" label="Phone" error={errors.phone}>
-            <input
-              id="inquiry-phone"
-              type="tel"
-              value={values.phone}
-              onChange={(event) => updateField("phone", event.target.value)}
-              placeholder="+255 ..."
-              autoComplete="tel"
-              className={fieldClass}
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={errors.phone ? "inquiry-phone-error" : undefined}
-            />
-          </Field>
+                      <span className="min-w-0 flex-1">
+                        <b className="block text-[0.8rem] font-bold leading-tight">
+                          {selectedTour.name}
+                        </b>
+                        <em className="mt-0.5 block text-[0.68rem] not-italic text-ink-muted">
+                          From the safari you were viewing
+                        </em>
+                      </span>
 
-          <Field
-            id="inquiry-experience"
-            label="Service you're interested in"
-            error={errors.experience}
-          >
-            <div className="relative">
-              <select
-                id="inquiry-experience"
-                value={values.experience}
-                onChange={(event) =>
-                  updateField("experience", event.target.value)
-                }
-                className={cn(selectClass, "text-ink-muted")}
-                aria-invalid={Boolean(errors.experience)}
-                aria-describedby={
-                  errors.experience ? "inquiry-experience-error" : undefined
-                }
-              >
-                <option value="">Choose an option</option>
-                <option value="Wildlife Safari">Wildlife Safari</option>
-                <option value="Big Five Safari">Big Five Safari</option>
-                <option value="Family Safari">Family Safari</option>
-                <option value="Luxury Safari">Luxury Safari</option>
-                <option value="Budget Safari">Budget Safari</option>
-                <option value="Cultural Experience">Cultural Experience</option>
-                <option value="Beach & Safari">Beach &amp; Safari</option>
-                {selectedExperience &&
-                  ![
-                    "Wildlife Safari",
-                    "Big Five Safari",
-                    "Family Safari",
-                    "Luxury Safari",
-                    "Budget Safari",
-                    "Cultural Experience",
-                    "Beach & Safari",
-                    "Other",
-                  ].includes(selectedExperience) && (
-                    <option value={selectedExperience}>
-                      {selectedExperience}
-                    </option>
+                      <button
+                        type="button"
+                        onClick={() => update("tour_id", null)}
+                        className="flex-none pt-px text-[0.6rem] font-bold uppercase tracking-[0.06em] text-clay"
+                      >
+                        Clear
+                      </button>
+                    </div>
                   )}
-                <option value="Other">Other</option>
-              </select>
 
-              <SelectChevron />
-            </div>
-          </Field>
+                  <h3 className="text-[1.35rem] font-extrabold leading-[1.18] tracking-[-0.022em] text-ink">
+                    What are you planning?
+                  </h3>
 
-          <Field
-            id="inquiry-tour"
-            label="Safari package"
-            className="sm:col-span-2"
-          >
-            <div className="relative">
-              <select
-                id="inquiry-tour"
-                value={values.tour_id ?? ""}
-                onChange={(event) =>
-                  updateField(
-                    "tour_id",
-                    event.target.value ? Number(event.target.value) : null
-                  )
-                }
-                className={cn(selectClass, "text-ink-muted")}
-              >
-                <option value="">Optional — pick a programme</option>
+                  <p className="mt-2 max-w-[42ch] text-[0.78rem] leading-relaxed text-ink-muted">
+                    Keep the package above, or start from the kind of trip you
+                    have in mind. Nothing is booked at this stage.
+                  </p>
 
-                {tours.map((tour) => (
-                  <option key={tour.id} value={tour.id}>
-                    {tour.name}
-                  </option>
-                ))}
-              </select>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {experienceOptions.map((experience) => (
+                      <button
+                        key={experience}
+                        type="button"
+                        onClick={() =>
+                          update(
+                            "experience",
+                            values.experience === experience ? "" : experience
+                          )
+                        }
+                        className={cn(
+                          "h-9.5 rounded-full border px-4 text-[0.78rem] font-semibold transition-colors",
+                          values.experience === experience
+                            ? "border-forest-900 bg-forest-900 text-white"
+                            : "border-ink/15 bg-white text-ink hover:border-ink-soft"
+                        )}
+                      >
+                        {experience}
+                      </button>
+                    ))}
+                  </div>
 
-              <SelectChevron />
-            </div>
-          </Field>
+                  <div className="mt-5 border-t border-ink/10 pt-4">
+                    <div className="mb-2.5 flex items-baseline justify-between gap-3">
+                      <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                        Safari packages
+                      </p>
 
-          <Field
-            id="inquiry-travelers"
-            label="Travelers"
-            error={errors.travelers}
-          >
-            <input
-              id="inquiry-travelers"
-              type="number"
-              min={1}
-              max={100}
-              value={values.travelers}
-              onChange={(event) =>
-                updateField("travelers", Number(event.target.value))
-              }
-              className={fieldClass}
-              aria-invalid={Boolean(errors.travelers)}
-              aria-describedby={
-                errors.travelers ? "inquiry-travelers-error" : undefined
-              }
-            />
-          </Field>
+                      <span className="text-[0.66rem] font-semibold text-ink-soft">
+                        {tours.length} options
+                      </span>
+                    </div>
 
-          <Field id="inquiry-date" label="Preferred date">
-            <input
-              id="inquiry-date"
-              type="date"
-              value={values.preferred_date}
-              onChange={(event) =>
-                updateField("preferred_date", event.target.value)
-              }
-              className={cn(fieldClass, "cursor-pointer text-ink-muted")}
-            />
-          </Field>
+                    <div
+                      role="group"
+                      aria-label="Safari packages"
+                      className="grid max-h-[15.5rem] gap-2 overflow-y-auto overscroll-contain pr-1 [scrollbar-color:rgba(17,17,15,0.22)_transparent] [scrollbar-width:thin]"
+                    >
+                      {packageOptions.map((tour) => {
+                        const active = tour.id === values.tour_id;
 
-          <Field
-            id="inquiry-message"
-            label="Message"
-            error={errors.message}
-            className="sm:col-span-2"
-          >
-            <textarea
-              id="inquiry-message"
-              rows={5}
-              value={values.message}
-              onChange={(event) => updateField("message", event.target.value)}
-              placeholder="Where you want to go, how many days you have, and anything the trip needs to include."
-              className={cn(fieldClass, "resize-none")}
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={
-                errors.message ? "inquiry-message-error" : undefined
-              }
-            />
-          </Field>
+                        return (
+                          <button
+                            key={tour.id}
+                            type="button"
+                            onClick={() =>
+                              update("tour_id", active ? null : tour.id)
+                            }
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
+                              active
+                                ? "border-ember/55 bg-sand-muted"
+                                : "border-ink/10 bg-white hover:bg-canvas"
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "flex h-4 w-4 flex-none items-center justify-center rounded-full border",
+                                active
+                                  ? "border-ember bg-ember text-white"
+                                  : "border-ink/25 text-transparent"
+                              )}
+                            >
+                              <Check className="h-2 w-2" strokeWidth={3.4} aria-hidden="true" />
+                            </span>
+
+                            <span className="min-w-0">
+                              <strong className="block text-[0.8rem] font-bold leading-tight">
+                                {tour.name}
+                              </strong>
+                              <em className="mt-0.5 block text-[0.68rem] not-italic text-ink-muted">
+                                {tourMeta(tour)}
+                              </em>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {step === 1 && (
+                <>
+                  <h3 className="text-[1.35rem] font-extrabold leading-[1.18] tracking-[-0.022em] text-ink">
+                    When can you travel?
+                  </h3>
+
+                  <p className="mt-2 max-w-[42ch] text-[0.78rem] leading-relaxed text-ink-muted">
+                    A rough month is enough. We work the parks and lodges around
+                    it.
+                  </p>
+
+                  <div className="mt-5 flex flex-col gap-4">
+                    <Field id="inquiry-date" label="Preferred start date">
+                      <input
+                        id="inquiry-date"
+                        type="date"
+                        value={values.preferred_date}
+                        onChange={(event) =>
+                          update("preferred_date", event.target.value)
+                        }
+                        className={cn(fieldClass, "cursor-pointer text-ink-muted")}
+                      />
+                    </Field>
+
+                    <div>
+                      <span className={labelClass}>Travellers</span>
+
+                      <div className="flex h-11 w-[9.25rem] items-center rounded-[10px] bg-field">
+                        <button
+                          type="button"
+                          aria-label="One fewer traveller"
+                          onClick={() =>
+                            update("travelers", Math.max(1, values.travelers - 1))
+                          }
+                          className="h-11 w-11 text-[1.05rem] leading-none text-ink"
+                        >
+                          −
+                        </button>
+
+                        <span className="flex-1 text-center font-tour text-[0.95rem] font-bold">
+                          {values.travelers}
+                        </span>
+
+                        <button
+                          type="button"
+                          aria-label="One more traveller"
+                          onClick={() =>
+                            update("travelers", Math.min(20, values.travelers + 1))
+                          }
+                          className="h-11 w-11 text-[1.05rem] leading-none text-ink"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      {errors.travelers && (
+                        <p className="mt-1.5 text-[0.7rem] font-semibold text-clay">
+                          {errors.travelers}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <span className={labelClass}>Roughly how many days?</span>
+
+                      <div className="flex flex-wrap gap-2">
+                        {LENGTHS.map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() =>
+                              setLength(length === option ? "" : option)
+                            }
+                            className={cn(
+                              "h-9.5 rounded-[9px] border px-3.5 text-[0.78rem] font-semibold transition-colors",
+                              length === option
+                                ? "border-forest-900 bg-forest-900 text-white"
+                                : "border-ink/10 bg-white text-ink hover:border-ink-soft"
+                            )}
+                          >
+                            {option}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {step === 2 && (
+                <>
+                  <h3 className="text-[1.35rem] font-extrabold leading-[1.18] tracking-[-0.022em] text-ink">
+                    Where do we send the programme?
+                  </h3>
+
+                  <p className="mt-2 max-w-[42ch] text-[0.78rem] leading-relaxed text-ink-muted">
+                    One reply, written by the person who plans the route. No
+                    mailing list.
+                  </p>
+
+                  <div className="mt-5 flex flex-col gap-4">
+                    <Field id="inquiry-name" label="Full name" error={errors.name}>
+                      <input
+                        id="inquiry-name"
+                        type="text"
+                        autoComplete="name"
+                        value={values.name}
+                        onChange={(event) => update("name", event.target.value)}
+                        placeholder="Your full name"
+                        className={fieldClass}
+                        aria-invalid={Boolean(errors.name)}
+                      />
+                    </Field>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Field id="inquiry-email" label="Email" error={errors.email}>
+                        <input
+                          id="inquiry-email"
+                          type="email"
+                          autoComplete="email"
+                          value={values.email}
+                          onChange={(event) => update("email", event.target.value)}
+                          placeholder="you@example.com"
+                          className={fieldClass}
+                          aria-invalid={Boolean(errors.email)}
+                        />
+                      </Field>
+
+                      <Field id="inquiry-phone" label="Phone" error={errors.phone}>
+                        <input
+                          id="inquiry-phone"
+                          type="tel"
+                          autoComplete="tel"
+                          value={values.phone}
+                          onChange={(event) => update("phone", event.target.value)}
+                          placeholder="+255 …"
+                          className={fieldClass}
+                          aria-invalid={Boolean(errors.phone)}
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {step === 3 && (
+                <>
+                  <h3 className="text-[1.35rem] font-extrabold leading-[1.18] tracking-[-0.022em] text-ink">
+                    Anything we should know?
+                  </h3>
+
+                  <p className="mt-2 max-w-[42ch] text-[0.78rem] leading-relaxed text-ink-muted">
+                    Flight dates, lodges you like, a honeymoon, children&apos;s
+                    ages — as much or as little as you like.
+                  </p>
+
+                  <div className="mt-5">
+                    <Field
+                      id="inquiry-message"
+                      label="Message"
+                      error={errors.message}
+                    >
+                      <textarea
+                        id="inquiry-message"
+                        rows={5}
+                        value={values.message}
+                        onChange={(event) => update("message", event.target.value)}
+                        placeholder="We land on 13 February and fly out on the 22nd. Two adults, one vegetarian. We would like the crater early in the morning."
+                        className={cn(fieldClass, "resize-none")}
+                        aria-invalid={Boolean(errors.message)}
+                      />
+                    </Field>
+                  </div>
+
+                  <dl className="mt-4 overflow-hidden rounded-xl border border-ink/10">
+                    {[
+                      selectedTour?.name ?? "No package chosen",
+                      values.experience || "Any safari",
+                      `${formatDate(values.preferred_date) || "No date yet"} · ${values.travelers} travellers`,
+                    ].map((row, index) => (
+                      <div
+                        key={index}
+                        className="flex items-start justify-between gap-4 border-ink/10 px-3 py-2.5 text-[0.75rem] [&:not(:first-child)]:border-t"
+                      >
+                        <dt className="text-ink-muted">
+                          {["Package", "Experience", "Trip"][index]}
+                        </dt>
+                        <dd className="m-0 max-w-[60%] text-right font-bold">
+                          {row}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-auto flex items-center gap-2.5 border-t border-ink/10 pt-5">
+            <button
+              type="button"
+              onClick={() => goTo(Math.max(0, step - 1))}
+              disabled={step === 0}
+              className="h-11.5 rounded-full border border-ink/20 px-5 text-[0.8rem] font-bold text-ink transition-colors hover:bg-canvas disabled:opacity-40"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />
+                Back
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void advance()}
+              disabled={submitting}
+              className="ml-auto h-11.5 rounded-full bg-ember px-6 text-[0.8rem] font-bold text-white transition-colors hover:bg-clay disabled:opacity-60"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                {submitting
+                  ? "Sending…"
+                  : step === 3
+                    ? "Send inquiry"
+                    : "Continue"}
+                {!submitting && (
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />
+                )}
+              </span>
+            </button>
+          </div>
         </div>
 
-        <CtaButton
-          type="submit"
-          shape="pill"
-          size="lg"
-          className="mt-5 w-full"
-          disabled={submitting}
-          arrow={!submitting}
-        >
-          {submitting ? "Sending..." : "Send message"}
-        </CtaButton>
+        <aside className="flex flex-col rounded-2xl bg-sand-muted p-4">
+          <div className={cn(manifestOpen ? "flex flex-1 flex-col" : "hidden lg:flex lg:flex-1 lg:flex-col")}>
+            {manifest}
+          </div>
 
-        <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-ink-soft">
-          No payment is required at this stage. Replies come within one working
-          day.
-        </p>
-      </form>
+          {!manifestOpen && (
+            <button
+              type="button"
+              onClick={() => setManifestOpen(true)}
+              className="flex items-center justify-between gap-2 text-left lg:hidden"
+            >
+              <span className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-ink/55">
+                Your inquiry
+              </span>
+
+              <span className="flex items-center gap-1.5 text-[0.65rem] font-bold text-ink">
+                <Pencil className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                Show
+              </span>
+            </button>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }

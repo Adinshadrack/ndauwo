@@ -52,26 +52,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               />
 
               <div className="min-w-0">
-                <h2 className="text-[1.375rem] font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[1.5rem]">
-                  Send us a message
-                </h2>
-
-                <p className="mt-2.5 max-w-[42ch] text-[0.84375rem] leading-[1.75] text-ink-muted">
-                  Where you want to go, when you can travel and how long for.
-                  The planner replies with the route that fits.
-                </p>
-
-                <div className="mt-6">
-                  <InquiryForm
-                    tours={tours.map((tour) => ({
-                      id: tour.id,
-                      name: tour.name,
-                      slug: tour.slug,
-                    }))}
-                    selectedTourSlug={selectedTour}
-                    selectedExperience={experience || category}
-                  />
-                </div>
+                <InquiryForm
+                  tours={tours.map((tour) => ({
+                    id: tour.id,
+                    name: tour.name,
+                    slug: tour.slug,
+                    days: tour.duration_days,
+                    price: tour.price,
+                    destination: tour.destination?.name ?? null,
+                  }))}
+                  selectedTourSlug={selectedTour}
+                  selectedExperience={experience || category}
+                />
               </div>
             </div>
           </div>
