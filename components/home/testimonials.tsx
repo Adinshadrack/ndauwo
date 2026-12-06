@@ -75,7 +75,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
             className="mt-12 flex justify-center"
           >
             <CtaLink href="/reviews" size="lg" arrow={false}>
-              Write a Review on SafariBookings
+              See all Reviews
             </CtaLink>
           </motion.div>
         </div>
