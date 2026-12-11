@@ -224,11 +224,11 @@ export function Hero({ settings, tours }: HeroProps) {
           </div>
 
           <h1 className="type-display animate-rise mt-5 text-white [animation-delay:90ms]">
-            {HEADLINE_LINES.map((line) => (
-              <span key={line} className="block">
-                {line}
+            
+              <span  className="block">
+                {settings.about?.trim() || "Discover the wild beauty of Tanzania with our expert-led safaris."}
               </span>
-            ))}
+            
           </h1>
 
           <div className="animate-rise mt-8 flex w-full flex-col items-stretch gap-3 [animation-delay:180ms] sm:flex-row sm:items-center">
