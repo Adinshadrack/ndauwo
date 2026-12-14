@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Read the terms and conditions governing safari inquiries, bookings, payments, cancellations, and travel with Ndauwo Safaris.",
 };
 
-const LAST_UPDATED = "October 2026";
+const LAST_UPDATED = "December 2026";
 
 const termsSections: readonly LegalSection[] = [
   {
@@ -48,12 +48,49 @@ const termsSections: readonly LegalSection[] = [
   },
   {
     id: "cancellation",
-    title: "Cancellation & changes",
+    title: "Booking cancellation",
     paragraphs: [
-      "Cancellation and amendment conditions may vary depending on the safari, accommodation providers, park fees, transport arrangements and other suppliers involved in the booking.",
-      "Any applicable cancellation charges or non-refundable amounts will be communicated to the client as part of the booking terms.",
-      "Requests to change travel dates, accommodation, activities or other arrangements are subject to availability and may result in additional charges.",
-      "We recommend that all travellers obtain appropriate travel insurance that covers cancellation, medical emergencies, delays and other unexpected travel circumstances.",
+      "All cancellation requests must be submitted in writing by email or through Ndauwo Safaris’ official communication channels. The cancellation date is the date Ndauwo Safaris receives the written request.",
+      "Cancellation fees are calculated against the total value of the confirmed booking: 60 days or more before departure, 20%; 30–59 days, 30%; 15–29 days, 50%; 7–14 days, 75%; and 0–6 days, 100%. No-shows are charged 100%.",
+    ],
+  },
+  {
+    id: "supplier-costs",
+    title: "Non-refundable costs",
+    paragraphs: [
+      "Accommodation, domestic flights, park reservations, permits and third-party bookings may be subject to non-refundable supplier charges.",
+      "Where documented non-refundable supplier charges exceed the applicable cancellation fee, additional deductions may be made only when supported by the supplier charges and disclosed to the client. No cost will be charged twice.",
+    ],
+  },
+  {
+    id: "refunds",
+    title: "Refunds",
+    paragraphs: [
+      "Eligible refunds are processed after cancellation charges and applicable non-refundable expenses have been calculated. Refunds will be returned through the original payment method wherever reasonably possible.",
+      "Applicable bank transfer and currency conversion charges may be deducted. The client will receive a written breakdown of the refund calculation.",
+    ],
+  },
+  {
+    id: "amendments",
+    title: "Booking amendments",
+    paragraphs: [
+      "Requests to change confirmed travel dates, accommodation, destinations or the number of participants must be submitted in writing. Amendments are subject to availability, and a reasonable administrative fee may apply.",
+      "The client is responsible for additional supplier charges resulting from requested changes. Changes made close to departure may be subject to cancellation charges.",
+    ],
+  },
+  {
+    id: "cancellation-by-company",
+    title: "Cancellation by Ndauwo Safaris",
+    paragraphs: [
+      "If Ndauwo Safaris cancels a confirmed safari for reasons within its control, we will offer the client an alternative arrangement or an appropriate refund in accordance with the applicable agreement and law.",
+    ],
+  },
+  {
+    id: "force-majeure",
+    title: "Force majeure",
+    paragraphs: [
+      "Ndauwo Safaris is not responsible for circumstances beyond its reasonable control, including extreme weather, natural disasters, government restrictions, civil unrest or other unforeseen events.",
+      "We will make reasonable efforts to arrange alternative services, reschedule the trip or process eligible refunds, taking into account actual recoverable and non-recoverable costs.",
     ],
   },
   {
@@ -105,7 +142,9 @@ const termsSections: readonly LegalSection[] = [
     id: "law",
     title: "Applicable law & contact",
     paragraphs: [
-      "These terms are intended to be interpreted in accordance with the laws applicable to Ndauwo Safaris and the services provided.",
+      "These terms, including the Booking Cancellation, Refund & Amendment Policy, are subject to the applicable laws of the United Republic of Tanzania.",
+      "By confirming a booking and making payment, the client acknowledges that they have read, understood and agreed to this policy.",
+      "Ndauwo Safaris is based in Arusha, Tanzania. Our website is https://ndauwosafaris.co.tz.",
       "If you have questions about these Terms and Conditions or about a specific safari booking, please contact us before making a payment or confirming your arrangements.",
     ],
   },
