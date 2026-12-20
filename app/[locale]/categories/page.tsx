@@ -6,12 +6,30 @@ import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
 import { getCategories } from "@/lib/api/categories";
 import { getSiteSettings } from "@/lib/api/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Safari Categories | Ndauwo Safaris",
-  description:
-    "Browse Tanzania safari categories by style, budget, duration, and accommodation preference.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/categories",
+    // The root template appends the brand, so it is not repeated here.
+    title: "Tanzania Safari Types by Style & Budget",
+    description:
+      "Tanzania safaris grouped by travel style: budget camping, mid-range lodge and luxury, from three-day park trips to two-week northern-circuit itineraries.",
+    keywords: [
+      "types of Tanzania safari",
+      "budget safari Tanzania",
+      "luxury safari Tanzania",
+      "mid-range safari Tanzania",
+    ],
+  });
+}
 
 export default async function CategoriesPage() {
   const [categories, settings] = await Promise.all([

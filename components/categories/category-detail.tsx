@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Compass, Layers } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { PhotoCarousel } from "@/components/media/photo-carousel";
+import { PhotoGallery } from "@/components/media/photo-gallery";
 import { Reveal } from "@/components/motion/reveal";
 import { TourCard } from "@/components/tours/tour-card";
 import { TourScope } from "@/components/tours/tour-scope";
@@ -231,13 +231,12 @@ export function CategoryDetail({
       </section>
 
       {/* Category Image Carousel */}
-      <PhotoCarousel
+      <PhotoGallery
         images={category.gallery_images}
         fallbackImage={category.featured_image || undefined}
         fallbackCaption={category.name}
-        eyebrow="Category Gallery"
+        subject={category.name}
         title={`Inside ${category.name}`}
-        tone="sand"
       />
 
       {/* Available Packages + Duration, Budget & Accommodation Filters */}
@@ -247,7 +246,11 @@ export function CategoryDetail({
             <div>
               <p className="type-eyebrow text-gold">Available Packages</p>
               <h2 className="type-display mt-3 text-ink">
-                {category.name} Safaris
+                {/* Not every category name needs "Safaris" after it — "Wildlife
+                    Safaris Safaris" was the result when it did. */}
+                {/safari/i.test(category.name)
+                  ? "Safari programmes"
+                  : `${category.name} Safaris`}
               </h2>
             </div>
 

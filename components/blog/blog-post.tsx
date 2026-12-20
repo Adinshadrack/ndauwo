@@ -8,6 +8,7 @@ import {
   publishedLabel,
 } from "@/components/blog/story-card";
 import { Reveal } from "@/components/motion/reveal";
+import { RelatedLinks } from "@/components/seo/related-links";
 import { CtaLink } from "@/components/ui/cta";
 import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
@@ -82,6 +83,8 @@ interface BlogPostPageProps {
   post: BlogPost;
   /** Other stories in the same category, or the newest if none match. */
   relatedPosts: BlogPost[];
+  /** The safari category this story is filed under, when one matches by name. */
+  relatedCategory?: { name: string; slug: string };
   ctaImage?: string;
   phone?: string;
 }
@@ -94,6 +97,7 @@ interface BlogPostPageProps {
 export function BlogPostPage({
   post,
   relatedPosts,
+  relatedCategory,
   ctaImage,
   phone,
 }: BlogPostPageProps) {
@@ -224,6 +228,33 @@ export function BlogPostPage({
                 </p>
               </div>
             )}
+
+            {/* A story earns the visit; these links hand it to the pages that quote. */}
+            <RelatedLinks
+              className="mt-6 border-t border-ink/12 pt-4"
+              title="Safaris for this trip"
+              links={[
+                ...(relatedCategory
+                  ? [
+                      {
+                        label: `${relatedCategory.name} safaris`,
+                        href: `/categories/${relatedCategory.slug}`,
+                        description: "Programmes filed under this style.",
+                      },
+                    ]
+                  : []),
+                {
+                  label: "Tanzania safari packages",
+                  href: "/tours",
+                  description: "Days, parks and per-person prices.",
+                },
+                {
+                  label: "Tanzania safari destinations",
+                  href: "/destinations",
+                  description: "The parks and mountains behind this story.",
+                },
+              ]}
+            />
 
             <div className="mt-6 border-t border-ink/12 pt-4">
               <p className="type-badge uppercase text-ink-soft">

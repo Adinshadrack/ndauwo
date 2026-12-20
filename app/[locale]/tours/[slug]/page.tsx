@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/reveal";
-import { PhotoCarousel } from "@/components/media/photo-carousel";
+import { PhotoGallery } from "@/components/media/photo-gallery";
 import { JourneyStrip } from "@/components/tours/journey-strip";
 import { RelatedTours } from "@/components/tours/related-tours";
 import { RouteMap } from "@/components/tours/route-map";
@@ -25,10 +25,18 @@ import {
   coordinatesForPlace,
   openStreetMapLink,
 } from "@/lib/map/places";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  RelatedLinks,
+  type RelatedLinkItem,
+} from "@/components/seo/related-links";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema, tourProductSchema } from "@/lib/seo/schema";
 
 type TourDetailsPageProps = {
   params: Promise<{
     slug: string;
+    locale: string;
   }>;
 };
 
@@ -43,46 +51,65 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: TourDetailsPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
 
-  const tour = await getTour(slug);
+  let tour;
 
-  const title = `${tour.name} | Ndauwo Safaris`;
+  try {
+    tour = await getTour(slug);
+  } catch {
+    // A missing safari should be a real 404, not a 200 carrying fallback metadata.
+    notFound();
+  }
 
-  const description =
-    tour.short_description || `Explore ${tour.name} with Ndauwo Safaris.`;
+  const duration = tourDuration(tour);
+  const price =
+    tour.price && Number(tour.price) > 0
+      ? formatAmount(tour.currency, tour.price)
+      : "";
 
-  return {
-    title,
-    description,
-
-    openGraph: {
-      title,
-      description,
-      type: "website",
-
-      images: tour.featured_image
-        ? [
-            {
-              url: tour.featured_image,
-              width: 1200,
-              height: 630,
-              alt: tour.name,
-            },
-          ]
-        : undefined,
-    },
-
-    alternates: {
-      canonical: `/tours/${tour.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    locale,
+    path: `/tours/${tour.slug}`,
+    /*
+     * Duration and price are the two facts the search result has to carry: the
+     * root template appends the brand, so they lead instead.
+     */
+    title: [
+      tour.name,
+      [
+        duration.days > 0
+          ? `${duration.days} ${duration.days === 1 ? "Day" : "Days"}`
+          : null,
+        price ? `from ${price}` : null,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    ]
+      .filter(Boolean)
+      .join(": "),
+    description: [
+      tour.short_description?.trim(),
+      duration.days > 0 ? `${duration.label}.` : null,
+      price ? `${price} per person.` : null,
+      tour.destination?.name ? `Departs Arusha for ${tour.destination.name}.` : null,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 320),
+    keywords: [
+      tour.name,
+      tour.destination?.name ? `${tour.destination.name} safari` : "",
+      tour.category ? `${tour.category} Tanzania` : "",
+      "Tanzania safari package",
+    ].filter(Boolean),
+  });
 }
 
 export default async function TourDetailsPage({
   params,
 }: TourDetailsPageProps) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
 
   let tour;
 
@@ -126,8 +153,47 @@ export default async function TourDetailsPage({
       : null;
   const mapPoints = destination ? [ARUSHA_ORIGIN, destination] : [ARUSHA_ORIGIN];
 
+  // Contextual links out of this programme into the guide pages that answer the
+  // next question a traveller asks, all with descriptive anchor text.
+  const relatedLinks: RelatedLinkItem[] = [
+    ...(tour.destination?.slug
+      ? [
+          {
+            label: `${tour.destination.name} safari guide`,
+            href: `/destinations/${tour.destination.slug}`,
+            description: "Where it is, when to go and what the programmes cover.",
+          },
+        ]
+      : []),
+    ...(tour.tour_category?.slug
+      ? [
+          {
+            label: `${tour.tour_category.name} safaris`,
+            href: `/categories/${tour.tour_category.slug}`,
+            description: "Other programmes in this travel style.",
+          },
+        ]
+      : []),
+    {
+      label: "All Tanzania safari packages",
+      href: "/tours",
+      description: "Compare every programme by days and price.",
+    },
+  ];
+
   return (
     <main className="bg-canvas">
+      <JsonLd data={tourProductSchema(tour, locale)} />
+      <JsonLd
+        data={breadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Safari programmes", path: "/tours" },
+            { name: tour.name, path: `/tours/${tour.slug}` },
+          ],
+          locale,
+        )}
+      />
       <TourHero tour={tour} durationLabel={duration.label} />
 
       {(tour.price || pricingTiers.length > 0) && (
@@ -169,17 +235,22 @@ export default async function TourDetailsPage({
               enquiryHref={enquiryHref}
               whatsappHref={whatsappHref}
             />
+
+            <RelatedLinks
+              title="Where this goes"
+              links={relatedLinks}
+              tone="card"
+            />
           </Reveal>
         </div>
       </div>
 
-      <PhotoCarousel
+      <PhotoGallery
         images={tour.gallery_images}
         fallbackImage={tour.featured_image || undefined}
         fallbackCaption={tour.name}
-        eyebrow="Safari Gallery"
-        title={`Moments from ${tour.name}`}
-        tone="canvas"
+        subject={tour.name}
+        title={`Scenes from ${tour.name}`}
       />
 
       {tour.itinerary.length > 0 && (

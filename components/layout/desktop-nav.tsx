@@ -41,7 +41,7 @@ export function DesktopNav({
   };
 
   return (
-    <nav className="hidden items-center gap-8 xl:flex">
+    <nav aria-label="Primary" className="hidden items-center gap-8 xl:flex">
       {/* 1. HOME */}
       <div className="group relative flex h-full items-center">
         <Link
@@ -77,7 +77,7 @@ export function DesktopNav({
             <div className="grid grid-cols-4 gap-8 p-8">
               {/* Col 1 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Tanzania Parks</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Tanzania Parks</p>
                 <p className="mb-6 text-sm text-gray-600 leading-relaxed">
                   Northern Circuit classics, quieter southern parks, and the Zanzibar coast.
                 </p>
@@ -89,7 +89,7 @@ export function DesktopNav({
               
               {/* Col 2 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Regions</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Regions</p>
                 <ul className="space-y-3">
                   {regions.map(r => (
                     <li key={r}>
@@ -103,7 +103,7 @@ export function DesktopNav({
 
               {/* Col 3 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Featured Parks</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Featured Parks</p>
                 <ul className="space-y-3">
                   {destinations.slice(0, 5).map(d => (
                     <li key={d.id}>
@@ -161,7 +161,7 @@ export function DesktopNav({
             <div className="grid grid-cols-4 gap-8 p-8">
               {/* Col 1 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Tanzania Safaris</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Tanzania Safaris</p>
                 <p className="mb-6 text-sm text-gray-600 leading-relaxed">
                   Private, tailor-made and small-group safaris across Tanzania&apos;s Northern Circuit.
                 </p>
@@ -182,7 +182,7 @@ export function DesktopNav({
               
               {/* Col 2 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Safari Categories</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Safari Categories</p>
                 <ul className="space-y-2">
                   {safariStyles.map((item) => (
                     <li key={item.href}>
@@ -196,7 +196,7 @@ export function DesktopNav({
 
               {/* Col 3 */}
               <div>
-                <h4 className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Most Booked</h4>
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">Most Booked</p>
                 <ul className="space-y-4">
                   {tours.slice(0, 4).map(t => (
                     <li key={t.id}>

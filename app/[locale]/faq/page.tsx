@@ -3,20 +3,47 @@ import { CtaLink } from "@/components/ui/cta";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
+import type { Metadata } from "next";
+
+import { JsonLd } from "@/components/seo/json-ld";
 import { getFAQs } from "@/lib/api/faqs";
 import { getSiteSettings } from "@/lib/api/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { faqPageSchema } from "@/lib/seo/schema";
 
-export const metadata = {
-  title: "Frequently Asked Questions",
-  description:
-    "Find answers to common questions about planning a safari with Ndauwo Safaris.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
 
-export default async function FAQPage() {
+  return buildPageMetadata({
+    locale,
+    path: "/faq",
+    title: "Tanzania Safari FAQ: Costs, Dates & Deposits",
+    description:
+      "What a Tanzania safari costs, when to travel, how deposits and cancellations work, group sizes, lodges and what a day on the road looks like — answered before you book.",
+    keywords: [
+      "how much does a Tanzania safari cost",
+      "best time to go on safari in Tanzania",
+      "safari deposit and cancellation",
+      "Tanzania safari questions",
+    ],
+  });
+}
+
+export default async function FAQPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const [faqs, settings] = await Promise.all([getFAQs(), getSiteSettings()]);
 
   return (
     <main className="bg-canvas">
+      {faqs.length > 0 ? <JsonLd data={faqPageSchema(faqs, locale)} /> : null}
       <PhotoHero
         align="center"
         eyebrow="Need to know"

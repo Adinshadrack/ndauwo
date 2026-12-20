@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "motion/react"; // Added imports
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
-import { useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,7 +30,6 @@ export function SearchDialog({
   open,
   setOpen,
 }: SearchDialogProps) {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   
   const maximumTourPrice = Math.max(
@@ -112,10 +111,13 @@ export function SearchDialog({
       (dest.region || "").toLowerCase().includes(normalizedQuery)
   );
 
-  const handleNavigate = (path: string) => {
+  /**
+   * Results are real anchors rather than `onClick` buttons: crawlers can follow
+   * them, and visitors keep middle-click and "open in new tab".
+   */
+  const closeOnNavigate = () => {
     setOpen(false);
     setQuery("");
-    router.push(path);
   };
 
   return (
@@ -302,9 +304,10 @@ export function SearchDialog({
                     </h3>
                     <div className="flex flex-col gap-2">
                       {filteredTours.map((tour) => (
-                        <button
+                        <Link
                           key={tour.id}
-                          onClick={() => handleNavigate(`/tours/${tour.slug}`)}
+                          href={`/tours/${tour.slug}`}
+                          onClick={closeOnNavigate}
                           className="group flex w-full items-center gap-4 rounded-lg p-2 text-left transition-colors hover:bg-gray-50"
                         >
                           <div className="relative h-[60px] w-[60px] shrink-0 overflow-hidden rounded-md bg-gray-200">
@@ -325,7 +328,7 @@ export function SearchDialog({
                               {tour.duration_days} Days / {tour.duration_nights} Nights · {tour.category}
                             </p>
                           </div>
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -339,9 +342,10 @@ export function SearchDialog({
                     </h3>
                     <div className="flex flex-col gap-2">
                       {filteredDestinations.map((dest) => (
-                        <button
+                        <Link
                           key={dest.id}
-                          onClick={() => handleNavigate(`/destinations/${dest.slug}`)}
+                          href={`/destinations/${dest.slug}`}
+                          onClick={closeOnNavigate}
                           className="group flex w-full items-center gap-4 rounded-lg p-2 text-left transition-colors hover:bg-gray-50"
                         >
                           <div className="relative h-[60px] w-[60px] shrink-0 overflow-hidden rounded-md bg-gray-200">
@@ -362,7 +366,7 @@ export function SearchDialog({
                               {dest.region}
                             </p>
                           </div>
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   </div>

@@ -8,12 +8,23 @@ import {
 import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
 import { getSiteSettings } from "@/lib/api/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description:
-    "Read the terms and conditions governing safari inquiries, bookings, payments, cancellations, and travel with Ndauwo Safaris.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/terms",
+    title: "Terms & Conditions",
+    description:
+      "Read the terms and conditions governing safari inquiries, bookings, payments, cancellations, and travel with Ndauwo Safaris.",
+  });
+}
 
 const LAST_UPDATED = "December 2026";
 

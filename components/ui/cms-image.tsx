@@ -9,9 +9,14 @@ type ImageVariant =
   | "avatar"
   | "logo";
 
-interface CmsImageProps extends Omit<ImageProps, "fill"> {
+interface CmsImageProps extends Omit<ImageProps, "fill" | "alt"> {
   variant?: ImageVariant;
   fill?: boolean;
+  /**
+   * Required, not optional: every CMS image either describes its subject or is
+   * explicitly decorative with "".
+   */
+  alt: string;
 }
 
 const variantClasses: Record<ImageVariant, string> = {
@@ -28,11 +33,13 @@ export function CmsImage({
   variant = "tour",
   fill = true,
   className = "",
+  alt,
   ...props
 }: CmsImageProps) {
   return (
     <Image
       {...props}
+      alt={alt}
       fill={fill}
       className={`${variantClasses[variant]} ${className}`}
     />

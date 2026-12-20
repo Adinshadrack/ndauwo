@@ -8,12 +8,23 @@ import {
 import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
 import { getSiteSettings } from "@/lib/api/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description:
-    "How Ndauwo Safaris collects, uses and protects the details you share through newsletter sign-ups and safari enquiries.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/privacy",
+    title: "Privacy policy",
+    description:
+      "How Ndauwo Safaris collects, uses and protects the details you share through newsletter sign-ups and safari enquiries.",
+  });
+}
 
 const privacySections: readonly LegalSection[] = [
   {

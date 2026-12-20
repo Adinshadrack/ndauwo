@@ -26,7 +26,7 @@ export default async function HomePage() {
     ]);
 
   return (
-    <>
+    <main>
       <Hero settings={settings} tours={tours} />
       <MeetTheTeam />
       <FeaturedTours categories={categories} tours={tours} />
@@ -35,6 +35,6 @@ export default async function HomePage() {
       <Testimonials testimonials={testimonials} />
       <HomeCTA settings={settings} />
       <FAQs faqs={faqs} />
-    </>
+    </main>
   );
 }

@@ -7,12 +7,28 @@ import { InquiryForm } from "@/components/contact/inquiry-form";
 import { SiteMap } from "@/components/contact/site-map";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTours } from "@/lib/api/tours";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact & Safari Inquiry",
-  description:
-    "Contact Ndauwo Safaris and start planning your Tanzania safari adventure.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/contact",
+    title: "Contact & Safari Enquiry",
+    description:
+      "Send your travel dates, party size and the parks you want to see. A planner in Arusha replies with a written programme and a final quotation — no payment online.",
+    keywords: [
+      "plan a Tanzania safari",
+      "Tanzania safari quote",
+      "contact safari operator Arusha",
+    ],
+  });
+}
 
 interface ContactPageProps {
   searchParams: Promise<{

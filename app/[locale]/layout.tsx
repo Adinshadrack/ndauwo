@@ -1,69 +1,128 @@
 import type { Metadata } from "next";
 import { MotionConfig } from "motion/react";
+import { Caveat, Montagu_Slab, Montserrat } from "next/font/google";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
+import { SiteSchema } from "@/components/seo/site-schema";
+import { isLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTours } from "@/lib/api/tours";
 import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
-import { LocalBusinessSchema } from "@/components/seo/local-business-schema";
-import { getMessages, setRequestLocale } from "next-intl/server";
-import { NextIntlClientProvider } from "next-intl";
-import { isLocale } from "@/i18n/routing";
-import { notFound } from "next/navigation";
-import { Analytics } from "@vercel/analytics/next";
-import { SITE_URL_OBJECT } from "@/lib/site-url";
-import Script from "next/script";
+import { buildAlternates, isSiteLocale } from "@/lib/seo/metadata";
+import {
+  SITE_DEFAULT_DESCRIPTION,
+  SITE_DEFAULT_TITLE,
+  SITE_KEYWORDS,
+  SITE_NAME,
+} from "@/lib/seo/site";
+import { SITE_URL, SITE_URL_OBJECT } from "@/lib/site-url";
 
 import "./globals.css";
 import "flag-icons/css/flag-icons.min.css";
 
-export const metadata: Metadata = {
-  metadataBase: SITE_URL_OBJECT,
-  title: {
-    default: "Ndauwo Safaris | Tanzania Safari Adventures",
-    template: "%s | Ndauwo Safaris",
-  },
-  description:
-    "Experience unforgettable Tanzania safari adventures with Ndauwo Safaris. Discover wildlife, breathtaking landscapes and authentic African experiences.",
-  keywords: [
-    "Tanzania safaris",
-    "Tanzania safari",
-    "African safari",
-    "Serengeti safari",
-    "Ngorongoro safari",
-    "wildlife safari Tanzania",
-    "Ndauwo Safaris",
-  ],
-  authors: [{ name: "Ndauwo Safaris" }],
-  creator: "Ndauwo Safaris",
-  publisher: "Ndauwo Safaris",
-  openGraph: {
-    type: "website",
-    siteName: "Ndauwo Safaris",
-    title: "Ndauwo Safaris | Tanzania Safari Adventures",
-    description:
-      "Discover unforgettable wildlife experiences and Tanzania safari adventures with Ndauwo Safaris.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ndauwo Safaris Tanzania",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ndauwo Safaris | Tanzania Safari Adventures",
-    description:
-      "Discover unforgettable Tanzania safari adventures with Ndauwo Safaris.",
-    images: ["/og-image.jpg"],
-  },
-  robots: { index: true, follow: true },
+/**
+ * Fonts are self-hosted and fingerprinted by the compiler, so the browser can
+ * preload them and the first paint never waits on a third-party stylesheet.
+ * The generated custom properties are consumed in `globals.css`.
+ */
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  variable: "--font-caveat",
+});
+
+const montaguSlab = Montagu_Slab({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-montagu-slab",
+  // Only the tour headings use it, and never above the fold.
+  preload: false,
+});
+
+const OG_LOCALES: Record<string, string> = {
+  en: "en_GB",
+  fr: "fr_FR",
+  es: "es_ES",
+  sw: "sw_KE",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const ogLocale = isSiteLocale(locale) ? OG_LOCALES[locale] : OG_LOCALES.en;
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+  return {
+    metadataBase: SITE_URL_OBJECT,
+    applicationName: SITE_NAME,
+    title: {
+      default: SITE_DEFAULT_TITLE,
+      template: `%s | ${SITE_NAME}`,
+    },
+    description: SITE_DEFAULT_DESCRIPTION,
+    keywords: SITE_KEYWORDS,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    category: "travel",
+    alternates: buildAlternates({ locale, path: "/" }),
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: SITE_DEFAULT_TITLE,
+      description: SITE_DEFAULT_DESCRIPTION,
+      url: SITE_URL,
+      locale: ogLocale,
+      // The image comes from `app/[locale]/opengraph-image.tsx`, which Next wires
+      // into og:image and twitter:image automatically.
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: SITE_DEFAULT_TITLE,
+      description: SITE_DEFAULT_DESCRIPTION,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    formatDetection: {
+      telephone: true,
+      address: true,
+      email: true,
+    },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -87,17 +146,42 @@ export default async function RootLayout({
   ]);
   const messages = await getMessages();
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
-    <html lang="en">
-      <Analytics />
-      <head>
-        {GA_ID && (
+    <html
+      lang={locale}
+      className={`${montserrat.variable} ${caveat.variable} ${montaguSlab.variable}`}
+    >
+      <body className="font-body antialiased bg-[#FCFAF4]">
+        <NextIntlClientProvider messages={messages} locale={locale}>
+          {/* Every motion component honours the visitor's reduced-motion setting. */}
+          <MotionConfig reducedMotion="user">
+            <SiteSchema settings={settings} locale={locale} />
+            <ScrollToTop />
+            <Header
+              settings={settings}
+              tours={tours}
+              categories={categories}
+              destinations={destinations}
+            />
+            {/*
+              Pages own the single <main> landmark; this wrapper only carries the
+              fixed-header offset, so the document never exposes two `<main>`s.
+            */}
+            <div className="pt-[88px] sm:pt-[100px] lg:pt-[114px]">
+              {children}
+            </div>
+            <Footer settings={settings} />
+            <FloatingWhatsApp settings={settings} />
+          </MotionConfig>
+        </NextIntlClientProvider>
+        <Analytics />
+        {GA_ID ? (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
               strategy="afterInteractive"
             />
-
             <Script id="google-analytics" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
@@ -108,27 +192,7 @@ export default async function RootLayout({
               `}
             </Script>
           </>
-        )}
-      </head>
-      <body className="font-body antialiased bg-[#FCFAF4]">
-        <NextIntlClientProvider messages={messages} locale={locale}>
-          {/* Every motion component honours the visitor's reduced-motion setting. */}
-          <MotionConfig reducedMotion="user">
-            <LocalBusinessSchema />
-            <ScrollToTop />
-            <Header
-              settings={settings}
-              tours={tours}
-              categories={categories}
-              destinations={destinations}
-            />
-            <main className="pt-[88px] sm:pt-[100px] lg:pt-[114px]">
-              {children}
-            </main>
-            <Footer settings={settings} />
-            <FloatingWhatsApp settings={settings} />
-          </MotionConfig>
-        </NextIntlClientProvider>
+        ) : null}
       </body>
     </html>
   );

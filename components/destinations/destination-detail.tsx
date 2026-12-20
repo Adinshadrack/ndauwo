@@ -1,7 +1,8 @@
 import { ChevronRight, MapPin } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { PhotoCarousel } from "@/components/media/photo-carousel";
+import { PhotoGallery } from "@/components/media/photo-gallery";
+import { RelatedLinks } from "@/components/seo/related-links";
 import { Reveal } from "@/components/motion/reveal";
 import { TourCard } from "@/components/tours/tour-card";
 import { CtaLink } from "@/components/ui/cta";
@@ -137,18 +138,39 @@ export function DestinationDetail({
             >
               All destinations
             </Link>
+
+            <RelatedLinks
+              className="mt-6 border-t border-ink/12 pt-2"
+              title="Keep planning"
+              links={[
+                {
+                  label: "Tanzania safari packages",
+                  href: "/tours",
+                  description: "Every programme with its days and per-person price.",
+                },
+                {
+                  label: "Safari styles and budgets",
+                  href: "/categories",
+                  description: "Budget camping, mid-range lodge and luxury trips.",
+                },
+                {
+                  label: `Ask about ${destination.name}`,
+                  href: planHref,
+                  description: "Dates in, written programme and quote back.",
+                },
+              ]}
+            />
           </Reveal>
         </div>
       </section>
 
       {/* Destination image carousel */}
-      <PhotoCarousel
+      <PhotoGallery
         images={destination.gallery_images}
         fallbackImage={destination.image_url || undefined}
         fallbackCaption={destination.name}
-        eyebrow="Destination Gallery"
+        subject={destination.name}
         title={`Scenes from ${destination.name}`}
-        tone="sand"
       />
 
       {/* The programmes that reach it, in the same card as the rest of the site. */}

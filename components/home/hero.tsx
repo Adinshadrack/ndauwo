@@ -11,8 +11,6 @@ import { Pill } from "@/components/ui/pill";
 import { temporaryImages } from "@/lib/constants/images";
 import type { SiteSettings, Tour } from "@/types/api";
 
-const HEADLINE_LINES = ["A Journey Into The", "Heart Of Africa"] as const;
-
 /** Hero-featured tours rotate as offer slides; cap the set so the counter stays meaningful. */
 const HERO_SLIDE_LIMIT = 5;
 const AUTOPLAY_MS = 7000;
@@ -23,6 +21,21 @@ const TRUST_POINTS = [
   "Expert local guides",
   "24/7 trip support",
 ] as const;
+
+/**
+ * The CMS "about" field doubles as the hero headline. It is sometimes a
+ * paragraph rather than a headline, which turns the page's h1 into a wall of
+ * text; past a sensible headline length the keyword-bearing default takes over.
+ */
+function heroHeadline(about: string | undefined): string {
+  const value = about?.trim();
+
+  if (value && value.length <= 72) {
+    return value;
+  }
+
+  return "Tanzania safari tours, tailor-made from Arusha";
+}
 
 interface HeroProps {
   settings: SiteSettings;
@@ -224,11 +237,7 @@ export function Hero({ settings, tours }: HeroProps) {
           </div>
 
           <h1 className="type-display animate-rise mt-5 text-white [animation-delay:90ms]">
-            
-              <span  className="block">
-                {settings.about?.trim() || "Discover the wild beauty of Tanzania with our expert-led safaris."}
-              </span>
-            
+            <span className="block">{heroHeadline(settings.about)}</span>
           </h1>
 
           <div className="animate-rise mt-8 flex w-full flex-col items-stretch gap-3 [animation-delay:180ms] sm:flex-row sm:items-center">

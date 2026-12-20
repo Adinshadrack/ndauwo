@@ -140,7 +140,10 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
             </div>
 
             {/* Centered Navigation Links */}
-            <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8">
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-1 flex-col items-center justify-center gap-6 py-8"
+            >
               {navigation.map((item) => (
                 <Link
                   key={item.href}
@@ -151,7 +154,7 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                   {item.label}
                 </Link>
               ))}
-            </div>
+            </nav>
 
             {/* Bottom Actions */}
             <div className="flex flex-col gap-4 border-t border-gray-200 pt-6 pb-4">

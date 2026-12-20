@@ -3,12 +3,29 @@ import type { Metadata } from "next";
 import { getDestinations } from "@/lib/api/destinations";
 import { getSiteSettings } from "@/lib/api/settings";
 import { DestinationsPage } from "@/components/destinations/destinations-page";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Destinations",
-  description:
-    "Explore Tanzania's incredible safari destinations with Ndauwo Safaris.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/destinations",
+    title: "Tanzania Safari Destinations",
+    description:
+      "Where our safaris go: the Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara, Arusha National Park and Kilimanjaro, each with the programmes that reach it.",
+    keywords: [
+      "Serengeti National Park",
+      "Ngorongoro Crater",
+      "Tarangire National Park",
+      "Tanzania safari parks",
+    ],
+  });
+}
 
 interface DestinationsPageRouteProps {
   searchParams: Promise<{

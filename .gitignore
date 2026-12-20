@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# The example file carries only placeholder values and documents every variable
+# the SEO/metadata layer reads, so it belongs in the repo.
+!.env.example
 
 # vercel
 .vercel

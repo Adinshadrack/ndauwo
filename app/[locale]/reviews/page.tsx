@@ -5,11 +5,30 @@ import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 
-export const metadata = {
-  title: "Guest Reviews",
-  description:
-    "Read what guests say about their safari experiences with Ndauwo Safaris.",
-};
+import type { Metadata } from "next";
+
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildPageMetadata({
+    locale,
+    path: "/reviews",
+    title: "Traveller Reviews of Ndauwo Safaris",
+    description:
+      "Reviews left by guests after their safaris, in their own words, with the platform each one was written on.",
+    keywords: [
+      "Ndauwo Safaris reviews",
+      "Tanzania safari reviews",
+      "Tripadvisor Tanzania safari operator",
+    ],
+  });
+}
 
 export default async function ReviewsPage() {
   const [testimonials, settings] = await Promise.all([

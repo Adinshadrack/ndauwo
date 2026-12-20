@@ -1,14 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/montserrat/400.css";
-@import "@fontsource/montserrat/500.css";
-@import "@fontsource/montserrat/600.css";
-@import "@fontsource/montserrat/700.css";
-@import "@fontsource/montserrat/800.css";
-@import "@fontsource/caveat/400.css";
-@import "@fontsource/montagu-slab/400.css";
-@import "@fontsource/montagu-slab/700.css";
+/* Web fonts are loaded by `next/font` in app/[locale]/layout.tsx, which
+   self-hosts the files, preloads them and exposes the custom properties used
+   below. Importing @fontsource CSS here would render-block on a second copy. */
 /* Article bodies (the journal post) are styled through prose. */
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
@@ -97,12 +92,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --font-body: "Montserrat", sans-serif;
-  --font-primary: "Montserrat", Arial, sans-serif;
+  --font-body: var(--font-montserrat), sans-serif;
+  --font-primary: var(--font-montserrat), Arial, sans-serif;
   /* Secondary copy uses the same family so body copy never falls back to Arial. */
-  --font-secondary: "Montserrat", sans-serif;
-  --font-accent: "Caveat", cursive;
-  --font-tour: "Montagu Slab", Georgia, serif;
+  --font-secondary: var(--font-montserrat), sans-serif;
+  --font-accent: var(--font-caveat), cursive;
+  --font-tour: var(--font-montagu-slab), Georgia, serif;
 }
 
 @layer components {

@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlogPostPage } from "@/components/blog/blog-post";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getBlogPost, getBlogPosts } from "@/lib/api/blog";
+import { getCategories } from "@/lib/api/categories";
 import { getSiteSettings } from "@/lib/api/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { blogPostingSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
 interface BlogDetailPageProps {
   params: Promise<{
     slug: string;
+    locale: string;
   }>;
 }
 
@@ -22,50 +27,37 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: BlogDetailPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
 
   try {
     const post = await getBlogPost(slug);
 
-    return {
+    return buildPageMetadata({
+      locale,
+      path: `/blog/${post.slug}`,
       title: post.seo_title || post.title,
       description:
         post.seo_description ||
         post.excerpt ||
         `Read ${post.title} from Ndauwo Safaris.`,
-      alternates: {
-        canonical: `/blog/${post.slug}`,
-      },
-      openGraph: {
-        title: post.seo_title || post.title,
-        description:
-          post.seo_description ||
-          post.excerpt ||
-          `Read ${post.title} from Ndauwo Safaris.`,
-        images: post.featured_image
-          ? [
-              {
-                url: post.featured_image,
-                width: 1200,
-                height: 630,
-                alt: post.title,
-              },
-            ]
-          : undefined,
-        type: "article",
-      },
-    };
+      keywords: [
+        post.category ? `${post.category} Tanzania` : "",
+        "Tanzania safari guide",
+        "Serengeti travel advice",
+      ].filter(Boolean),
+      openGraphType: "article",
+      publishedTime: post.published_at || post.created_at,
+      modifiedTime: post.updated_at,
+    });
   } catch {
-    return {
-      title: "Safari Journal",
-    };
+    notFound();
   }
 }
 
 export default async function BlogDetailPage({
   params,
 }: BlogDetailPageProps) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
 
   let post;
 
@@ -75,10 +67,20 @@ export default async function BlogDetailPage({
     notFound();
   }
 
-  const [posts, settings] = await Promise.all([
+  const [posts, settings, categories] = await Promise.all([
     getBlogPosts(),
     getSiteSettings(),
+    getCategories().catch(() => []),
   ]);
+
+  /* The story's category is free text; link it only when a category page exists. */
+  const relatedCategory = post.category
+    ? categories.find(
+        (category) =>
+          category.name.trim().toLowerCase() ===
+          post.category.trim().toLowerCase(),
+      )
+    : undefined;
 
   /** Same category first, then the newest of the rest, so the band is never empty. */
   const others = posts.filter((item) => item.slug !== post.slug);
@@ -91,11 +93,29 @@ export default async function BlogDetailPage({
   ].slice(0, 3);
 
   return (
-    <BlogPostPage
-      post={post}
-      relatedPosts={relatedPosts}
-      ctaImage={settings.hero_image_url}
-      phone={settings.phone}
-    />
+    <>
+      <JsonLd data={blogPostingSchema(post, locale)} />
+      <JsonLd
+        data={breadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Safari journal", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ],
+          locale,
+        )}
+      />
+      <BlogPostPage
+        post={post}
+        relatedPosts={relatedPosts}
+        relatedCategory={
+          relatedCategory
+            ? { name: relatedCategory.name, slug: relatedCategory.slug }
+            : undefined
+        }
+        ctaImage={settings.hero_image_url}
+        phone={settings.phone}
+      />
+    </>
   );
 }
