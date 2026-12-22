@@ -85,10 +85,51 @@ export function truncateForSerp(text: string, max = 158): string {
   }
 
   const lastSpace = cut.lastIndexOf(" ");
+  const body = cut
+    .slice(0, lastSpace > 0 ? lastSpace : max)
+    .replace(/[,;:.]$/, "");
+
+  // The ellipsis counts towards the budget: appending it to a full-length body
+  // produced 159 character descriptions, which is the thing being avoided.
+  return `${body.slice(0, max - 1).trimEnd()}…`;
+}
+
+/**
+ * Search results cut titles at about 60 characters (roughly 561px), and Google
+ * appends the site name itself when there is room for it. The root layout's
+ * `title.template` appends " | Ndauwo Safaris" unconditionally, which pushed 16
+ * pages to 61–75 characters — every tour and destination page, plus the FAQ.
+ *
+ * This budgets the whole string instead: the brand is kept when the result fits,
+ * dropped when it does not, and the page title is only cut in the rare case where
+ * it alone is over budget. Returning `{ absolute }` is what lets a page opt out
+ * of the parent template.
+ */
+const TITLE_MAX = 60;
+
+function cutAtWord(text: string, max: number): string {
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
 
   return `${cut
-    .slice(0, lastSpace > 0 ? lastSpace : max)
-    .replace(/[,;:.]$/, "")}…`;
+    .slice(0, lastSpace > max * 0.6 ? lastSpace : max)
+    .replace(/[,;:.!?-]$/, "")}…`;
+}
+
+export function titleWithBrand(title: string, brand = SITE_NAME): string {
+  const clean = title.replace(/\s+/g, " ").trim();
+
+  if (!clean) {
+    return brand;
+  }
+
+  const branded = `${clean} | ${brand}`;
+
+  if (branded.length <= TITLE_MAX) {
+    return branded;
+  }
+
+  return clean.length <= TITLE_MAX ? clean : cutAtWord(clean, TITLE_MAX);
 }
 
 function isLocaleTranslated(locale: string): boolean {
@@ -169,9 +210,10 @@ export function buildPageMetadata({
   const ogLocale = isSiteLocale(locale) ? OG_LOCALES[locale] : OG_LOCALES.en;
 
   const finalDescription = truncateForSerp(description);
+  const finalTitle = titleWithBrand(title);
 
   const shared = {
-    title,
+    title: finalTitle,
     description: finalDescription,
     // Built from the canonical itself, so `og:url` can never disagree with the
     // canonical tag (a cookie-selected locale used to leak into this value).
@@ -186,14 +228,16 @@ export function buildPageMetadata({
       : { ...shared, type: "website" };
 
   return {
-    title,
+    // `absolute` bypasses the root layout's `%s | Ndauwo Safaris` template: the
+    // brand is already accounted for inside the budget above.
+    title: { absolute: finalTitle },
     description: finalDescription,
     ...(keywords?.length ? { keywords } : {}),
     alternates,
     openGraph,
     twitter: {
       card: "summary_large_image",
-      title,
+      title: finalTitle,
       description: finalDescription,
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),

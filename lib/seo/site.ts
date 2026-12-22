@@ -12,8 +12,13 @@ export const SITE_TAGLINE = "Tanzania Safari Tours";
  * safari tours") rather than the brand, which nobody searches for yet.
  */
 export const SITE_DEFAULT_TITLE = `Tanzania Safari Tours & Packages | ${SITE_NAME}`;
+/**
+ * Kept under 158 characters, the point where Google truncates a description.
+ * The previous wording ran to 189 and was the one description Ahrefs flagged as
+ * too long on the live site.
+ */
 export const SITE_DEFAULT_DESCRIPTION =
-  "Private Tanzania safari tours from Arusha to the Serengeti, Ngorongoro Crater, Tarangire and Kilimanjaro. Compare programmes by price and duration, then send your dates for a written quote.";
+  "Private Tanzania safaris from Arusha to the Serengeti, Ngorongoro Crater, Tarangire and Kilimanjaro. Compare programmes by days and price; ask for a quote.";
 
 /**
  * Root keyword set. Kept short and specific: search engines read the page, so

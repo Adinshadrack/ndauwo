@@ -14,14 +14,18 @@ import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { SiteSchema } from "@/components/seo/site-schema";
-import { isLocale } from "@/i18n/routing";
+import { isLocale, routing } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTestimonials } from "@/lib/api/testimonials";
 import { getTours } from "@/lib/api/tours";
 import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
 import { reviewSummary } from "@/lib/reviews";
-import { buildAlternates, isSiteLocale } from "@/lib/seo/metadata";
+import {
+  buildAlternates,
+  isSiteLocale,
+  truncateForSerp,
+} from "@/lib/seo/metadata";
 import {
   SITE_DEFAULT_DESCRIPTION,
   SITE_DEFAULT_TITLE,
@@ -68,6 +72,31 @@ const OG_LOCALES: Record<string, string> = {
   sw: "sw_KE",
 };
 
+/**
+ * Prerendering the locale that actually gets traffic.
+ *
+ * Without params to generate, `/[locale]` had none, so every page rendered on
+ * demand: each request ran the server component, awaited six CMS calls and
+ * re-rendered the tree. Measured against production, warm requests still came
+ * back `X-Vercel-Cache: MISS` at ~900ms TTFB — the page Ahrefs reported as
+ * "slow page". With this, the English HTML is built once and served from the
+ * edge, and `revalidate` refreshes it on the 300 second window the API reads use.
+ *
+ * Only the default locale is prerendered: `TRANSLATED_LOCALES` is empty, so the
+ * other three render the same English page and canonicalise to `/`. Building all
+ * four quadrupled build time (191 pages, several hitting the 60 second per-page
+ * limit against a slow API) to produce duplicates. Add locales here when
+ * `lib/seo/metadata.ts` starts listing them as translated.
+ *
+ * The tours listing stays dynamic on purpose — it reads `searchParams`, and
+ * filters belong in the URL rather than in a cached page.
+ */
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [{ locale: routing.defaultLocale }];
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -76,6 +105,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const ogLocale = isSiteLocale(locale) ? OG_LOCALES[locale] : OG_LOCALES.en;
   const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  // The constant is already under the limit; this is a guard for future edits.
+  const defaultDescription = truncateForSerp(SITE_DEFAULT_DESCRIPTION);
 
   return {
     metadataBase: SITE_URL_OBJECT,
@@ -84,7 +115,7 @@ export async function generateMetadata({
       default: SITE_DEFAULT_TITLE,
       template: `%s | ${SITE_NAME}`,
     },
-    description: SITE_DEFAULT_DESCRIPTION,
+    description: defaultDescription,
     keywords: SITE_KEYWORDS,
     authors: [{ name: SITE_NAME, url: SITE_URL }],
     creator: SITE_NAME,
@@ -95,7 +126,7 @@ export async function generateMetadata({
       type: "website",
       siteName: SITE_NAME,
       title: SITE_DEFAULT_TITLE,
-      description: SITE_DEFAULT_DESCRIPTION,
+      description: defaultDescription,
       url: SITE_URL,
       locale: ogLocale,
       // The image comes from `app/[locale]/opengraph-image.tsx`, which Next wires
@@ -104,7 +135,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: SITE_DEFAULT_TITLE,
-      description: SITE_DEFAULT_DESCRIPTION,
+      description: defaultDescription,
     },
     robots: {
       index: true,
