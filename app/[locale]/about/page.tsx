@@ -6,6 +6,7 @@ import { getTestimonials } from "@/lib/api/testimonials";
 import { AboutPage } from "@/components/about/about-page";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
+
 export async function generateMetadata({
   params,
 }: {
