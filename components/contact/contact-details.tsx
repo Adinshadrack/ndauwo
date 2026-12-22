@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
+import { emailHref, phoneHref } from "@/lib/constants/contact";
 import { cn } from "@/lib/utils";
 
 interface ContactRow {
@@ -46,7 +47,7 @@ export function ContactDetails({
         ? {
             label: "Email us",
             value: email,
-            href: `mailto:${email}`,
+            href: emailHref(email),
             icon: "mail",
           }
         : null,
@@ -54,7 +55,7 @@ export function ContactDetails({
         ? {
             label: "Call us",
             value: phone,
-            href: `tel:${phone.replace(/\s/g, "")}`,
+            href: phoneHref(phone),
             icon: "phone",
           }
         : null,

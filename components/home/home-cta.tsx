@@ -19,6 +19,7 @@ export function HomeCTA({ settings }: HomeCTAProps) {
       description="Send your dates, how many of you are travelling and what you want to see. We reply with a programme, lodge options and a final quotation."
       href="/contact"
       ctaLabel="Plan your safari"
+      analytics={{ event: "contact_cta_click", label: "home_closing_band" }}
       phone={settings?.phone}
       secondary={
         whatsapp

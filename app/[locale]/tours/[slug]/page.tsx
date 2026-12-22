@@ -9,6 +9,7 @@ import { RouteMap } from "@/components/tours/route-map";
 import { TourHero } from "@/components/tours/tour-hero";
 import { TourHighlightsCard } from "@/components/tours/tour-highlights-card";
 import { TourOverviewCard } from "@/components/tours/tour-overview-card";
+import { TourEnquiryBar } from "@/components/tours/tour-enquiry-bar";
 import { TourPlanCard } from "@/components/tours/tour-plan-card";
 import { TourPriceBar } from "@/components/tours/tour-price-bar";
 import { TourScope } from "@/components/tours/tour-scope";
@@ -203,6 +204,7 @@ export default async function TourDetailsPage({
           priceNote={tour.price_note || undefined}
           priceValidity={tour.price_validity || undefined}
           enquiryHref={enquiryHref}
+          tourName={tour.name}
         />
       )}
 
@@ -234,6 +236,7 @@ export default async function TourDetailsPage({
               priceValidity={tour.price_validity || undefined}
               enquiryHref={enquiryHref}
               whatsappHref={whatsappHref}
+              tourName={tour.name}
             />
 
             <RelatedLinks
@@ -285,6 +288,18 @@ export default async function TourDetailsPage({
         secondary={{ label: "Browse safaris", href: "/tours" }}
         phone={settings.phone}
         tone="sand"
+        analytics={{
+          event: "tour_inquiry_click",
+          label: "tour_closing_band",
+          tourName: tour.name,
+        }}
+      />
+
+      <TourEnquiryBar
+        tourName={tour.name}
+        priceLabel={priceLabel}
+        enquiryHref={enquiryHref}
+        whatsappHref={whatsappHref}
       />
     </main>
   );

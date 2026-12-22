@@ -7,6 +7,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { CtaTracking } from "@/components/analytics/cta-tracking";
+import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
@@ -150,6 +152,10 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      // `globals.css` sets `scroll-behavior: smooth`. Without this attribute
+      // Next cannot tell the browser to suppress it during a route transition,
+      // so a new page could animate into place from the previous scroll offset.
+      data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${caveat.variable} ${montaguSlab.variable}`}
     >
       <body className="font-body antialiased bg-[#FCFAF4]">
@@ -176,6 +182,10 @@ export default async function RootLayout({
           </MotionConfig>
         </NextIntlClientProvider>
         <Analytics />
+        {/* Both render nothing; they only report. Keeping them outside the
+            motion provider means a route change cannot re-mount the listener. */}
+        <PageViewTracker />
+        <CtaTracking />
         {GA_ID ? (
           <>
             <Script

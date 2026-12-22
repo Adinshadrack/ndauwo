@@ -7,6 +7,8 @@ interface TourPriceBarProps {
   priceNote?: string;
   priceValidity?: string;
   enquiryHref: string;
+  /** Carried into the enquiry event so intent is attributable to a programme. */
+  tourName?: string;
 }
 
 /**
@@ -20,6 +22,7 @@ export function TourPriceBar({
   priceNote,
   priceValidity,
   enquiryHref,
+  tourName,
 }: TourPriceBarProps) {
   return (
     <section className="container-page pt-8 sm:pt-11">
@@ -78,7 +81,16 @@ export function TourPriceBar({
             Enquiry-only · Final quotation on request
           </p>
 
-          <CtaLink href={enquiryHref} variant="dark" shape="pill">
+          <CtaLink
+            href={enquiryHref}
+            variant="dark"
+            shape="pill"
+            analytics={{
+              event: "tour_inquiry_click",
+              label: "tour_price_bar",
+              tourName,
+            }}
+          >
             Enquire
           </CtaLink>
         </div>

@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X, Search, ChevronDown } from "lucide-react";
+import { Menu, X, Search, ChevronDown, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { CONTACT_FALLBACK, phoneHref } from "@/lib/constants/contact";
 import {
   useGoogleTranslate,
   type LanguageOption,
@@ -39,7 +40,7 @@ const translationLanguages: LanguageOption[] = [
 ];
 
 interface MobileNavProps {
-  settings: Pick<SiteSettings, "logo_url">;
+  settings: Pick<SiteSettings, "logo_url" | "phone">;
   onSearchClick?: () => void;
 }
 
@@ -190,16 +191,25 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
+                  data-track="contact_cta_click"
+                  data-track-label="mobile_menu_book_now"
                   className="flex h-12 flex-[2] items-center justify-center rounded-md bg-[#F67A05] text-[13px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C52A0E]"
                 >
                   Book Now
                 </Link>
               </div>
 
-              {/* Optional Contact Info */}
-              <p className="mt-2 text-center text-xs text-gray-400 font-[family-name:var(--font-secondary)]">
-                Need help? Call us at +255 743 913 002
-              </p>
+              {/* The menu used to print the number as plain text; a visitor
+                  reading it had to memorise it and leave the site. */}
+              <a
+                href={phoneHref(settings.phone)}
+                onClick={() => setOpen(false)}
+                data-track-label="mobile_menu_phone"
+                className="mt-2 flex h-11 items-center justify-center gap-2 rounded-md border border-gray-300 text-[13px] font-semibold text-[#11110F] font-[family-name:var(--font-secondary)]"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#F67A05]" strokeWidth={2} aria-hidden="true" />
+                {settings.phone || CONTACT_FALLBACK.phoneDisplay}
+              </a>
             </div>
           </motion.div>
         )}

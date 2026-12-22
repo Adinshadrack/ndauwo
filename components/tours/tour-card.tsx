@@ -245,6 +245,9 @@ export function TourCard({
             {showEnquire ? (
               <Link
                 href={`/contact?tour=${encodeURIComponent(tour.slug)}`}
+                data-track="tour_inquiry_click"
+                data-track-label="tour_card"
+                data-tour={tour.name}
                 className="pill pill-primary h-9 px-4 text-[11.5px]"
               >
                 Enquire

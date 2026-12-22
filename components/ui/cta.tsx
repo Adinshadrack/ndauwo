@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import type { AnalyticsEventName } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
 
 export type CtaVariant = "primary" | "outline" | "cream" | "dark";
@@ -44,6 +45,36 @@ interface CtaClassNameOptions {
   className?: string;
 }
 
+/**
+ * Declares what a click on this CTA means to the business.
+ *
+ * It resolves to `data-track*` attributes rather than an `onClick`, so the
+ * global listener in `CtaTracking` can report it without the CTA — or the page
+ * around it — having to become a client component.
+ */
+export interface CtaAnalytics {
+  event: AnalyticsEventName;
+  /** Where the affordance sits, e.g. `hero_primary`, `tour_sticky_bar`. */
+  label?: string;
+  tourName?: string;
+  destinationName?: string;
+}
+
+function analyticsAttributes(analytics?: CtaAnalytics) {
+  if (!analytics) {
+    return {};
+  }
+
+  return {
+    "data-track": analytics.event,
+    ...(analytics.label ? { "data-track-label": analytics.label } : {}),
+    ...(analytics.tourName ? { "data-tour": analytics.tourName } : {}),
+    ...(analytics.destinationName
+      ? { "data-destination": analytics.destinationName }
+      : {}),
+  };
+}
+
 /** Shared CTA styling, for the rare case a plain element is needed. */
 export function ctaClassName({
   variant = "primary",
@@ -75,6 +106,7 @@ interface CtaLinkProps extends CtaClassNameOptions {
   target?: string;
   rel?: string;
   ariaLabel?: string;
+  analytics?: CtaAnalytics;
 }
 
 export function CtaLink({
@@ -88,8 +120,10 @@ export function CtaLink({
   target,
   rel,
   ariaLabel,
+  analytics,
 }: CtaLinkProps) {
   const classes = ctaClassName({ variant, size, shape, className });
+  const tracking = analyticsAttributes(analytics);
 
   if (target) {
     return (
@@ -99,6 +133,7 @@ export function CtaLink({
         rel={rel ?? "noopener noreferrer"}
         aria-label={ariaLabel}
         className={classes}
+        {...tracking}
       >
         {children}
         {arrow && <CtaArrow />}
@@ -107,7 +142,7 @@ export function CtaLink({
   }
 
   return (
-    <Link href={href} aria-label={ariaLabel} className={classes}>
+    <Link href={href} aria-label={ariaLabel} className={classes} {...tracking}>
       {children}
       {arrow && <CtaArrow />}
     </Link>

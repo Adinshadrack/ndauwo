@@ -3,7 +3,8 @@ import Image from "next/image";
 import { Compass, Map, Phone, ShieldCheck } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { CtaLink } from "@/components/ui/cta";
+import { CtaLink, type CtaAnalytics } from "@/components/ui/cta";
+import { phoneHref } from "@/lib/constants/contact";
 import { cn } from "@/lib/utils";
 
 interface ImageCtaSecondary {
@@ -25,6 +26,8 @@ interface ImageCtaProps {
   /** Section ground; "sand" is used where the band follows a card section. */
   tone?: "canvas" | "sand";
   className?: string;
+  /** What the primary action means, for conversion reporting. */
+  analytics?: CtaAnalytics;
 }
 
 const features: Array<{ icon: ReactNode; title: string; note: string }> = [
@@ -59,6 +62,7 @@ export function ImageCta({
   phone,
   tone = "canvas",
   className,
+  analytics,
 }: ImageCtaProps) {
   return (
     <section
@@ -100,7 +104,17 @@ export function ImageCta({
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <CtaLink href={href} shape="pill" size="lg">
+                <CtaLink
+                  href={href}
+                  shape="pill"
+                  size="lg"
+                  analytics={
+                    analytics ?? {
+                      event: "contact_cta_click",
+                      label: "cta_band",
+                    }
+                  }
+                >
                   {ctaLabel}
                 </CtaLink>
 
@@ -112,6 +126,13 @@ export function ImageCta({
                     size="lg"
                     arrow={false}
                     target={secondary.external ? "_blank" : undefined}
+                    analytics={{
+                      event: secondary.external
+                        ? "whatsapp_click"
+                        : "contact_cta_click",
+                      label: "cta_band_secondary",
+                      tourName: analytics?.tourName,
+                    }}
                   >
                     {secondary.label}
                   </CtaLink>
@@ -119,7 +140,8 @@ export function ImageCta({
 
                 {phone && (
                   <a
-                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    href={phoneHref(phone)}
+                    data-track-label="cta_band_phone"
                     className="flex items-center gap-2 text-[0.8125rem] font-bold text-white transition-colors hover:text-ember"
                   >
                     <Phone className="h-4 w-4 text-ember" strokeWidth={1.9} aria-hidden="true" />

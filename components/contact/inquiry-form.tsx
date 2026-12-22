@@ -7,6 +7,10 @@ import { ArrowLeft, ArrowRight, Check, MapPin, Pencil } from "lucide-react";
 
 import { CtaButton } from "@/components/ui/cta";
 import {
+  ANALYTICS_EVENTS,
+  trackEvent,
+} from "@/lib/analytics/events";
+import {
   inquirySchema,
   type InquiryFormValues,
 } from "@/lib/validations/inquiry";
@@ -99,25 +103,61 @@ function tourMeta(tour: TourOption) {
     .join(" · ");
 }
 
-async function postInquiry(values: InquiryFormValues) {
-  const response = await fetch("/api/inquiries", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(values),
-  });
+/**
+ * The API sleeps when idle, so a cold start can take far longer than a warm
+ * request. Without a ceiling the button stayed on "Sending…" indefinitely and
+ * the visitor had no way to tell a slow reply from a lost one.
+ */
+const SUBMIT_TIMEOUT_MS = 25_000;
 
-  const payload = (await response.json().catch(() => null)) as {
-    message?: string;
-    email_sent?: boolean;
-  } | null;
+interface InquiryResult {
+  message?: string;
+  email_sent?: boolean;
+  confirmation_sent?: boolean;
+}
 
-  if (!response.ok) {
-    throw new Error(
-      payload?.message || "Something went wrong. Please try again."
-    );
+async function postInquiry(values: InquiryFormValues): Promise<InquiryResult | null> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+
+  try {
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+      signal: controller.signal,
+    });
+
+    const payload = (await response.json().catch(() => null)) as
+      | InquiryResult
+      | null;
+
+    if (!response.ok) {
+      throw new Error(
+        payload?.message || "Something went wrong. Please try again."
+      );
+    }
+
+    return payload;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error(
+        "That took longer than expected. Please try again, or message us on WhatsApp and we will pick it up straight away."
+      );
+    }
+
+    // `fetch` rejects with a TypeError when the request never reached the
+    // server; "Failed to fetch" is not something a traveller can act on.
+    if (error instanceof TypeError) {
+      throw new Error(
+        "We could not reach the server. Check your connection and try again."
+      );
+    }
+
+    throw error;
+  } finally {
+    window.clearTimeout(timer);
   }
-
-  return payload;
 }
 
 /* ------------------------------------------------------------------ */
@@ -209,7 +249,10 @@ function Route({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mx-2.5 h-0.5 min-w-4 flex-1 rounded-full transition-colors duration-500",
+                  // At 360px the four labels plus full-width connectors pushed
+                  // the last step past the card edge and scrolled the page
+                  // sideways, so the connectors tighten on small screens.
+                  "mx-1.5 h-0.5 min-w-2 flex-1 rounded-full transition-colors duration-500 sm:mx-2.5 sm:min-w-4",
                   index < step ? "bg-ember" : "bg-ink/10"
                 )}
               />
@@ -293,11 +336,24 @@ export function InquiryForm({
     [tours, selectedTourSlug]
   );
 
-  const [values, setValues] = useState<InquiryFormValues>(() => ({
-    ...initialValues,
-    tour_id: prefilledTour?.id ?? null,
-    experience: selectedExperience ?? "",
-  }));
+  /**
+   * The "Send another message" reset used to drop the programme the visitor
+   * arrived with, because the prefill only ran in the `useState` initialiser.
+   * Restoring from one derived object keeps both paths identical.
+   */
+  const seededValues = useMemo<InquiryFormValues>(
+    () => ({
+      ...initialValues,
+      tour_id: prefilledTour?.id ?? null,
+      // A stray `?experience=` or `?category=` from an inbound link can exceed
+      // the schema's 100-character limit. That used to fail validation on a
+      // field with no visible control, so the submit button did nothing at all.
+      experience: (selectedExperience ?? "").slice(0, 100),
+    }),
+    [prefilledTour, selectedExperience]
+  );
+
+  const [values, setValues] = useState<InquiryFormValues>(seededValues);
   const [step, setStep] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -308,6 +364,8 @@ export function InquiryForm({
   const [success, setSuccess] = useState<{ message: string } | null>(null);
   const [manifestOpen, setManifestOpen] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  /** `inquiry_form_start` is a first-touch event, not one per keystroke. */
+  const startedRef = useRef(false);
 
   const selectedTour = useMemo(
     () => tours.find((tour) => tour.id === values.tour_id) ?? null,
@@ -338,6 +396,18 @@ export function InquiryForm({
     field: K,
     value: InquiryFormValues[K]
   ) {
+    if (!startedRef.current) {
+      startedRef.current = true;
+
+      const startedFor = tours.find((tour) => tour.id === values.tour_id);
+
+      trackEvent(ANALYTICS_EVENTS.inquiryFormStart, {
+        form_type: "inquiry",
+        button_location: "inquiry_form",
+        ...(startedFor ? { tour_name: startedFor.name } : {}),
+      });
+    }
+
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: "" }));
     setServerError("");
@@ -421,14 +491,26 @@ export function InquiryForm({
         fields.some((field) => next[field])
       );
 
-      if (firstBad > -1) goTo(firstBad);
+      if (firstBad > -1) {
+        goTo(firstBad);
+      } else {
+        // No step owns the problem, so no field message can render. Surfacing it
+        // in the alert beats a button that appears to do nothing.
+        setServerError(
+          Object.values(next)[0] ?? "Please check the form and try again."
+        );
+      }
 
       return;
     }
 
-    const message = length
-      ? `Trip length: ${length}.\n\n${result.data.message}`
-      : result.data.message;
+    // The trip length is prepended after validation, so the combined string has
+    // to be measured against the same 2000-character limit the server enforces —
+    // a long message plus the prefix used to be rejected after the visitor had
+    // already passed every on-screen check.
+    const prefix = length ? `Trip length: ${length}.\n\n` : "";
+    const body = result.data.message.slice(0, Math.max(10, 2000 - prefix.length));
+    const message = `${prefix}${body}`;
 
     try {
       setSubmitting(true);
@@ -436,21 +518,50 @@ export function InquiryForm({
 
       const response = await postInquiry({ ...result.data, message });
 
+      // Only a 2xx from the backend reaches this line, so a rejected attempt
+      // can never be reported as a completed enquiry.
+      const confirmationSent = response?.email_sent === true;
+
+      trackEvent(ANALYTICS_EVENTS.inquiryFormSubmit, {
+        form_type: "inquiry",
+        button_location: "inquiry_form",
+        travelers: result.data.travelers,
+        ...(selectedTour ? { tour_name: selectedTour.name } : {}),
+        ...(result.data.preferred_date
+          ? { preferred_date: result.data.preferred_date }
+          : {}),
+        ...(length ? { trip_length: length } : {}),
+        ...(typeof response?.email_sent === "boolean"
+          ? { email_confirmation: response.email_sent }
+          : {}),
+      });
+
       setSuccess({
         message:
           response?.message ||
-          "Your inquiry was sent. A confirmation email is on its way.",
+          (confirmationSent
+            ? "Your inquiry was sent. A confirmation is on its way to your inbox."
+            : "Your inquiry reached the Arusha team. A planner will reply to the email address you gave us."),
       });
-      setValues(initialValues);
+      setValues(seededValues);
       setLength("");
       setStep(0);
       setFurthest(0);
     } catch (error) {
-      setServerError(
+      const text =
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again."
-      );
+          : "Something went wrong. Please try again.";
+
+      // Failed attempts are recorded separately so they can never be counted as
+      // an enquiry, and so a rising error rate is visible before it costs leads.
+      trackEvent(ANALYTICS_EVENTS.inquiryFormError, {
+        form_type: "inquiry",
+        button_location: "inquiry_form",
+        error_message: text.slice(0, 120),
+      });
+
+      setServerError(text);
     } finally {
       setSubmitting(false);
     }
@@ -886,11 +997,13 @@ export function InquiryForm({
                       <textarea
                         id="inquiry-message"
                         rows={5}
+                        maxLength={2000}
                         value={values.message}
                         onChange={(event) => update("message", event.target.value)}
                         placeholder="We land on 13 February and fly out on the 22nd. Two adults, one vegetarian. We would like the crater early in the morning."
                         className={cn(fieldClass, "resize-none")}
                         aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? "inquiry-message-error" : undefined}
                       />
                     </Field>
                   </div>

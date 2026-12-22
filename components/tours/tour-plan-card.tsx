@@ -13,6 +13,8 @@ interface TourPlanCardProps {
   priceValidity?: string;
   enquiryHref: string;
   whatsappHref: string | null;
+  /** Carried into the enquiry event so intent is attributable to a programme. */
+  tourName?: string;
 }
 
 /** The dark rail card: tiered pricing display and two ways to start a conversation. */
@@ -23,6 +25,7 @@ export function TourPlanCard({
   priceValidity,
   enquiryHref,
   whatsappHref,
+  tourName,
 }: TourPlanCardProps) {
   const statusLabel = formatAvailabilityStatus(availabilityStatus);
 
@@ -78,6 +81,11 @@ export function TourPlanCard({
           href={enquiryHref}
           shape="pill"
           className="h-[46px] w-full text-[13px]"
+          analytics={{
+            event: "tour_inquiry_click",
+            label: "tour_plan_card",
+            tourName,
+          }}
         >
           Enquire about this safari
         </CtaLink>
@@ -87,6 +95,7 @@ export function TourPlanCard({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-label="tour_plan_card_whatsapp"
             className="pill pill-cream h-[46px] w-full text-[13px]"
           >
             <MessageCircle

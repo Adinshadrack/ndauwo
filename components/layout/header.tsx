@@ -18,6 +18,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  CONTACT_FALLBACK,
+  emailHref,
+  phoneHref,
+} from "@/lib/constants/contact";
 import type { SiteSettings, Tour, TourCategory, Destination } from "@/types/api";
 
 // Custom Google Icon with official colors
@@ -105,18 +110,20 @@ export function Header({
         <div className="mx-auto flex h-8 max-w-[1400px] items-center justify-between px-3 text-[9px] font-medium sm:h-9 sm:px-6 sm:text-[10px] lg:h-[42px] lg:px-8 lg:text-[11px]">
           <div className="flex items-center gap-3 lg:gap-6">
             <a
-              href={`tel:${(settings.phone || "+255 743 913 002").replace(/\s/g, "")}`}
+              href={phoneHref(settings.phone)}
+              data-track-label="header_topbar_phone"
               className="flex items-center gap-2 hover:text-[#F67A05] transition-colors"
             >
               <Phone className="h-3 w-3 text-[#F67A05] lg:h-3.5 lg:w-3.5" strokeWidth={2} />
-              <span>{settings.phone || "+255 743 913 002"}</span>
+              <span>{settings.phone || CONTACT_FALLBACK.phoneDisplay}</span>
             </a>
             <a
-              href={`mailto:${settings.email || "info@ndauwosafaris.com"}`}
+              href={emailHref(settings.email)}
+              data-track-label="header_topbar_email"
               className="hidden items-center gap-2 hover:text-[#F67A05] transition-colors sm:flex"
             >
               <Mail className="h-3.5 w-3.5 text-[#F67A05]" strokeWidth={2} />
-              <span>{settings.email || "info@ndauwosafaris.com"}</span>
+              <span>{settings.email || CONTACT_FALLBACK.email}</span>
             </a>
           </div>
 
@@ -257,11 +264,27 @@ export function Header({
 
               <Link
                 href="/contact"
+                data-track="contact_cta_click"
+                data-track-label="header_book_now"
                 className="inline-flex h-10 items-center justify-center rounded-[4px] bg-[#0B3D1F] px-6 text-[12px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#0B3D1F]/90"
               >
                 <span>Book Now</span>
               </Link>
             </div>
+
+            {/*
+              Below `lg` the header had no enquiry action at all — only the
+              hamburger and the WhatsApp bubble. This keeps a labelled route to
+              the form in the bar that is always on screen.
+            */}
+            <Link
+              href="/contact"
+              data-track="contact_cta_click"
+              data-track-label="header_mobile_enquire"
+              className="ml-auto inline-flex h-10 flex-none items-center justify-center rounded-[4px] bg-[#F67A05] px-4 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C52A0E] lg:hidden"
+            >
+              Enquire
+            </Link>
 
             <MobileNav
               settings={settings}

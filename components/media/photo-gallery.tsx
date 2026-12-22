@@ -139,7 +139,12 @@ export function PhotoGallery({
 
         <div
           className={cn(
-            "mt-5 grid gap-4",
+            // `grid-cols-1` is `minmax(0, 1fr)`. Without it the implicit column
+            // is `auto`, so the longest shot-list caption set the column at its
+            // max-content width (425px on a 305px card) and every item — the
+            // plate included — spilled past the card and scrolled the page
+            // sideways on a phone.
+            "mt-5 grid grid-cols-1 gap-4",
             !isSingle &&
               "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8",
           )}

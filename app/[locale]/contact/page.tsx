@@ -40,7 +40,13 @@ interface ContactPageProps {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const [{ tour: selectedTour, experience, category }, settings, tours] =
-    await Promise.all([searchParams, getSiteSettings(), getTours()]);
+    await Promise.all([
+      searchParams,
+      getSiteSettings(),
+      // The form is the last step before a lead. If the programme list is
+      // unavailable it still submits — the package grid simply stays empty.
+      getTours().catch(() => []),
+    ]);
 
   const whatsappNumber = settings.whatsapp?.replace(/\D/g, "");
   const whatsappUrl = whatsappNumber

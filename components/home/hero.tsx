@@ -241,7 +241,12 @@ export function Hero({ settings, tours }: HeroProps) {
           </h1>
 
           <div className="animate-rise mt-8 flex w-full flex-col items-stretch gap-3 [animation-delay:180ms] sm:flex-row sm:items-center">
-            <CtaLink href="/contact" size="lg" className="w-full sm:w-auto">
+            <CtaLink
+              href="/contact"
+              size="lg"
+              className="w-full sm:w-auto"
+              analytics={{ event: "contact_cta_click", label: "hero_primary" }}
+            >
               Plan My Trip
             </CtaLink>
 
@@ -250,6 +255,7 @@ export function Hero({ settings, tours }: HeroProps) {
               variant="outline"
               size="lg"
               className="w-full sm:w-auto"
+              analytics={{ event: "contact_cta_click", label: "hero_secondary" }}
             >
               Explore Safaris
             </CtaLink>
