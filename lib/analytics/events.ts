@@ -73,6 +73,15 @@ declare global {
 }
 
 /**
+ * A missing tag is the most common reason an event never reaches GA4: with no
+ * `NEXT_PUBLIC_GA_ID`, the bootstrap never runs, `window.gtag` is undefined and
+ * every call below returns silently — so the event list stays empty and looks
+ * like a naming problem. Complain once, in development only, so the cause is
+ * obvious without polluting a real visitor's console.
+ */
+let warnedMissingTag = false;
+
+/**
  * Sends one GA4 event.
  *
  * A no-op when the tag is not on the page (local dev without
@@ -91,6 +100,13 @@ export function trackEvent(
   const gtag = window.gtag;
 
   if (typeof gtag !== "function") {
+    if (process.env.NODE_ENV !== "production" && !warnedMissingTag) {
+      warnedMissingTag = true;
+      console.warn(
+        `[analytics] "${name}" was dropped: no gtag on the page. Set NEXT_PUBLIC_GA_ID to load GA4.`,
+      );
+    }
+
     return;
   }
 

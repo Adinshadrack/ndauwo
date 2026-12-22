@@ -16,9 +16,11 @@ import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { SiteSchema } from "@/components/seo/site-schema";
 import { isLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/api/settings";
+import { getTestimonials } from "@/lib/api/testimonials";
 import { getTours } from "@/lib/api/tours";
 import { getCategories } from "@/lib/api/categories";
 import { getDestinations } from "@/lib/api/destinations";
+import { reviewSummary } from "@/lib/reviews";
 import { buildAlternates, isSiteLocale } from "@/lib/seo/metadata";
 import {
   SITE_DEFAULT_DESCRIPTION,
@@ -140,12 +142,20 @@ export default async function RootLayout({
 
   setRequestLocale(locale);
 
-  const [settings, tours, categories, destinations] = await Promise.all([
-    getSiteSettings(),
-    getTours(),
-    getCategories(),
-    getDestinations(),
-  ]);
+  /*
+   * The header states the review score on every page, so the summary is built
+   * here rather than per page. The testimonials request is the same URL and
+   * revalidate window the pages use, so Next dedupes it into one fetch.
+   */
+  const [settings, tours, categories, destinations, testimonials] =
+    await Promise.all([
+      getSiteSettings(),
+      getTours(),
+      getCategories(),
+      getDestinations(),
+      getTestimonials().catch(() => []),
+    ]);
+  const review = reviewSummary(testimonials);
   const messages = await getMessages();
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -169,6 +179,7 @@ export default async function RootLayout({
               tours={tours}
               categories={categories}
               destinations={destinations}
+              review={review}
             />
             {/*
               Pages own the single <main> landmark; this wrapper only carries the

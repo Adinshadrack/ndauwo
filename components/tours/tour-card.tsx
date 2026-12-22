@@ -189,7 +189,7 @@ export function TourCard({
           {tiers.length > 0 ? (
             <div className="rounded-xl bg-stone-soft px-3.5 py-3">
               <div className="flex items-center justify-between gap-2 pb-1.5">
-                <span className="type-badge text-ink-soft">Pricing display</span>
+                <span className="type-badge text-ink-soft">Indicative price</span>
                 <span className="text-[10px] font-medium text-ink-soft">
                   per person
                 </span>

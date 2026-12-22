@@ -23,6 +23,11 @@ import {
   emailHref,
   phoneHref,
 } from "@/lib/constants/contact";
+import {
+  formatAverage,
+  platformLabel,
+  type ReviewSummary,
+} from "@/lib/reviews";
 import type { SiteSettings, Tour, TourCategory, Destination } from "@/types/api";
 
 // Custom Google Icon with official colors
@@ -79,6 +84,8 @@ interface HeaderProps {
   tours: Tour[];
   categories?: TourCategory[];
   destinations: Destination[];
+  /** Aggregated from published reviews; null hides the score entirely. */
+  review?: ReviewSummary | null;
 }
 
 export function Header({
@@ -86,9 +93,17 @@ export function Header({
   tours,
   categories = [],
   destinations,
+  review = null,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Only the platforms whose score we actually hold data for.
+  const reviewPlatforms = (review?.platforms ?? [])
+    .filter(
+      (entry) =>
+        entry.platform === "tripadvisor" || entry.platform === "google",
+    )
+    .slice(0, 2);
   const { currentLanguage, changeLanguage, languages } = useGoogleTranslate({
     defaultLanguage: "en",
     languages: translationLanguages,
@@ -127,32 +142,48 @@ export function Header({
             </a>
           </div>
 
-          <div className="hidden items-center gap-6 lg:flex">
-            <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#34E0A1] text-black">
-                <FaTripadvisor className="h-3.5 w-3.5" />
-              </div>
-              <div className="flex flex-col">
-                <StarRating rating={4} />
-                <span className="text-[9px] text-white/70">
-                  Based on 200 reviews
-                </span>
-              </div>
-            </div>
+          {/*
+            Every score here is computed from published CMS reviews. This used
+            to read "4 stars, based on 200 reviews" for both platforms with
+            nothing behind it; with no reviews the block does not render at all.
+          */}
+          {review && reviewPlatforms.length > 0 && (
+            <div className="hidden items-center gap-6 lg:flex">
+              {reviewPlatforms.map((entry) => (
+                <Link
+                  key={entry.platform}
+                  href={review.href}
+                  data-track-label={`header_reviews_${entry.platform}`}
+                  aria-label={`${formatAverage(entry.average)} from ${entry.count} ${platformLabel(entry.platform)} ${
+                    entry.count === 1 ? "review" : "reviews"
+                  }`}
+                  className="flex items-center gap-2 transition-opacity hover:opacity-85"
+                >
+                  <div
+                    className={`flex h-6 w-6 items-center justify-center rounded-full ${
+                      entry.platform === "tripadvisor"
+                        ? "bg-[#34E0A1] text-black"
+                        : "bg-white"
+                    }`}
+                  >
+                    {entry.platform === "tripadvisor" ? (
+                      <FaTripadvisor className="h-3.5 w-3.5" />
+                    ) : (
+                      <GoogleIcon className="h-3.5 w-3.5" />
+                    )}
+                  </div>
 
-            <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
-                {/* Google SVG Updated */}
-                <GoogleIcon className="h-3.5 w-3.5" />
-              </div>
-              <div className="flex flex-col">
-                <StarRating rating={4} />
-                <span className="text-[9px] text-white/70">
-                  Based on 200 reviews
-                </span>
-              </div>
+                  <div className="flex flex-col">
+                    <StarRating rating={entry.average} />
+                    <span className="text-[9px] text-white/70">
+                      {formatAverage(entry.average)} · {entry.count}{" "}
+                      {entry.count === 1 ? "review" : "reviews"}
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </div>
+          )}
 
           {(settings.instagram_url || settings.facebook_url) && (
             <div className="flex items-center gap-2 lg:gap-3">
@@ -265,10 +296,12 @@ export function Header({
               <Link
                 href="/contact"
                 data-track="contact_cta_click"
-                data-track-label="header_book_now"
+                data-track-label="header_enquire"
                 className="inline-flex h-10 items-center justify-center rounded-[4px] bg-[#0B3D1F] px-6 text-[12px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#0B3D1F]/90"
               >
-                <span>Book Now</span>
+                {/* "Book Now" promised a booking flow the business does not have;
+                    this leads to a form that returns a written quotation. */}
+                <span>Enquire</span>
               </Link>
             </div>
 

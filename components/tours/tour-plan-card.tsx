@@ -33,7 +33,7 @@ export function TourPlanCard({
     <div className="rounded-[20px] bg-pine px-6 pb-5 pt-6 text-white shadow-[0_24px_50px_-28px_rgba(11,30,17,0.9)]">
       <div className="flex items-center justify-between gap-3">
         <p className="type-badge text-white/55">
-          {pricingTiers.length > 0 ? "Pricing display" : "Starting from"}
+          {pricingTiers.length > 0 ? "Indicative price" : "Starting from"}
         </p>
 
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-[10px] font-semibold text-white/85">

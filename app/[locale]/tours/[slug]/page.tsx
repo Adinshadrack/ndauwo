@@ -10,6 +10,8 @@ import { TourHero } from "@/components/tours/tour-hero";
 import { TourHighlightsCard } from "@/components/tours/tour-highlights-card";
 import { TourOverviewCard } from "@/components/tours/tour-overview-card";
 import { TourEnquiryBar } from "@/components/tours/tour-enquiry-bar";
+import { TourFaq } from "@/components/tours/tour-faq";
+import { TourNextSteps } from "@/components/tours/tour-next-steps";
 import { TourPlanCard } from "@/components/tours/tour-plan-card";
 import { TourPriceBar } from "@/components/tours/tour-price-bar";
 import { TourScope } from "@/components/tours/tour-scope";
@@ -32,7 +34,12 @@ import {
   type RelatedLinkItem,
 } from "@/components/seo/related-links";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { breadcrumbSchema, tourProductSchema } from "@/lib/seo/schema";
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  tourProductSchema,
+} from "@/lib/seo/schema";
+import { tourFaqs } from "@/lib/tours/tour-faq";
 
 type TourDetailsPageProps = {
   params: Promise<{
@@ -145,6 +152,10 @@ export default async function TourDetailsPage({
       )}`
     : null;
 
+  // Questions this programme can answer from its own record; empty fields
+  // produce no question rather than a placeholder.
+  const faqs = tourFaqs(tour);
+
   // The API does not carry coordinates yet; the known places resolve locally
   // and anything else falls back to the departure pin only.
   const destinationCoordinates = coordinatesForPlace(tour.destination?.name);
@@ -195,6 +206,11 @@ export default async function TourDetailsPage({
           locale,
         )}
       />
+      {faqs.length > 0 ? (
+        <JsonLd
+          data={faqPageSchema(faqs, locale, `/tours/${tour.slug}`)}
+        />
+      ) : null}
       <TourHero tour={tour} durationLabel={duration.label} />
 
       {(tour.price || pricingTiers.length > 0) && (
@@ -215,7 +231,7 @@ export default async function TourDetailsPage({
             <TourHighlightsCard highlights={tour.highlights} />
           </Reveal>
 
-          <Reveal as="aside" className="flex flex-col gap-5 lg:sticky lg:top-[130px]" delay={0.12}>
+          <Reveal as="aside" className="flex flex-col gap-5" delay={0.12}>
             <RouteMap
               origin={ARUSHA_ORIGIN}
               destination={destination}
@@ -229,15 +245,23 @@ export default async function TourDetailsPage({
               largerMapHref={openStreetMapLink(mapPoints)}
             />
 
-            <TourPlanCard
-              priceLabel={priceLabel}
-              pricingTiers={pricingTiers}
-              availabilityStatus={tour.availability_status}
-              priceValidity={tour.price_validity || undefined}
-              enquiryHref={enquiryHref}
-              whatsappHref={whatsappHref}
-              tourName={tour.name}
-            />
+            {/*
+              The price card is the sticky element, not the whole rail: map plus
+              card plus links measured ~1092px against a 900px laptop viewport,
+              so `sticky` on the aside never engaged and the price scrolled away
+              while the itinerary was being read.
+            */}
+            <div className="lg:sticky lg:top-[130px]">
+              <TourPlanCard
+                priceLabel={priceLabel}
+                pricingTiers={pricingTiers}
+                availabilityStatus={tour.availability_status}
+                priceValidity={tour.price_validity || undefined}
+                enquiryHref={enquiryHref}
+                whatsappHref={whatsappHref}
+                tourName={tour.name}
+              />
+            </div>
 
             <RelatedLinks
               title="Where this goes"
@@ -269,6 +293,14 @@ export default async function TourDetailsPage({
           photo={tour.featured_image || undefined}
           asidePhoto={settings.hero_image_url || undefined}
         />
+      </Reveal>
+
+      <Reveal>
+        <TourFaq faqs={faqs} />
+      </Reveal>
+
+      <Reveal>
+        <TourNextSteps tourName={tour.name} enquiryHref={enquiryHref} />
       </Reveal>
 
       <Reveal>

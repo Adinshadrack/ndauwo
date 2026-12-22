@@ -192,10 +192,10 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                   href="/contact"
                   onClick={() => setOpen(false)}
                   data-track="contact_cta_click"
-                  data-track-label="mobile_menu_book_now"
+                  data-track-label="mobile_menu_enquire"
                   className="flex h-12 flex-[2] items-center justify-center rounded-md bg-[#F67A05] text-[13px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C52A0E]"
                 >
-                  Book Now
+                  Enquire
                 </Link>
               </div>
 

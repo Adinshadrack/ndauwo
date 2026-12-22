@@ -32,7 +32,7 @@ export function TourPriceBar({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="type-badge text-ink-soft">
-                  Pricing display (per person)
+                  Indicative price per person
                 </p>
                 {priceValidity && (
                   <span className="count-chip">{priceValidity}</span>

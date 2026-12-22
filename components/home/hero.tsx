@@ -9,37 +9,52 @@ import { Link } from "@/i18n/navigation";
 import { CtaLink } from "@/components/ui/cta";
 import { Pill } from "@/components/ui/pill";
 import { temporaryImages } from "@/lib/constants/images";
+import { formatAverage, type ReviewSummary } from "@/lib/reviews";
 import type { SiteSettings, Tour } from "@/types/api";
 
 /** Hero-featured tours rotate as offer slides; cap the set so the counter stays meaningful. */
 const HERO_SLIDE_LIMIT = 5;
 const AUTOPLAY_MS = 7000;
 
-const TRUST_POINTS = [
-  "All trips are 100% tailor made",
-  "5 star customer reviews",
+/**
+ * The h1 is the one sentence the page is judged on. It used to be whatever the
+ * CMS `about` field held (currently "Tanzania's Green Season"), so it said
+ * nothing about safaris, changed with every content edit, and disagreed with the
+ * page title. Fixed here, with the CMS line supporting it instead.
+ */
+const HERO_HEADLINE = "Tailor-made Tanzania safaris, planned from Arusha";
+
+/** Only claims the business can stand behind without a data source. */
+const BASE_TRUST_POINTS = [
+  "Based in Arusha",
   "Expert local guides",
-  "24/7 trip support",
+  "No online payment",
 ] as const;
 
 /**
- * The CMS "about" field doubles as the hero headline. It is sometimes a
- * paragraph rather than a headline, which turns the page's h1 into a wall of
- * text; past a sensible headline length the keyword-bearing default takes over.
+ * The first sentence of the CMS `about` copy. A paragraph stays a paragraph:
+ * past a readable line it is cut, so the offer card cannot be pushed off the
+ * fold by an editor pasting three sentences.
  */
-function heroHeadline(about: string | undefined): string {
-  const value = about?.trim();
+function supportingLine(about: string | undefined): string {
+  const clean = (about ?? "").replace(/\s+/g, " ").trim();
 
-  if (value && value.length <= 72) {
-    return value;
+  if (!clean) {
+    return "Private safaris, Kilimanjaro treks and beach stays, arranged by the team who run them.";
   }
 
-  return "Tanzania safari tours, tailor-made from Arusha";
+  const firstSentence = clean.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? clean;
+
+  return firstSentence.length > 118
+    ? `${firstSentence.slice(0, 115).trimEnd()}…`
+    : firstSentence;
 }
 
 interface HeroProps {
   settings: SiteSettings;
   tours: Tour[];
+  /** Published review aggregate; the strip drops the point when there is none. */
+  review?: ReviewSummary | null;
 }
 
 interface HeroSlide {
@@ -106,7 +121,21 @@ function durationLabel(tour: Tour) {
   return `${tour.duration_days} ${tour.duration_days === 1 ? "Day" : "Days"}`;
 }
 
-export function Hero({ settings, tours }: HeroProps) {
+export function Hero({ settings, tours, review = null }: HeroProps) {
+  const trustPoints = useMemo(() => {
+    const points: string[] = [...BASE_TRUST_POINTS];
+
+    if (review) {
+      points.unshift(
+        `${formatAverage(review.average)} from ${review.count} guest ${
+          review.count === 1 ? "review" : "reviews"
+        }`,
+      );
+    }
+
+    return points;
+  }, [review]);
+
   const heroTours = useMemo(
     () => tours.filter((tour) => tour.is_hero_featured),
     [tours],
@@ -236,9 +265,13 @@ export function Hero({ settings, tours }: HeroProps) {
             </svg>
           </div>
 
-          <h1 className="type-display animate-rise mt-5 text-white [animation-delay:90ms]">
-            <span className="block">{heroHeadline(settings.about)}</span>
+          <h1 className="type-display animate-rise mt-5 max-w-[22ch] text-white [animation-delay:90ms]">
+            <span className="block">{HERO_HEADLINE}</span>
           </h1>
+
+          <p className="animate-rise mt-4 max-w-[46ch] text-[0.875rem] leading-[1.7] text-white/78 [animation-delay:130ms] sm:text-[0.9375rem]">
+            {supportingLine(settings.about)}
+          </p>
 
           <div className="animate-rise mt-8 flex w-full flex-col items-stretch gap-3 [animation-delay:180ms] sm:flex-row sm:items-center">
             <CtaLink
@@ -335,6 +368,9 @@ export function Hero({ settings, tours }: HeroProps) {
                       src={active.image}
                       alt={active.tour.name}
                       fill
+                      // This card's photo measured as the LCP element on the
+                      // homepage; it was the one above-the-fold image without it.
+                      priority
                       sizes="(max-width: 1024px) 100vw, 360px"
                       className="object-cover object-center transition-transform duration-700 group-hover/offer:scale-105"
                     />
@@ -422,7 +458,7 @@ export function Hero({ settings, tours }: HeroProps) {
       {/* Trust strip */}
       <div className="relative border-t border-white/15 bg-ink/25">
         <div className="container-page grid grid-cols-2 gap-x-5 gap-y-4 py-4 lg:flex lg:items-center lg:justify-between lg:py-[18px]">
-          {TRUST_POINTS.map((point, position) => (
+          {trustPoints.map((point, position) => (
             <Fragment key={point}>
               <div className="flex items-center gap-2.5">
                 <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border border-white/45">
@@ -434,7 +470,7 @@ export function Hero({ settings, tours }: HeroProps) {
                 </span>
               </div>
 
-              {position < TRUST_POINTS.length - 1 && (
+              {position < trustPoints.length - 1 && (
                 <Star
                   aria-hidden="true"
                   className="hidden h-3.5 w-3.5 shrink-0 fill-current text-ember lg:block"

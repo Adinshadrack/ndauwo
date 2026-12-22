@@ -248,14 +248,19 @@ export function blogPostingSchema(
   };
 }
 
+/**
+ * `path` defaults to the FAQ page, but a programme page carries its own Q&A and
+ * needs an `@id` pointing at itself rather than at /faq.
+ */
 export function faqPageSchema(
   faqs: FAQ[],
   locale: string,
+  path = "/faq",
 ): WithContext<FAQPage> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${absoluteUrl(locale, "/faq")}#faq`,
+    "@id": `${absoluteUrl(locale, path)}#faq`,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question" as const,
       name: plainText(faq.question, 200),

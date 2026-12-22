@@ -142,3 +142,62 @@ sessions and hides where traffic really came from.
   `inquiry_form_start` keeps exceeding `inquiry_form_submit`, add an
   `inquiry_form_abandon` event with the step index as the next step.
 - Phone calls themselves are unobservable; `phone_click` is the nearest proxy.
+
+## If an event never appears in the Events list
+
+GA4 only lists an event **after it has been collected**, and collection can take
+up to 24 hours. With roughly one enquiry a month, `inquiry_form_submit` may not
+appear for weeks — so there is nothing to toggle as a key event, even though the
+code is correct.
+
+Diagnose in this order before reaching for a workaround.
+
+**1. Is the tag on the page at all?** This is the usual culprit.
+`NEXT_PUBLIC_GA_ID` is inlined at build time, so a value added to the hosting
+environment does nothing until the next deployment. With it unset, the bootstrap
+never runs and every event is dropped silently.
+
+- Open the deployed site, view source, search for `googletagmanager`.
+- Or run one action (click WhatsApp) and check **Realtime** — an event should
+  appear within about 30 seconds.
+- In `next dev`, a missing tag now logs one warning:
+  `[analytics] "…" was dropped: no gtag on the page`.
+
+**2. Is it the wrong property or a blocked script?** Confirm the measurement ID
+in the page matches the property you are looking at, and test in a clean browser
+profile — ad blockers and consent tools drop GA4 for a meaningful slice of
+visitors, and nothing in the code can detect that.
+
+**3. Are the parameters arriving?** Admin → **DebugView** (or add
+`?debug_mode=true` to the URL) shows the event with its `button_location`,
+`tour_name` and `link_url`. If the event is there with parameters, the code is
+fine and the only problem is the report.
+
+### Workarounds, in order of preference
+
+**a. Pre-register the name.** Admin → **Events** → **Create event**. Name it
+exactly `inquiry_form_submit` and give it a condition that cannot match (for
+example `event_name` equals `whatsapp_click` **and** `link_url` contains
+`__never__`). The name becomes registered, so it can be marked as a key event
+before the first real submission, and the real event merges into it when it
+arrives. Verify in the following days that the key-event count matches actual
+enquiries.
+
+**b. Mark a higher-volume proxy in the meantime.** `inquiry_form_start` fires
+on the first keystroke and `whatsapp_click` fires on any chat link, so both
+populate within days. Marking one buys a conversion signal today, at the cost of
+over-counting: an abandoned start is not a lead. If you do this, annotate the
+property notes and remove the proxy once `inquiry_form_submit` is live.
+
+**c. Treat the database as the record of truth.** Every enquiry is stored by the
+backend regardless of what GA4 received, so the enquiry count in the admin inbox
+is authoritative. GA4's job is attribution — which channel, page and programme
+produced it — not existence. Reconcile the two monthly; a persistent gap means
+the tag is being blocked, not that the form is broken.
+
+### One caveat about marking late
+
+Key events are not retroactive: conversions are counted from the moment you mark
+the event, and earlier hits do not backfill into the conversion columns. Mark
+the events as soon as the property shows them. Historical funnels remain
+readable in **Explore**, which counts raw events rather than key events.
