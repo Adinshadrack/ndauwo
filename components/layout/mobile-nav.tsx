@@ -6,10 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, Search, ChevronDown, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CONTACT_FALLBACK, phoneHref } from "@/lib/constants/contact";
+import { useGoogleTranslate } from "trans-google-translate";
 import {
-  useGoogleTranslate,
-  type LanguageOption,
-} from "trans-google-translate";
+  TRANSLATION_LANGUAGES,
+  languageShortLabel,
+} from "@/lib/i18n/languages";
 
 import {
   DropdownMenu,
@@ -31,14 +32,6 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Use the exact same language config as the Header
-const translationLanguages: LanguageOption[] = [
-  { label: "English", value: "en", flag: "gb" },
-  { label: "Français", value: "fr", flag: "fr" },
-  { label: "Español", value: "es", flag: "es" },
-  { label: "Kiswahili", value: "sw", flag: "tz" },
-];
-
 interface MobileNavProps {
   settings: Pick<SiteSettings, "logo_url" | "phone">;
   onSearchClick?: () => void;
@@ -50,12 +43,12 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
   // Setup Google Translate Hook
   const { currentLanguage, changeLanguage, languages } = useGoogleTranslate({
     defaultLanguage: "en",
-    languages: translationLanguages,
+    languages: TRANSLATION_LANGUAGES,
   });
-  
+
   const selectedLanguage =
     languages.find((language) => language.value === currentLanguage) ??
-    translationLanguages[0];
+    TRANSLATION_LANGUAGES[0];
 
   // Lock scroll when open
   useEffect(() => {
@@ -168,10 +161,10 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                     <span
                       className={`fi fi-${selectedLanguage.flag} fis text-base rounded-full`}
                     />
-                    <span>{selectedLanguage.value.toUpperCase()}</span>
+                    <span>{languageShortLabel(selectedLanguage.value)}</span>
                     <ChevronDown className="h-3 w-3 text-gray-500" />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="center" className="w-40">
+                  <DropdownMenuContent align="center" className="w-44">
                     {languages.map((language) => (
                       <DropdownMenuItem
                         key={language.value}

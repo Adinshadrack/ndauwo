@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Mail, Phone, Search } from "lucide-react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { FaTripadvisor } from "react-icons/fa";
-import {
-  useGoogleTranslate,
-  type LanguageOption,
-} from "trans-google-translate";
+import { useGoogleTranslate } from "trans-google-translate";
 import { Link } from "@/i18n/navigation";
+import {
+  TRANSLATION_LANGUAGES,
+  languageShortLabel,
+} from "@/lib/i18n/languages";
 import { MobileNav } from "./mobile-nav";
 import { DesktopNav } from "./desktop-nav";
 import { SearchDialog } from "./search-dialog";
@@ -72,13 +73,6 @@ const StarRating = ({ rating }: { rating: number }) => {
   );
 };
 
-const translationLanguages: LanguageOption[] = [
-  { label: "English", value: "en", flag: "gb" },
-  { label: "Français", value: "fr", flag: "fr" },
-  { label: "Español", value: "es", flag: "es" },
-  { label: "Kiswahili", value: "sw", flag: "tz" },
-];
-
 interface HeaderProps {
   settings: SiteSettings;
   tours: Tour[];
@@ -106,11 +100,11 @@ export function Header({
     .slice(0, 2);
   const { currentLanguage, changeLanguage, languages } = useGoogleTranslate({
     defaultLanguage: "en",
-    languages: translationLanguages,
+    languages: TRANSLATION_LANGUAGES,
   });
   const selectedLanguage =
     languages.find((language) => language.value === currentLanguage) ??
-    translationLanguages[0];
+    TRANSLATION_LANGUAGES[0];
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     handleScroll();
@@ -274,10 +268,10 @@ export function Header({
                   <span
                     className={`fi fi-${selectedLanguage.flag} fis text-lg rounded-full`}
                   ></span>
-                  <span>{selectedLanguage.value.toUpperCase()}</span>
+                  <span>{languageShortLabel(selectedLanguage.value)}</span>
                   <ChevronDown className="h-3 w-3 text-gray-500" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
+                <DropdownMenuContent align="end" className="w-44">
                   {languages.map((language) => (
                     <DropdownMenuItem
                       key={language.value}
