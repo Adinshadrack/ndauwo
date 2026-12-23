@@ -133,9 +133,9 @@ export function PhotoHero({
                 </div>
               )}
 
+              {/* Brand orange, not burnt: this sits on photography, where the
+                  darker cut turns muddy. */}
               {eyebrow && (
-                {/* Brand orange, not burnt: this sits on photography, where the
-                    darker cut turns muddy. */}
                 <p className="type-eyebrow animate-rise text-ember">{eyebrow}</p>
               )}
 
