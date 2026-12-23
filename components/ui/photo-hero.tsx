@@ -56,7 +56,7 @@ export function PhotoHero({
 
   const ledgerBlock = ledger ? (
     <div className="flex items-end gap-3.5 lg:pb-1.5">
-      <span className="font-tour text-[3.25rem] font-bold leading-[0.78] tabular-nums text-clay sm:text-[4rem]">
+      <span className="font-tour text-[3.25rem] font-bold leading-[0.78] tabular-nums text-ember sm:text-[4rem]">
         {ledger.value}
       </span>
 
@@ -134,7 +134,9 @@ export function PhotoHero({
               )}
 
               {eyebrow && (
-                <p className="type-eyebrow animate-rise text-clay">{eyebrow}</p>
+                {/* Brand orange, not burnt: this sits on photography, where the
+                    darker cut turns muddy. */}
+                <p className="type-eyebrow animate-rise text-ember">{eyebrow}</p>
               )}
 
               <h1
