@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 import {
   Carousel,
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/carousel";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -90,6 +91,8 @@ export function PhotoGallery({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [api, setApi] = useState<CarouselApi>();
   const [active, setActive] = useState(0);
+  /** Where a horizontal drag began, so a swipe can move through the set. */
+  const swipeStart = useRef<number | null>(null);
 
   const total = slides.length;
   const isSingle = total === 1;
@@ -289,53 +292,121 @@ export function PhotoGallery({
         </div>
       </div>
 
+      {/*
+        The viewer used to be a card with a fixed 16:10 frame and `object-contain`,
+        which on portrait photographs meant a letterboxed sliver inside two nested
+        dark boxes. It is now a stage: full viewport, the photograph sized by its
+        own aspect ratio against the available height, navigation at the edges.
+      */}
       <Dialog
         open={openIndex !== null}
         onOpenChange={(open) => !open && setOpenIndex(null)}
       >
-        <DialogContent className="max-w-[calc(100vw-1rem)] border-0 bg-forest-900 p-2 text-white sm:max-w-5xl sm:p-3">
+        <DialogContent
+          showCloseButton={false}
+          className="gap-0 border-0 p-0 text-white"
+          /*
+            The primitive centres itself with `top-1/2 left-1/2 -translate-*` and
+            caps its width at `100% - 2rem`. Those are utilities on the same
+            properties as the full-bleed layout needed here, so they are stated
+            inline rather than fought with class ordering.
+          */
+          style={{
+            top: 0,
+            left: 0,
+            // Tailwind v4 compiles `-translate-x-1/2` to the `translate`
+            // property, not `transform`, so both have to be cleared or the
+            // panel sits half its size off the top-left corner.
+            translate: "none",
+            transform: "none",
+            width: "100vw",
+            maxWidth: "100vw",
+            height: "100dvh",
+            padding: 0,
+            borderRadius: 0,
+            backgroundColor: "#0A0C09",
+          }}
+        >
           <DialogTitle className="sr-only">
             {lightboxImage ? altFor(openIndex ?? 0) : title}
           </DialogTitle>
 
           {lightboxImage ? (
-            <div className="space-y-2">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-black">
-                <Image
-                  src={lightboxImage.url}
-                  alt={altFor(openIndex ?? 0)}
-                  fill
-                  sizes="90vw"
-                  className="object-contain"
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-4 px-2 pb-1">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous photograph"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <ChevronLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </button>
-
-                <p className="min-w-0 flex-1 truncate text-center text-xs text-white/80">
-                  {lightboxImage.caption ?? subject}
-                  <span className="ml-2 tabular-nums text-white/50">
-                    {String((openIndex ?? 0) + 1).padStart(2, "0")} /{" "}
-                    {String(total).padStart(2, "0")}
-                  </span>
+            <div className="flex h-dvh w-full flex-col">
+              <div className="flex shrink-0 items-center justify-between px-4 pt-4 sm:px-6">
+                <p className="text-[0.6875rem] font-bold tabular-nums tracking-[0.16em] text-white/55">
+                  {String((openIndex ?? 0) + 1).padStart(2, "0")}
+                  <span className="mx-1.5 text-white/25">/</span>
+                  {String(total).padStart(2, "0")}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next photograph"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                <DialogClose
+                  render={
+                    <button
+                      type="button"
+                      aria-label="Close gallery"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    />
+                  }
                 >
-                  <ChevronRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </button>
+                  <X className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
+                </DialogClose>
+              </div>
+
+              <div
+                className="relative min-h-0 flex-1 px-3 py-3 sm:px-20 sm:py-4"
+                onTouchStart={(event) => {
+                  swipeStart.current = event.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(event) => {
+                  const started = swipeStart.current;
+                  swipeStart.current = null;
+                  if (started === null) return;
+
+                  const moved = (event.changedTouches[0]?.clientX ?? started) - started;
+                  if (Math.abs(moved) > 48) step(moved < 0 ? 1 : -1);
+                }}
+              >
+                {/* Sand-toned mat behind the photograph keeps light images from
+                    bleeding into a pure black stage. */}
+                <div className="relative h-full w-full rounded-sm bg-[#11140F]">
+                  <Image
+                    key={lightboxImage.url}
+                    src={lightboxImage.url}
+                    alt={altFor(openIndex ?? 0)}
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </div>
+
+                {total > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => step(-1)}
+                      aria-label="Previous photograph"
+                      className="absolute top-1/2 left-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-5"
+                    >
+                      <ChevronLeft className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => step(1)}
+                      aria-label="Next photograph"
+                      className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5"
+                    >
+                      <ChevronRight className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  </>
+                ) : null}
+              </div>
+
+              <div className="shrink-0 px-4 pb-5 sm:px-6">
+                <p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-white/70 sm:text-[0.8125rem]">
+                  {lightboxImage.caption ?? subject}
+                </p>
               </div>
             </div>
           ) : null}
