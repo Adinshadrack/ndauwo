@@ -160,6 +160,16 @@ export function buildAlternates({
     ? localePath(locale, path)
     : localePath(defaultLocale, path);
 
+  /*
+   * With no translated locales there is nothing to declare: a single `en` and
+   * `x-default` pair both pointing at the canonical is a self-reference that
+   * matches no other URL, and it muddies how Google groups the duplicate set.
+   * Alternates are emitted only once a second language actually exists.
+   */
+  if (TRANSLATED_LOCALES.length === 0) {
+    return { canonical };
+  }
+
   const languages: Record<string, string> = {
     [defaultLocale]: localePath(defaultLocale, path),
     "x-default": localePath(defaultLocale, path),

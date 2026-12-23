@@ -20,8 +20,13 @@ export default function robots(): MetadataRoute.Robots {
           "/admin/",
           "/dashboard/",
           "/private/",
-          // Next's build output is never a landing page.
-          "/_next/",
+          /*
+           * `/_next/` used to be listed here. It is not a page directory: it is
+           * where the site's own CSS and JavaScript are served, and blocking it
+           * stops Googlebot rendering the page — the exact thing robots.txt must
+           * not do. Those files are not indexable as pages anyway, so they need
+           * no rule.
+           */
         ],
       },
     ],
