@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { ArticleBody } from "@/components/blog/article-body";
 import { ReadingProgress } from "@/components/blog/reading-progress";
 import {
   SectionLabel,
@@ -166,7 +167,8 @@ export function BlogPostPage({
       <section className="bg-canvas pb-16 pt-12 lg:pb-20 lg:pt-16">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-20">
           <Reveal as="article" className="min-w-0">
-            <div
+            <ArticleBody
+              html={bodyHtml}
               className="
                 prose max-w-[68ch]
                 prose-headings:font-[family-name:var(--font-primary)]
@@ -188,7 +190,6 @@ export function BlogPostPage({
                 [&>p:first-of-type]:leading-[1.8] [&>p:first-of-type]:text-ink
                 sm:[&>p:first-of-type]:text-[1.125rem]
               "
-              dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
           </Reveal>
 
