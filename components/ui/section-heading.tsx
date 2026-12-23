@@ -33,7 +33,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <p className="type-eyebrow text-gold">{eyebrow}</p>
+      <p className="type-eyebrow text-clay">{eyebrow}</p>
 
       <div className={cn("mt-3", align === "center" && "flex flex-col items-center")}>
         <Heading className={cn("type-script", isDark ? "text-white" : "text-ink")}>

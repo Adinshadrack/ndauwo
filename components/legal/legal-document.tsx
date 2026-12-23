@@ -42,7 +42,7 @@ export function LegalDocument({
             className="order-2 lg:order-1 lg:sticky lg:top-[124px] lg:self-start"
           >
             <div className="hidden lg:block">
-              <p className="type-eyebrow text-gold">Contents</p>
+              <p className="type-eyebrow text-clay">Contents</p>
 
               <LegalContents sections={sections} />
             </div>
@@ -52,7 +52,7 @@ export function LegalDocument({
             {crossLink && (
               <Link
                 href={crossLink.href}
-                className="type-meta group mt-5 inline-flex items-center gap-2.5 border-b border-ink/20 pb-1.5 uppercase text-ink-muted transition-colors hover:border-gold hover:text-pine"
+                className="type-meta group mt-5 inline-flex items-center gap-2.5 border-b border-ink/20 pb-1.5 uppercase text-ink-muted transition-colors hover:border-clay hover:text-pine"
               >
                 {crossLink.label}
 
@@ -89,7 +89,7 @@ export function LegalDocument({
                   id={section.id}
                   className="scroll-mt-32 border-b border-ink/10 py-8 last:border-b-0"
                 >
-                  <p className="type-meta tabular-nums text-gold">
+                  <p className="type-meta tabular-nums text-clay">
                     {String(index + 1).padStart(2, "0")}
                   </p>
 
@@ -130,7 +130,7 @@ export function LegalAsideCard({
 }: LegalAsideCardProps) {
   return (
     <div className="surface-card mt-7 px-5 py-5">
-      <p className="type-eyebrow text-gold">{eyebrow}</p>
+      <p className="type-eyebrow text-clay">{eyebrow}</p>
 
       <h2 className="mt-2.5 text-[1.0625rem] font-extrabold leading-snug tracking-[-0.01em] text-ink">
         {title}

@@ -143,7 +143,7 @@ export function TourCard({
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         {variant === "showcase" && (
-          <p className="type-badge text-gold">{tourEyebrow(tour)}</p>
+          <p className="type-badge text-clay">{tourEyebrow(tour)}</p>
         )}
 
         <Link href={`/tours/${tour.slug}`} className="block">

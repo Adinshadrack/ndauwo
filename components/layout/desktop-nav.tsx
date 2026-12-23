@@ -94,7 +94,7 @@ export function DesktopNav({
                   {regions.map(r => (
                     <li key={r}>
                       <Link href={`/destinations?region=${encodeURIComponent(r)}`} className="flex items-center gap-2 text-[13px] font-medium text-gray-700 hover:text-pine">
-                        <MapPin className="h-4 w-4 text-gold" /> {r}
+                        <MapPin className="h-4 w-4 text-clay" /> {r}
                       </Link>
                     </li>
                   ))}
@@ -108,7 +108,7 @@ export function DesktopNav({
                   {destinations.slice(0, 5).map(d => (
                     <li key={d.id}>
                       <Link href={`/destinations/${d.slug}`} className="flex items-center gap-2 text-[13px] font-medium text-gray-700 hover:text-pine">
-                        <Star className="h-3.5 w-3.5 fill-gold-light text-gold-light" /> {d.name}
+                        <Star className="h-3.5 w-3.5 fill-flame text-flame" /> {d.name}
                       </Link>
                     </li>
                   ))}
@@ -122,7 +122,7 @@ export function DesktopNav({
                     <Image src={destinations[0].image_url} alt={destinations[0].name} fill sizes="220px" className="object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                     <div className="absolute bottom-0 left-0 p-5 text-white">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gold">Start Here</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-clay">Start Here</span>
                       <h5 className="mt-1 text-lg font-bold leading-tight">{destinations[0].name}</h5>
                       <p className="mt-1 text-xs text-white/70">Discover the Endless Plains</p>
                     </div>
@@ -172,7 +172,7 @@ export function DesktopNav({
                 {categories.length > 0 && (
                   <Link
                     href="/categories"
-                    className="group/link mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-forest-800"
+                    className="group/link mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-clay hover:text-forest-800"
                   >
                     SAFARI CATEGORIES
                     <span className="transition-transform group-hover/link:translate-x-1">→</span>
@@ -187,7 +187,7 @@ export function DesktopNav({
                   {safariStyles.map((item) => (
                     <li key={item.href}>
                       <Link href={item.href} className="flex items-center gap-2 text-[13px] font-medium text-gray-700 hover:text-pine">
-                        <Compass className="h-4 w-4 text-gold" /> {item.label}
+                        <Compass className="h-4 w-4 text-clay" /> {item.label}
                       </Link>
                     </li>
                   ))}
@@ -202,9 +202,9 @@ export function DesktopNav({
                     <li key={t.id}>
                       <Link href={`/tours/${t.slug}`} className="group/tour block">
                         <div className="flex gap-2">
-                           <Star className="mt-1 h-3.5 w-3.5 shrink-0 fill-gold-light text-gold-light" />
+                           <Star className="mt-1 h-3.5 w-3.5 shrink-0 fill-flame text-flame" />
                            <div>
-                              <span className="line-clamp-2 text-[13px] font-bold text-gray-800 group-hover/tour:text-gold">{t.name}</span>
+                              <span className="line-clamp-2 text-[13px] font-bold text-gray-800 group-hover/tour:text-clay">{t.name}</span>
                               <span className="mt-1 block text-[11px] text-gray-500">{t.duration_days} Days / {t.duration_nights} Nights · From <span className="font-tour">{formatPrice(t.price, t.currency)}</span></span>
                            </div>
                         </div>
@@ -221,7 +221,7 @@ export function DesktopNav({
                     <Image src={tours[0].featured_image} alt={tours[0].name} fill sizes="220px" className="object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                     <div className="absolute bottom-0 left-0 p-5 text-white">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gold">Featured Journey</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-clay">Featured Journey</span>
                       <h5 className="mt-1 text-lg font-bold leading-tight">{tours[0].name}</h5>
                       <p className="mt-1 text-xs text-white/70">{tours[0].duration_days} Days / {tours[0].duration_nights} Nights</p>
                     </div>

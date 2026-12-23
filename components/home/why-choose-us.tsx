@@ -76,7 +76,7 @@ export function WhyChooseUs() {
             </div>
             <div className="p-5 lg:p-7">
               <h3 className="font-[family-name:var(--font-primary)] text-[2rem] font-semibold leading-tight text-ink">
-                Trusted by <span className="text-gold">Travelers</span> worldwide
+                Trusted by <span className="text-clay">Travelers</span> worldwide
               </h3>
             </div>
           </motion.div>
@@ -102,7 +102,7 @@ export function WhyChooseUs() {
               <p className="font-[family-name:var(--font-primary)] text-[2.5rem] font-black leading-none text-ink">
                 100%
               </p>
-              <p className="mt-1 font-[family-name:var(--font-primary)] text-base font-semibold leading-snug text-gold">
+              <p className="mt-1 font-[family-name:var(--font-primary)] text-base font-semibold leading-snug text-clay">
                 Personalized Safari
                 <br />
                 Experiences
@@ -130,7 +130,7 @@ export function WhyChooseUs() {
               <h3 className="font-[family-name:var(--font-primary)] text-[2rem] font-semibold leading-tight text-ink">
                 Authentic African hospitality
               </h3>
-              <p className="mt-1 font-[family-name:var(--font-primary)] text-[2rem] font-semibold leading-tight text-gold">
+              <p className="mt-1 font-[family-name:var(--font-primary)] text-[2rem] font-semibold leading-tight text-clay">
                 Responsible and
                 <br />
                 memorable travel

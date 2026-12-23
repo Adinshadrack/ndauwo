@@ -33,7 +33,7 @@ export function TourNextSteps({ tourName, enquiryHref }: TourNextStepsProps) {
         <div className="surface-card px-6 py-8 sm:px-9 sm:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="type-eyebrow text-gold">After you enquire</p>
+              <p className="type-eyebrow text-clay">After you enquire</p>
 
               <h2 className="type-section-title mt-3 text-ink">
                 How the reply works

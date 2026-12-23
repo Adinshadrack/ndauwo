@@ -178,10 +178,10 @@ export function BlogPostPage({
                 prose-h3:mt-9 prose-h3:mb-3 prose-h3:text-[1.3125rem] prose-h3:font-bold
                 prose-h3:leading-[1.25] prose-h3:tracking-[-0.015em]
                 prose-p:my-5 prose-p:text-ink-muted prose-p:leading-[1.8]
-                prose-a:font-semibold prose-a:text-pine prose-a:no-underline hover:prose-a:underline
+                prose-a:font-semibold prose-a:text-clay prose-a:underline prose-a:decoration-clay/40 prose-a:underline-offset-[3px] prose-a:decoration-1 hover:prose-a:decoration-clay
                 prose-strong:text-ink
                 prose-li:my-1.5 prose-li:text-ink-muted prose-li:leading-[1.75]
-                prose-blockquote:border-l-2 prose-blockquote:border-gold prose-blockquote:pl-6
+                prose-blockquote:border-l-2 prose-blockquote:border-clay prose-blockquote:pl-6
                 prose-blockquote:text-[1.25rem] prose-blockquote:font-semibold
                 prose-blockquote:leading-[1.5] prose-blockquote:text-ink prose-blockquote:not-italic
                 prose-img:my-10 prose-img:rounded-xl
@@ -199,7 +199,7 @@ export function BlogPostPage({
             delay={0.1}
           >
             <div className="surface-card px-6 py-6">
-              <p className="type-eyebrow text-gold">Next step</p>
+              <p className="type-eyebrow text-clay">Next step</p>
 
               <h2 className="type-section-title mt-3 text-ink">
                 Plan a safari like this

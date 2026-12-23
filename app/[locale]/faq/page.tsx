@@ -63,7 +63,7 @@ export default async function FAQPage({
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_1.5fr] lg:gap-16 xl:gap-20">
             <Reveal className="lg:sticky lg:top-[132px] lg:self-start">
               <div className="surface-card px-6 py-6">
-                <p className="type-eyebrow text-gold">Not answered here</p>
+                <p className="type-eyebrow text-clay">Not answered here</p>
 
                 <h2 className="type-section-title mt-3 text-ink">
                   Ask the team directly.
@@ -90,7 +90,7 @@ export default async function FAQPage({
                 <FaqAccordion faqs={faqs} />
               ) : (
                 <div className="surface-card px-6 py-14 text-center">
-                  <p className="type-eyebrow text-gold">Questions</p>
+                  <p className="type-eyebrow text-clay">Questions</p>
 
                   <h3 className="type-display mt-4 text-ink">
                     No questions published yet

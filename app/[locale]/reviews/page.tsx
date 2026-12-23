@@ -76,7 +76,7 @@ export default async function ReviewsPage() {
             </div>
           ) : (
             <div className="surface-card px-6 py-16 text-center">
-              <p className="type-eyebrow text-gold">Guest reviews</p>
+              <p className="type-eyebrow text-clay">Guest reviews</p>
 
               <h2 className="type-display mt-4 text-ink">Reviews coming soon</h2>
 

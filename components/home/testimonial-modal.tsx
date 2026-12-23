@@ -88,7 +88,7 @@ export function TestimonialModal({ testimonial, onClose }: TestimonialModalProps
                     unoptimized
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gold text-3xl font-bold text-white">
+                  <div className="flex h-full w-full items-center justify-center bg-ember text-3xl font-bold text-white">
                     {testimonial.name.charAt(0)}
                   </div>
                 )}
@@ -107,7 +107,7 @@ export function TestimonialModal({ testimonial, onClose }: TestimonialModalProps
                   <Star
                     key={i}
                     className={`h-6 w-6 ${
-                      i < testimonial.rating ? "fill-gold-light text-gold-light" : "fill-gray-200 text-gray-200"
+                      i < testimonial.rating ? "fill-flame text-flame" : "fill-gray-200 text-gray-200"
                     }`}
                   />
                 ))}

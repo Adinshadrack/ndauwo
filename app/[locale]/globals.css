@@ -34,13 +34,18 @@
   --pine: #16361f;
 
   /*
-   * Antique gold: eyebrows, rules, stars, small marks. The previous value
-   * was too pale to hold its own against ivory at 11px; this reads as metal
-   * on the light canvas without turning yellow.
+   * The orange ramp, measured against the ivory canvas:
+   *   --orange  #f67a05  2.6:1 - decorative marks only (rules, chips, focus
+   *                            dot, progress). Never text: it is the logo
+   *                            colour, not a text colour.
+   *   --clay    #c52a0e  5.4:1 - links, eyebrows and the primary CTA fill.
+   *   --rust    #9e2209  7.5:1 - CTA hover and pressed states.
+   *   --flame   #e8590c  3.4:1 - stars and small warm marks on light.
+   *   --apricot #f7b267        - warm accent for dark grounds.
    */
-  --gold: #a8873f;
-  /* Brighter cut, for gold on dark grounds and image overlays. */
-  --gold-light: #d8b46a;
+  --rust: #9e2209;
+  --flame: #e8590c;
+  --apricot: #f7b267;
 
   /* Warm surface behind the safari collection and guest review sections */
   --sand-muted: #efe5db;
@@ -350,14 +355,17 @@ body {
     font-weight: 600;
   }
 
-  /* The brighter cut: at 13px a mid-gold pill reads olive against ivory. */
+  /* The logo's own orange leads; pine label clears 4.9:1. Hover deepens to the
+     burnt orange, which flips the label to ivory so contrast rises rather than
+     sags. */
   .pill-primary {
-    background: var(--gold-light);
+    background: var(--orange);
     color: var(--pine);
   }
 
   .pill-primary:hover {
-    background: #c39a4b;
+    background: var(--burnt-orange);
+    color: var(--ivory);
   }
 
   .pill-cream {
@@ -400,9 +408,9 @@ body {
   }
 
   .pill-ember-glass {
-    border-color: rgb(216 180 106 / 0.5);
-    background: rgb(22 54 31 / 0.35);
-    color: #f0dfbd;
+    border-color: rgb(246 122 5 / 0.55);
+    background: rgb(22 54 31 / 0.38);
+    color: var(--apricot);
   }
 
   /* ---------------------------------
@@ -526,7 +534,7 @@ button {
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--orange);
   color: var(--pine);
 }
 
@@ -586,7 +594,7 @@ button {
 ---------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--burnt-orange);
   outline-offset: 3px;
 }
 
@@ -665,8 +673,9 @@ button {
   --color-forest-800: var(--forest-800);
   --color-ember: var(--orange);
   --color-clay: var(--burnt-orange);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
+  --color-rust: var(--rust);
+  --color-flame: var(--flame);
+  --color-apricot: var(--apricot);
   --color-pine: var(--pine);
   --color-tile: var(--tile);
   --color-stone: var(--stone);

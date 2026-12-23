@@ -227,7 +227,7 @@ export function HowItWorksPage({
               {enquiryNeeds.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <Check
-                    className="mt-0.5 h-4 w-4 flex-none text-gold"
+                    className="mt-0.5 h-4 w-4 flex-none text-clay"
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
@@ -262,7 +262,7 @@ export function HowItWorksPage({
 
               <p className="mt-6 flex items-center gap-2 border-t border-ink/10 pt-5 text-[0.78125rem] leading-relaxed text-ink-soft">
                 <ArrowRight
-                  className="h-3.5 w-3.5 flex-none text-gold"
+                  className="h-3.5 w-3.5 flex-none text-clay"
                   strokeWidth={2.2}
                   aria-hidden="true"
                 />

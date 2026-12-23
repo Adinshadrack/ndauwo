@@ -200,7 +200,7 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                 data-track-label="mobile_menu_phone"
                 className="mt-2 flex h-11 items-center justify-center gap-2 rounded-md border border-gray-300 text-[13px] font-semibold text-[#11110F] font-[family-name:var(--font-secondary)]"
               >
-                <Phone className="h-3.5 w-3.5 text-gold" strokeWidth={2} aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 text-clay" strokeWidth={2} aria-hidden="true" />
                 {settings.phone || CONTACT_FALLBACK.phoneDisplay}
               </a>
             </div>

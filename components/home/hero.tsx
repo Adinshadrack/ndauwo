@@ -415,7 +415,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
 
                   {/* Offer details */}
                   <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                    <p className="type-badge text-gold">
+                    <p className="type-badge text-clay">
                       {active.tour.destination?.name?.trim() || "Tanzania"}
                     </p>
 
@@ -480,7 +480,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
               {position < trustPoints.length - 1 && (
                 <Star
                   aria-hidden="true"
-                  className="hidden h-3.5 w-3.5 shrink-0 fill-current text-gold lg:block"
+                  className="hidden h-3.5 w-3.5 shrink-0 fill-current text-clay lg:block"
                   strokeWidth={0}
                 />
               )}

@@ -23,7 +23,7 @@ interface PhotoHeroProps {
   eyebrow?: string;
   /** Centred is the house opening; left survives only for legacy spots. */
   align?: "left" | "center";
-  /** Record count as a gold numeral beside the script label. */
+  /** Record count as an orange numeral beside the script label. */
   ledger?: PhotoHeroLedger;
   /** Uppercase facts in the foot rule, hairline-separated. */
   meta?: string[];
@@ -56,7 +56,7 @@ export function PhotoHero({
 
   const ledgerBlock = ledger ? (
     <div className="flex items-end gap-3.5 lg:pb-1.5">
-      <span className="font-tour text-[3.25rem] font-bold leading-[0.78] tabular-nums text-gold sm:text-[4rem]">
+      <span className="font-tour text-[3.25rem] font-bold leading-[0.78] tabular-nums text-clay sm:text-[4rem]">
         {ledger.value}
       </span>
 
@@ -134,7 +134,7 @@ export function PhotoHero({
               )}
 
               {eyebrow && (
-                <p className="type-eyebrow animate-rise text-gold">{eyebrow}</p>
+                <p className="type-eyebrow animate-rise text-clay">{eyebrow}</p>
               )}
 
               <h1

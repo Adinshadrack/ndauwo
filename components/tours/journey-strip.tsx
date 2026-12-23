@@ -118,7 +118,7 @@ export function JourneyStrip({
                   <span
                     className={cn(
                       "type-badge absolute -translate-x-1/2 text-center",
-                      isActive ? "text-gold" : "text-ink-soft",
+                      isActive ? "text-clay" : "text-ink-soft",
                     )}
                     style={{ left, top: 0, width: 120 }}
                   >
@@ -222,7 +222,7 @@ export function JourneyStrip({
           <ol className="mt-2 divide-y divide-ink/10">
             {itinerary.map((item) => (
               <li key={`${item.day}-all-${item.title}`} className="py-4">
-                <p className="type-badge text-gold">{dayLabel(item.day)}</p>
+                <p className="type-badge text-clay">{dayLabel(item.day)}</p>
                 <p className="mt-1.5 text-[0.9375rem] font-bold text-ink">
                   {item.title}
                 </p>

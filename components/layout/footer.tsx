@@ -26,7 +26,7 @@ const columnHeadingClassName =
   "text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45";
 
 const columnLinkClassName =
-  "w-max text-[12.5px] leading-relaxed text-white/75 transition-colors hover:text-gold-light";
+  "w-max text-[12.5px] leading-relaxed text-white/75 transition-colors hover:text-apricot";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -82,7 +82,7 @@ export function Footer({ settings }: FooterProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="flex h-7 w-7 items-center justify-center border border-white/25 text-white/70 transition-colors hover:border-gold hover:bg-pine hover:text-white"
+                        className="flex h-7 w-7 items-center justify-center border border-white/25 text-white/70 transition-colors hover:border-clay hover:bg-pine hover:text-white"
                       >
                         <Icon className="h-3 w-3" aria-hidden="true" />
                       </a>
@@ -139,7 +139,7 @@ export function Footer({ settings }: FooterProps) {
                   {settings.phone && (
                     <a
                       href={`tel:${phoneDial}`}
-                      className="w-max transition-colors hover:text-gold-light"
+                      className="w-max transition-colors hover:text-apricot"
                     >
                       {settings.phone}
                     </a>
@@ -154,7 +154,7 @@ export function Footer({ settings }: FooterProps) {
                   {settings.email && (
                     <a
                       href={`mailto:${settings.email}`}
-                      className="w-max break-all transition-colors hover:text-gold-light"
+                      className="w-max break-all transition-colors hover:text-apricot"
                     >
                       {settings.email}
                     </a>
@@ -178,7 +178,7 @@ export function Footer({ settings }: FooterProps) {
                     href="/"
                     className="text-xl font-bold tracking-tight text-white"
                   >
-                    NDAUWO<span className="text-gold">.</span>
+                    NDAUWO<span className="text-clay">.</span>
                   </Link>
                 )}
               </div>

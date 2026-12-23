@@ -58,7 +58,7 @@ export function CategoryCard({
       </div>
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        <p className="type-badge text-gold">Safari Category</p>
+        <p className="type-badge text-clay">Safari Category</p>
 
         <h3 className="mt-2 line-clamp-2 text-[1.2rem] font-extrabold leading-[1.25] tracking-[-0.025em] text-ink">
           {category.name}

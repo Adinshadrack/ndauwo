@@ -59,7 +59,7 @@ const GoogleIcon = ({ className }: { className?: string }) => (
 
 const StarRating = ({ rating }: { rating: number }) => {
   return (
-    <div className="flex items-center gap-0.5 text-gold">
+    <div className="flex items-center gap-0.5 text-clay">
       {[1, 2, 3, 4, 5].map((star) => (
         <svg
           key={star}
@@ -123,7 +123,7 @@ export function Header({
               data-track-label="header_topbar_phone"
               className="flex items-center gap-2 hover:text-pine transition-colors"
             >
-              <Phone className="h-3 w-3 text-gold lg:h-3.5 lg:w-3.5" strokeWidth={2} />
+              <Phone className="h-3 w-3 text-clay lg:h-3.5 lg:w-3.5" strokeWidth={2} />
               <span>{settings.phone || CONTACT_FALLBACK.phoneDisplay}</span>
             </a>
             <a
@@ -131,7 +131,7 @@ export function Header({
               data-track-label="header_topbar_email"
               className="hidden items-center gap-2 hover:text-pine transition-colors sm:flex"
             >
-              <Mail className="h-3.5 w-3.5 text-gold" strokeWidth={2} />
+              <Mail className="h-3.5 w-3.5 text-clay" strokeWidth={2} />
               <span>{settings.email || CONTACT_FALLBACK.email}</span>
             </a>
           </div>
@@ -189,7 +189,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-5 w-5 items-center justify-center rounded border border-gold text-gold hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
+                  className="flex h-5 w-5 items-center justify-center rounded border border-clay text-clay hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
                 >
                   <FaInstagram className="h-3 w-3" />
                 </a>
@@ -200,7 +200,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-5 w-5 items-center justify-center rounded border border-gold text-gold hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
+                  className="flex h-5 w-5 items-center justify-center rounded border border-clay text-clay hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
                 >
                   <FaFacebookF className="h-3 w-3" />
                 </a>
@@ -233,7 +233,7 @@ export function Header({
                 />
               ) : (
                 <div className="flex flex-col items-center leading-none">
-                  <span className="text-[1.4rem] font-bold tracking-tight text-gold">
+                  <span className="text-[1.4rem] font-bold tracking-tight text-clay">
                     NDAUWO
                   </span>
                   <span className="text-[0.55rem] font-semibold tracking-[0.2em] text-gray-500 uppercase">

@@ -34,7 +34,7 @@ export function GalleryPreview({ images }: GalleryPreviewProps) {
 
           <Link
             href="/gallery"
-            className="group inline-flex items-center gap-3 self-start border-b border-black/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#11110F] transition-colors hover:border-gold hover:text-pine sm:self-auto"
+            className="group inline-flex items-center gap-3 self-start border-b border-black/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#11110F] transition-colors hover:border-clay hover:text-pine sm:self-auto"
           >
             View gallery
 

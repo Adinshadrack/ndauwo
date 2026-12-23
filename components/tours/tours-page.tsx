@@ -20,7 +20,7 @@ interface ToursPageProps {
 }
 
 const selectClassName =
-  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-gold sm:w-auto sm:min-w-[190px]";
+  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-clay sm:w-auto sm:min-w-[190px]";
 
 export function ToursPage({
   tours,

@@ -144,7 +144,7 @@ export function AboutPage({ settings, testimonials, gallery }: AboutPageProps) {
             )}
 
             <Reveal className="lg:pt-2" delay={0.1}>
-              <p className="type-eyebrow text-gold">Tanzania safaris</p>
+              <p className="type-eyebrow text-clay">Tanzania safaris</p>
 
               <div className="type-body mt-4 max-w-[46ch] space-y-4 text-ink-muted">
                 <p>

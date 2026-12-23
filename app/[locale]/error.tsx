@@ -16,7 +16,7 @@ export default function Error({
   return (
     <main className="flex min-h-[80vh] items-center justify-center bg-[#FCFAF4] px-6">
       <div className="max-w-xl text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-clay">
           Something went wrong
         </p>
 

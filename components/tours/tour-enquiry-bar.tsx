@@ -22,7 +22,7 @@ interface TourEnquiryBarProps {
  * It floats: a full-bleed white strip read as page furniture and its 10px
  * labels disappeared against sunlit photography. As an inset pine card it
  * carries its own edge and a deep contact shadow, so it separates from whatever
- * photograph is behind it, and the gold action is the loudest thing on screen.
+ * photograph is behind it, and the burnt-orange action reads first.
  *
  * The floating WhatsApp bubble steps aside on this route (same breakpoint) so
  * the two do not stack on top of each other.
@@ -41,7 +41,7 @@ export function TourEnquiryBar({
       <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-[560px] items-center gap-2.5 rounded-[18px] border border-white/10 bg-pine px-3 py-2.5 shadow-[0_26px_50px_-10px_rgba(17,17,15,0.9)] ring-1 ring-black/30 backdrop-blur-sm">
           <div className="min-w-0 flex-1 overflow-hidden">
-            <p className="truncate text-[9.5px] font-bold uppercase tracking-[0.13em] text-gold-light">
+            <p className="truncate text-[9.5px] font-bold uppercase tracking-[0.13em] text-apricot">
               {tourName}
             </p>
             {/* The price never truncates — only the name above it may. */}

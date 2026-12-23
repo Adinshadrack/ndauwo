@@ -11,15 +11,15 @@ export type CtaSize = "md" | "lg";
 export type CtaShape = "square" | "pill";
 
 const base =
-  "group inline-flex shrink-0 items-center justify-center gap-2.5 font-[family-name:var(--font-primary)] font-bold uppercase tracking-[0.14em] transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8873F] disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex shrink-0 items-center justify-center gap-2.5 font-[family-name:var(--font-primary)] font-bold uppercase tracking-[0.14em] transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C52A0E] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<CtaVariant, string> = {
   /*
-   * Gold carries the action, as it does in the client's own artwork: it holds up
-   * on a sunlit photograph and on ivory alike, where a dark green fill would
-   * disappear into the imagery. Pine stays the dark surface and hover tone.
+   * Burnt orange carries the action: 5.4:1 with an ivory label, so it holds on
+   * ivory and on sunlit photography alike, where a dark green fill would
+   * disappear. Rust is the hover; pine stays the dark surface.
    */
-  primary: "bg-[#d8b46a] text-pine hover:bg-[#c39a4b]",
+  primary: "bg-ember text-pine hover:bg-clay hover:text-canvas",
   outline: "border border-white/45 text-white hover:border-white hover:bg-white/10",
   cream: "bg-canvas text-forest-800 hover:bg-white",
   dark: "bg-forest-900 text-white hover:bg-forest-800",

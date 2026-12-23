@@ -42,7 +42,7 @@ function Slider({
               thumbIndex === 0 ? "Minimum price in USD" : "Maximum price in USD"
             }
             getAriaValueText={(formattedValue) => formattedValue + " US dollars"}
-            className="absolute block size-4 rounded-full border-2 border-gold bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#F67A05] focus-visible:ring-offset-2"
+            className="absolute block size-4 rounded-full border-2 border-clay bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#F67A05] focus-visible:ring-offset-2"
           />
         ))}
       </SliderPrimitive.Control>

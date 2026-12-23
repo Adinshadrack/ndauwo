@@ -68,7 +68,7 @@ const STEP_FIELDS: Array<Array<keyof InquiryFormValues>> = [
 ];
 
 const fieldClass =
-  "w-full rounded-[10px] border border-transparent bg-field px-3.5 py-3 text-[0.84rem] text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-ink-soft focus:border-gold/55 focus:shadow-[0_0_0_3px_rgba(22,54,31,0.13)] aria-invalid:border-clay/50";
+  "w-full rounded-[10px] border border-transparent bg-field px-3.5 py-3 text-[0.84rem] text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-ink-soft focus:border-clay/55 focus:shadow-[0_0_0_3px_rgba(22,54,31,0.13)] aria-invalid:border-clay/50";
 
 const labelClass = "mb-1.5 block text-[0.72rem] font-bold text-ink";
 
@@ -228,7 +228,7 @@ function Route({
                   done
                     ? "border-forest-900 bg-forest-900 text-white"
                     : current
-                      ? "border-gold bg-pine text-white shadow-[0_0_0_4px_rgba(22,54,31,0.15)]"
+                      ? "border-clay bg-pine text-white shadow-[0_0_0_4px_rgba(22,54,31,0.15)]"
                       : "border-ink/25 bg-white text-transparent"
                 )}
               >
@@ -303,7 +303,7 @@ function ManifestRow({
 
       {origin && (
         <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-[0.55rem] font-bold uppercase leading-tight tracking-[0.08em] text-gold">
+          <span className="text-[0.55rem] font-bold uppercase leading-tight tracking-[0.08em] text-clay">
             {origin}
           </span>
 
@@ -716,7 +716,7 @@ export function InquiryForm({
               {step === 0 && (
                 <>
                   {selectedTour && (
-                    <div className="mb-4 flex items-start gap-3 rounded-xl border border-gold/30 bg-sand-muted px-3 py-2.5">
+                    <div className="mb-4 flex items-start gap-3 rounded-xl border border-clay/30 bg-sand-muted px-3 py-2.5">
                       <span className="mt-0.5 flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-pine text-white">
                         <MapPin className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
                       </span>
@@ -801,7 +801,7 @@ export function InquiryForm({
                             className={cn(
                               "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
                               active
-                                ? "border-gold/55 bg-sand-muted"
+                                ? "border-clay/55 bg-sand-muted"
                                 : "border-ink/10 bg-white hover:bg-canvas"
                             )}
                           >
@@ -809,7 +809,7 @@ export function InquiryForm({
                               className={cn(
                                 "flex h-4 w-4 flex-none items-center justify-center rounded-full border",
                                 active
-                                  ? "border-gold bg-pine text-white"
+                                  ? "border-clay bg-pine text-white"
                                   : "border-ink/25 text-transparent"
                               )}
                             >

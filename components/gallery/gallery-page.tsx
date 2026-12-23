@@ -33,7 +33,7 @@ export function GalleryPage({ images, ctaImage, phone }: GalleryPageProps) {
         description={
           <>
             Photographs from Ndauwo journeys across{" "}
-            <span className="text-gold">Tanzania</span>.
+            <span className="text-clay">Tanzania</span>.
           </>
         }
         eyebrow="Safari archive"

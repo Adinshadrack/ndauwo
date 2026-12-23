@@ -8,7 +8,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const inputClassName =
-  "h-10 w-full border border-transparent bg-white px-3 font-[family-name:var(--font-secondary)] text-[13px] text-[#11110F] outline-none transition-colors placeholder:text-[#8A8780] focus:border-gold aria-invalid:border-[#C52A0E]";
+  "h-10 w-full border border-transparent bg-white px-3 font-[family-name:var(--font-secondary)] text-[13px] text-[#11110F] outline-none transition-colors placeholder:text-[#8A8780] focus:border-clay aria-invalid:border-[#C52A0E]";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -107,8 +107,8 @@ export function NewsletterForm() {
           className={inputClassName}
         />
 
-        {/* Gold, not pine: this button sits on the pine footer, where a pine
-            fill would have no edge at all. */}
+        {/* Brand orange with a pine label: 4.9:1, and it is the only warm
+            surface in the footer, so the CTA reads first. */}
         <button
           type="submit"
           disabled={isSubmitting}

@@ -26,7 +26,7 @@ type DurationFilter = "all" | "1-3" | "4-6" | "7+";
 type BudgetFilter = "all" | "budget" | "mid-range" | "luxury";
 
 const selectClassName =
-  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-gold sm:w-auto sm:min-w-[180px]";
+  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-clay sm:w-auto sm:min-w-[180px]";
 
 function matchesDuration(tour: Tour, filter: DurationFilter): boolean {
   if (filter === "all") return true;
@@ -173,7 +173,7 @@ export function CategoryDetail({
       <section className="py-14 lg:py-16">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
           <Reveal>
-            <p className="type-eyebrow text-gold">Category Introduction</p>
+            <p className="type-eyebrow text-clay">Category Introduction</p>
             <h2 className="type-display mt-3 text-ink">
               About {category.name}
             </h2>
@@ -244,7 +244,7 @@ export function CategoryDetail({
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="type-eyebrow text-gold">Available Packages</p>
+              <p className="type-eyebrow text-clay">Available Packages</p>
               <h2 className="type-display mt-3 text-ink">
                 {/* Not every category name needs "Safaris" after it — "Wildlife
                     Safaris Safaris" was the result when it did. */}

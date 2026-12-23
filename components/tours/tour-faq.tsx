@@ -18,7 +18,7 @@ export function TourFaq({ faqs }: TourFaqProps) {
     <section id="questions" className="container-page py-16 lg:py-[72px]">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
         <div>
-          <p className="type-eyebrow text-gold">Before you ask</p>
+          <p className="type-eyebrow text-clay">Before you ask</p>
 
           <h2 className="type-section-title mt-3 text-ink">
             Questions this safari answers

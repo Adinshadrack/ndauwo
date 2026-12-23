@@ -78,7 +78,7 @@ export function TestimonialCard({
             unoptimized
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center bg-gold text-2xl font-bold text-white">
+          <span className="flex h-full w-full items-center justify-center bg-ember text-2xl font-bold text-white">
             {testimonial.name.charAt(0)}
           </span>
         )}
@@ -106,7 +106,7 @@ export function TestimonialCard({
             className={cn(
               "h-4 w-4",
               starIndex < testimonial.rating
-                ? "fill-ember text-gold"
+                ? "fill-ember text-clay"
                 : "fill-ink/15 text-ink/15",
             )}
           />

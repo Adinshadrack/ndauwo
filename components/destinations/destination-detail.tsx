@@ -80,7 +80,7 @@ export function DestinationDetail({
       <section className="py-14 lg:py-16">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <Reveal>
-            <p className="type-eyebrow text-gold">The destination</p>
+            <p className="type-eyebrow text-clay">The destination</p>
 
             <div className="type-body mt-5 max-w-[68ch] whitespace-pre-line text-ink/70">
               {destination.description ||
@@ -178,7 +178,7 @@ export function DestinationDetail({
         <div className="container-page">
           <Reveal className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="type-eyebrow text-gold">Safari programmes</p>
+              <p className="type-eyebrow text-clay">Safari programmes</p>
 
               <h2 className="type-display mt-3 max-w-[24ch] text-ink">
                 Safaris through {destination.name}

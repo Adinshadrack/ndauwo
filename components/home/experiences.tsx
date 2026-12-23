@@ -83,7 +83,7 @@ export function Experiences() {
                   {experience.text}
                 </p>
 
-                <div className="mt-8 h-px w-8 bg-black/20 transition-all duration-500 group-hover:w-14 group-hover:bg-gold" />
+                <div className="mt-8 h-px w-8 bg-black/20 transition-all duration-500 group-hover:w-14 group-hover:bg-ember" />
               </article>
             );
           })}

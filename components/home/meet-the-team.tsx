@@ -16,7 +16,7 @@ export function MeetTheTeam() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="type-eyebrow text-gold"
+              className="type-eyebrow text-clay"
             >
               Meet the Team
             </motion.p>

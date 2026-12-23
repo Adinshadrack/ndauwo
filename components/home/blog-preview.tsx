@@ -33,7 +33,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
 
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-3 self-start border-b border-black/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#11110F] transition-colors hover:border-gold hover:text-forest-800 sm:self-auto"
+            className="group inline-flex items-center gap-3 self-start border-b border-black/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#11110F] transition-colors hover:border-clay hover:text-forest-800 sm:self-auto"
           >
             Explore the journal
 
@@ -67,7 +67,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
 
             <div className="pt-5">
               {featuredPost.category && (
-                <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-gold">
+                <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-clay">
                   {featuredPost.category}
                 </p>
               )}
@@ -114,7 +114,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                     <div className="pt-0 lg:pt-4">
                       <div className="flex items-center justify-between gap-3">
                         {post.category && (
-                          <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-gold">
+                          <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-clay">
                             {post.category}
                           </p>
                         )}
