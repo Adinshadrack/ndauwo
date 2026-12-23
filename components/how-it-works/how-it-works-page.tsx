@@ -96,7 +96,7 @@ export function HowItWorksPage({
                   <figcaption className="absolute bottom-5 left-5 z-10 inline-flex items-center gap-2 rounded-full bg-canvas/95 px-4 py-2 text-[11.5px] font-bold tracking-[0.06em] text-forest-900">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-ember"
+                      className="h-1.5 w-1.5 rounded-full bg-pine"
                     />
                     Stage {selected + 1} of {journeyStages.length}
                   </figcaption>
@@ -139,7 +139,7 @@ export function HowItWorksPage({
                           className={cn(
                             "relative z-10 flex h-11 w-11 flex-none items-center justify-center rounded-[13px] transition-colors duration-300",
                             active
-                              ? "bg-ember text-white shadow-[0_10px_22px_-12px_rgba(246,122,5,0.9)]"
+                              ? "bg-pine text-white shadow-[0_10px_22px_-12px_rgba(22,54,31,0.9)]"
                               : "bg-sand-muted text-forest-900 group-hover:bg-sand",
                           )}
                         >
@@ -227,7 +227,7 @@ export function HowItWorksPage({
               {enquiryNeeds.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <Check
-                    className="mt-0.5 h-4 w-4 flex-none text-ember"
+                    className="mt-0.5 h-4 w-4 flex-none text-gold"
                     strokeWidth={2.6}
                     aria-hidden="true"
                   />
@@ -262,7 +262,7 @@ export function HowItWorksPage({
 
               <p className="mt-6 flex items-center gap-2 border-t border-ink/10 pt-5 text-[0.78125rem] leading-relaxed text-ink-soft">
                 <ArrowRight
-                  className="h-3.5 w-3.5 flex-none text-ember"
+                  className="h-3.5 w-3.5 flex-none text-gold"
                   strokeWidth={2.2}
                   aria-hidden="true"
                 />

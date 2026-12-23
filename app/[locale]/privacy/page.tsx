@@ -115,7 +115,7 @@ export default async function PrivacyPage() {
                 Write to{" "}
                 <a
                   href={`mailto:${settings.email}`}
-                  className="font-semibold text-clay underline underline-offset-4"
+                  className="font-semibold text-pine underline underline-offset-4"
                 >
                   {settings.email}
                 </a>{" "}

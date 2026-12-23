@@ -133,7 +133,7 @@ export function TourCard({
               </span>
             )}
             {discount && (
-              <span className="rounded-full bg-clay px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
+              <span className="rounded-full bg-pine px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
                 {discount.percentage}% off
               </span>
             )}
@@ -143,13 +143,13 @@ export function TourCard({
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         {variant === "showcase" && (
-          <p className="type-badge text-ember">{tourEyebrow(tour)}</p>
+          <p className="type-badge text-gold">{tourEyebrow(tour)}</p>
         )}
 
         <Link href={`/tours/${tour.slug}`} className="block">
           <h2
             className={cn(
-              "line-clamp-2 font-extrabold tracking-[-0.025em] text-ink transition-colors group-hover:text-ember",
+              "line-clamp-2 font-extrabold tracking-[-0.025em] text-ink transition-colors group-hover:text-pine",
               variant === "showcase"
                 ? "mt-2 text-[1.15rem] leading-[1.25]"
                 : "text-[1.0625rem] leading-snug"
@@ -255,7 +255,7 @@ export function TourCard({
             ) : (
               <Link
                 href={`/tours/${tour.slug}`}
-                className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-forest-900 transition-colors hover:text-ember"
+                className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-forest-900 transition-colors hover:text-pine"
               >
                 View package
               </Link>
@@ -267,8 +267,8 @@ export function TourCard({
               className={cn(
                 "flex h-9 w-9 flex-none items-center justify-center rounded-full transition-colors duration-300",
                 variant === "showcase" || showEnquire
-                  ? "bg-forest-900 text-white hover:bg-ember"
-                  : "bg-sand-muted text-ink hover:bg-ember hover:text-white"
+                  ? "bg-forest-900 text-white hover:bg-pine"
+                  : "bg-sand-muted text-ink hover:bg-pine hover:text-white"
               )}
             >
               <ArrowRight

@@ -26,7 +26,7 @@ type DurationFilter = "all" | "1-3" | "4-6" | "7+";
 type BudgetFilter = "all" | "budget" | "mid-range" | "luxury";
 
 const selectClassName =
-  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-ember sm:w-auto sm:min-w-[180px]";
+  "h-11 w-full appearance-none rounded-lg border border-ink/12 bg-white pl-4 pr-10 text-[0.8125rem] font-semibold text-ink outline-none transition-colors focus:border-gold sm:w-auto sm:min-w-[180px]";
 
 function matchesDuration(tour: Tour, filter: DurationFilter): boolean {
   if (filter === "all") return true;

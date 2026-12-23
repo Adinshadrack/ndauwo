@@ -68,7 +68,7 @@ const STEP_FIELDS: Array<Array<keyof InquiryFormValues>> = [
 ];
 
 const fieldClass =
-  "w-full rounded-[10px] border border-transparent bg-field px-3.5 py-3 text-[0.84rem] text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-ink-soft focus:border-ember/55 focus:shadow-[0_0_0_3px_rgba(246,122,5,0.13)] aria-invalid:border-clay/50";
+  "w-full rounded-[10px] border border-transparent bg-field px-3.5 py-3 text-[0.84rem] text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-ink-soft focus:border-gold/55 focus:shadow-[0_0_0_3px_rgba(22,54,31,0.13)] aria-invalid:border-clay/50";
 
 const labelClass = "mb-1.5 block text-[0.72rem] font-bold text-ink";
 
@@ -228,7 +228,7 @@ function Route({
                   done
                     ? "border-forest-900 bg-forest-900 text-white"
                     : current
-                      ? "border-ember bg-ember text-white shadow-[0_0_0_4px_rgba(246,122,5,0.15)]"
+                      ? "border-gold bg-pine text-white shadow-[0_0_0_4px_rgba(22,54,31,0.15)]"
                       : "border-ink/25 bg-white text-transparent"
                 )}
               >
@@ -253,7 +253,7 @@ function Route({
                   // the last step past the card edge and scrolled the page
                   // sideways, so the connectors tighten on small screens.
                   "mx-1.5 h-0.5 min-w-2 flex-1 rounded-full transition-colors duration-500 sm:mx-2.5 sm:min-w-4",
-                  index < step ? "bg-ember" : "bg-ink/10"
+                  index < step ? "bg-pine" : "bg-ink/10"
                 )}
               />
             )}
@@ -286,7 +286,7 @@ function ManifestRow({
       transition={{ duration: 0.28, ease: EASE }}
       className={cn(
         "rounded-[9px] bg-white px-2.5 py-2.5",
-        origin && "shadow-[inset_0_0_0_1px_rgba(246,122,5,0.35)]"
+        origin && "shadow-[inset_0_0_0_1px_rgba(22,54,31,0.35)]"
       )}
     >
       <span className="block text-[0.56rem] font-bold uppercase tracking-[0.13em] text-ink-soft">
@@ -303,7 +303,7 @@ function ManifestRow({
 
       {origin && (
         <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-[0.55rem] font-bold uppercase leading-tight tracking-[0.08em] text-clay">
+          <span className="text-[0.55rem] font-bold uppercase leading-tight tracking-[0.08em] text-gold">
             {origin}
           </span>
 
@@ -576,7 +576,7 @@ export function InquiryForm({
         transition={{ duration: 0.4, ease: EASE }}
         className="rounded-2xl bg-field px-6 py-10 text-center"
       >
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember text-white">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-pine text-white">
           <Check className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
         </span>
 
@@ -716,8 +716,8 @@ export function InquiryForm({
               {step === 0 && (
                 <>
                   {selectedTour && (
-                    <div className="mb-4 flex items-start gap-3 rounded-xl border border-ember/30 bg-sand-muted px-3 py-2.5">
-                      <span className="mt-0.5 flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-ember text-white">
+                    <div className="mb-4 flex items-start gap-3 rounded-xl border border-gold/30 bg-sand-muted px-3 py-2.5">
+                      <span className="mt-0.5 flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-pine text-white">
                         <MapPin className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
                       </span>
 
@@ -733,7 +733,7 @@ export function InquiryForm({
                       <button
                         type="button"
                         onClick={() => update("tour_id", null)}
-                        className="flex-none pt-px text-[0.6rem] font-bold uppercase tracking-[0.06em] text-clay"
+                        className="flex-none pt-px text-[0.6rem] font-bold uppercase tracking-[0.06em] text-pine"
                       >
                         Clear
                       </button>
@@ -801,7 +801,7 @@ export function InquiryForm({
                             className={cn(
                               "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
                               active
-                                ? "border-ember/55 bg-sand-muted"
+                                ? "border-gold/55 bg-sand-muted"
                                 : "border-ink/10 bg-white hover:bg-canvas"
                             )}
                           >
@@ -809,7 +809,7 @@ export function InquiryForm({
                               className={cn(
                                 "flex h-4 w-4 flex-none items-center justify-center rounded-full border",
                                 active
-                                  ? "border-ember bg-ember text-white"
+                                  ? "border-gold bg-pine text-white"
                                   : "border-ink/25 text-transparent"
                               )}
                             >
@@ -1049,7 +1049,7 @@ export function InquiryForm({
               type="button"
               onClick={() => void advance()}
               disabled={submitting}
-              className="ml-auto h-11.5 rounded-full bg-ember px-6 text-[0.8rem] font-bold text-white transition-colors hover:bg-clay disabled:opacity-60"
+              className="ml-auto h-11.5 rounded-full bg-pine px-6 text-[0.8rem] font-bold text-white transition-colors hover:bg-forest-800 disabled:opacity-60"
             >
               <span className="inline-flex items-center gap-1.5">
                 {submitting

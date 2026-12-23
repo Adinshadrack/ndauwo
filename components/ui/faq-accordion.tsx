@@ -47,7 +47,7 @@ export function FaqAccordion({
                 {faq.question}
               </span>
 
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ember text-ember">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold text-gold">
                 {isOpen ? (
                   <Minus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 ) : (

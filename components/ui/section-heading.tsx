@@ -45,7 +45,7 @@ export function SectionHeading({
             viewBox="0 0 200 14"
             aria-hidden="true"
             preserveAspectRatio="none"
-            className="mt-2 h-[10px] w-[220px] text-ember sm:w-[300px]"
+            className="mt-2 h-[10px] w-[220px] text-gold sm:w-[300px]"
           >
             <path
               d="M2 4.4C45 1.3 100 0.7 198 2.7l0 .9C120 7 60 9 2 11.4Z"

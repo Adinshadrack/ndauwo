@@ -104,7 +104,7 @@ export function PhotoHero({
       {/* Warm bloom from the top so the ground does not read as a placeholder. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(70%_120%_at_50%_0%,rgba(246,122,5,0.13),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(70%_120%_at_50%_0%,rgba(22,54,31,0.13),transparent_72%)]"
       />
 
       <div

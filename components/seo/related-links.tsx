@@ -64,7 +64,7 @@ export function RelatedLinks({
               className="group flex items-start justify-between gap-3 py-3 transition-colors"
             >
               <span className="min-w-0">
-                <span className="block text-[0.84375rem] font-semibold text-ink transition-colors group-hover:text-clay">
+                <span className="block text-[0.84375rem] font-semibold text-ink transition-colors group-hover:text-pine">
                   {link.label}
                 </span>
 
@@ -76,7 +76,7 @@ export function RelatedLinks({
               </span>
 
               <ArrowUpRight
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-clay"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-pine"
                 strokeWidth={2}
                 aria-hidden="true"
               />

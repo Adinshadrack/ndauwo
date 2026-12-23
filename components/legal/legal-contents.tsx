@@ -57,13 +57,13 @@ export function LegalContents({ sections }: LegalContentsProps) {
                 aria-current={active ? "location" : undefined}
                 className={cn(
                   "group relative flex gap-3 py-3 pl-4 text-[0.8125rem] font-semibold leading-snug transition-colors",
-                  active ? "text-clay" : "text-ink-muted hover:text-clay",
+                  active ? "text-pine" : "text-ink-muted hover:text-pine",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 bg-clay transition-opacity",
+                    "absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 bg-pine transition-opacity",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />

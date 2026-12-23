@@ -155,9 +155,9 @@ export function PhotoGallery({
     <button
       type="button"
       onClick={() => setOpenIndex(0)}
-      className="flex w-full flex-col items-center justify-center gap-2.5 rounded-xl bg-sand-muted px-2 text-ink ring-1 ring-inset ring-ink/10 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+      className="flex w-full flex-col items-center justify-center gap-2.5 rounded-xl bg-sand-muted px-2 text-ink ring-1 ring-inset ring-ink/10 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
     >
-      <Expand className="h-4 w-4 text-clay" strokeWidth={1.8} aria-hidden="true" />
+      <Expand className="h-4 w-4 text-pine" strokeWidth={1.8} aria-hidden="true" />
       <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.1em] text-center lg:text-[11px]">
         Open gallery
       </span>
@@ -190,7 +190,7 @@ export function PhotoGallery({
                 type="button"
                 onClick={() => setOpenIndex(0)}
                 aria-label={`Open photograph 1 of ${total}: ${altFor(0)}`}
-                className="group min-w-0 flex-1 rounded-xl bg-[#FFFDF8] p-1.5 shadow-[0_16px_30px_-22px_rgba(17,17,15,0.75),inset_0_1px_0_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+                className="group min-w-0 flex-1 rounded-xl bg-[#FFFDF8] p-1.5 shadow-[0_16px_30px_-22px_rgba(17,17,15,0.75),inset_0_1px_0_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
               >
                 <span className="relative block h-[220px] overflow-hidden rounded-lg bg-forest-900 sm:h-[320px] lg:h-[380px]">
                   <Image
@@ -223,7 +223,7 @@ export function PhotoGallery({
                         onClick={() => setOpenIndex(index)}
                         aria-label={`Open photograph ${index + 1} of ${total}: ${altFor(index)}`}
                         className={cn(
-                          "group block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember",
+                          "group block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine",
                           PRINT_BOX,
                         )}
                       >
@@ -267,13 +267,13 @@ export function PhotoGallery({
                     onClick={() => api?.scrollTo(index)}
                     aria-label={`Show photograph ${index + 1}`}
                     aria-current={index === active}
-                    className="flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ember"
+                    className="flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pine"
                   >
                     <span
                       className={cn(
                         "block h-[3px] rounded-full transition-all duration-300",
                         index === active
-                          ? "w-[26px] bg-clay"
+                          ? "w-[26px] bg-pine"
                           : "w-[10px] bg-ink/20",
                       )}
                     />

@@ -71,16 +71,16 @@ export function SiteMap({ address, directionsHref }: SiteMapProps) {
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/15 ring-1 ring-ember/30"
+          className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine/15 ring-1 ring-ember/30"
         />
 
         {/* Slow halo so the pin reads as live rather than printed. */}
         <span
           aria-hidden="true"
-          className="map-pulse absolute left-1/2 top-1/2 -ml-10 -mt-10 h-20 w-20 rounded-full bg-ember/30"
+          className="map-pulse absolute left-1/2 top-1/2 -ml-10 -mt-10 h-20 w-20 rounded-full bg-pine/30"
         />
 
-        <span className="relative flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-ember shadow-[0_10px_24px_-8px_rgba(17,17,15,0.65)]">
+        <span className="relative flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-pine shadow-[0_10px_24px_-8px_rgba(17,17,15,0.65)]">
           <Navigation
             className="h-4 w-4 text-white"
             strokeWidth={2.2}
@@ -109,7 +109,7 @@ export function SiteMap({ address, directionsHref }: SiteMapProps) {
               href={directionsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-clay transition-colors hover:text-ember"
+              className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-pine transition-colors hover:text-pine"
             >
               Directions
               <ExternalLink className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />

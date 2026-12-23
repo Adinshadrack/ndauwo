@@ -58,7 +58,7 @@ export function CategoryCard({
       </div>
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        <p className="type-badge text-ember">Safari Category</p>
+        <p className="type-badge text-gold">Safari Category</p>
 
         <h3 className="mt-2 line-clamp-2 text-[1.2rem] font-extrabold leading-[1.25] tracking-[-0.025em] text-ink">
           {category.name}
@@ -72,11 +72,11 @@ export function CategoryCard({
 
         <div className="mt-auto pt-5">
           <div className="flex items-center justify-between gap-3 border-t border-ink/10 pt-4">
-            <span className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-forest-900 transition-colors group-hover:text-ember">
+            <span className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-forest-900 transition-colors group-hover:text-pine">
               Explore Category
             </span>
 
-            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-forest-900 text-white transition-colors duration-300 group-hover:bg-ember">
+            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-forest-900 text-white transition-colors duration-300 group-hover:bg-pine">
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 strokeWidth={2.2}

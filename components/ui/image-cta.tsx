@@ -142,9 +142,9 @@ export function ImageCta({
                   <a
                     href={phoneHref(phone)}
                     data-track-label="cta_band_phone"
-                    className="flex items-center gap-2 text-[0.8125rem] font-bold text-white transition-colors hover:text-ember"
+                    className="flex items-center gap-2 text-[0.8125rem] font-bold text-white transition-colors hover:text-pine"
                   >
-                    <Phone className="h-4 w-4 text-ember" strokeWidth={1.9} aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-gold" strokeWidth={1.9} aria-hidden="true" />
                     {phone}
                   </a>
                 )}

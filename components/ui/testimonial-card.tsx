@@ -42,7 +42,7 @@ function PlatformIcon({ platform }: { platform: string }) {
       );
     case "safaribookings":
       return (
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ember text-[9px] font-bold text-white">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-pine text-[9px] font-bold text-white">
           SB
         </span>
       );
@@ -106,7 +106,7 @@ export function TestimonialCard({
             className={cn(
               "h-4 w-4",
               starIndex < testimonial.rating
-                ? "fill-ember text-ember"
+                ? "fill-ember text-gold"
                 : "fill-ink/15 text-ink/15",
             )}
           />

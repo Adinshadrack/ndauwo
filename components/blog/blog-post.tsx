@@ -178,10 +178,10 @@ export function BlogPostPage({
                 prose-h3:mt-9 prose-h3:mb-3 prose-h3:text-[1.3125rem] prose-h3:font-bold
                 prose-h3:leading-[1.25] prose-h3:tracking-[-0.015em]
                 prose-p:my-5 prose-p:text-ink-muted prose-p:leading-[1.8]
-                prose-a:font-semibold prose-a:text-clay prose-a:no-underline hover:prose-a:underline
+                prose-a:font-semibold prose-a:text-pine prose-a:no-underline hover:prose-a:underline
                 prose-strong:text-ink
                 prose-li:my-1.5 prose-li:text-ink-muted prose-li:leading-[1.75]
-                prose-blockquote:border-l-2 prose-blockquote:border-ember prose-blockquote:pl-6
+                prose-blockquote:border-l-2 prose-blockquote:border-gold prose-blockquote:pl-6
                 prose-blockquote:text-[1.25rem] prose-blockquote:font-semibold
                 prose-blockquote:leading-[1.5] prose-blockquote:text-ink prose-blockquote:not-italic
                 prose-img:my-10 prose-img:rounded-xl
@@ -224,7 +224,7 @@ export function BlogPostPage({
               <div className="mt-6 border-t border-ink/12 pt-4">
                 <p className="type-badge uppercase text-ink-soft">Filed under</p>
 
-                <p className="mt-1.5 text-[0.84375rem] font-semibold text-clay">
+                <p className="mt-1.5 text-[0.84375rem] font-semibold text-pine">
                   {post.category}
                 </p>
               </div>
@@ -269,12 +269,12 @@ export function BlogPostPage({
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex items-center justify-between gap-3 py-2.5 text-[0.8125rem] font-semibold text-ink-muted transition-colors hover:text-clay"
+                      className="group flex items-center justify-between gap-3 py-2.5 text-[0.8125rem] font-semibold text-ink-muted transition-colors hover:text-pine"
                     >
                       {link.label}
 
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 text-ink-soft transition-colors group-hover:text-clay"
+                        className="h-3.5 w-3.5 text-ink-soft transition-colors group-hover:text-pine"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
@@ -286,7 +286,7 @@ export function BlogPostPage({
 
             <Link
               href="/blog"
-              className="type-meta group mt-6 inline-flex items-center gap-2.5 uppercase text-ink-muted transition-colors hover:text-clay"
+              className="type-meta group mt-6 inline-flex items-center gap-2.5 uppercase text-ink-muted transition-colors hover:text-pine"
             >
               All stories
               <ArrowRight
@@ -308,7 +308,7 @@ export function BlogPostPage({
 
               <Link
                 href="/blog"
-                className="type-meta group mb-7 inline-flex items-center gap-2.5 uppercase text-ink-muted transition-colors hover:text-clay"
+                className="type-meta group mb-7 inline-flex items-center gap-2.5 uppercase text-ink-muted transition-colors hover:text-pine"
               >
                 View all stories
                 <ArrowRight

@@ -9,7 +9,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /*
+   * Brand orange: the mark and the photographs, not the interface.
+   * As a CTA fill it competed with the imagery on every screen and pulled
+   * the palette away from the safari greens the client specified.
+   */
   --orange: #f67a05;
+  /* Error red, and the darker cut of the logo orange. */
   --burnt-orange: #c52a0e;
 
   --black: #11110f;
@@ -27,8 +33,14 @@
   /* Deep pine used as the hero offer card surface */
   --pine: #16361f;
 
-  /* Muted gold used for eyebrows and small accent labels */
-  --gold: #c19a6b;
+  /*
+   * Antique gold: eyebrows, rules, stars, small marks. The previous value
+   * was too pale to hold its own against ivory at 11px; this reads as metal
+   * on the light canvas without turning yellow.
+   */
+  --gold: #a8873f;
+  /* Brighter cut, for gold on dark grounds and image overlays. */
+  --gold-light: #d8b46a;
 
   /* Warm surface behind the safari collection and guest review sections */
   --sand-muted: #efe5db;
@@ -37,8 +49,9 @@
   --forest-900: #1b291e;
   --forest-800: #0b3d1f;
 
-  /* Neutral tile behind the "why choose us" bento cells */
-  --tile: #e5e5e5;
+  /* Tile behind the "why choose us" bento cells: warm, not grey, so the bento
+     sits with the ivory and sand rather than against them. */
+  --tile: #ede4d6;
 
   /* Neutral stone used for inset price blocks */
   --stone: #e8e7e2;
@@ -337,13 +350,14 @@ body {
     font-weight: 600;
   }
 
+  /* The brighter cut: at 13px a mid-gold pill reads olive against ivory. */
   .pill-primary {
-    background: var(--orange);
-    color: var(--white);
+    background: var(--gold-light);
+    color: var(--pine);
   }
 
   .pill-primary:hover {
-    background: var(--burnt-orange);
+    background: #c39a4b;
   }
 
   .pill-cream {
@@ -386,9 +400,9 @@ body {
   }
 
   .pill-ember-glass {
-    border-color: rgb(246 122 5 / 0.45);
-    background: rgb(246 122 5 / 0.16);
-    color: #ffd8b0;
+    border-color: rgb(216 180 106 / 0.5);
+    background: rgb(22 54 31 / 0.35);
+    color: #f0dfbd;
   }
 
   /* ---------------------------------
@@ -415,8 +429,8 @@ body {
     width: 1.4rem;
     height: 1.4rem;
     border-radius: 9999px;
-    background: var(--orange);
-    color: var(--white);
+    background: var(--gold);
+    color: var(--pine);
   }
 
   .count-chip {
@@ -652,6 +666,7 @@ button {
   --color-ember: var(--orange);
   --color-clay: var(--burnt-orange);
   --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-pine: var(--pine);
   --color-tile: var(--tile);
   --color-stone: var(--stone);

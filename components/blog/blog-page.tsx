@@ -188,7 +188,7 @@ export function BlogPage({ posts, heroImage, ctaImage, phone }: BlogPageProps) {
                         <span
                           className={cn(
                             "text-[0.84375rem] font-semibold transition-colors",
-                            active ? "text-clay" : "text-ink group-hover:text-clay",
+                            active ? "text-pine" : "text-ink group-hover:text-pine",
                           )}
                         >
                           {category}

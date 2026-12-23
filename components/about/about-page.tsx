@@ -173,7 +173,7 @@ export function AboutPage({ settings, testimonials, gallery }: AboutPageProps) {
 
               <Link
                 href="/how-it-works"
-                className="type-meta group mt-7 inline-flex items-center gap-2.5 uppercase text-ink transition-colors hover:text-clay"
+                className="type-meta group mt-7 inline-flex items-center gap-2.5 uppercase text-ink transition-colors hover:text-pine"
               >
                 How a safari comes together
                 <ArrowRight
@@ -279,7 +279,7 @@ export function AboutPage({ settings, testimonials, gallery }: AboutPageProps) {
 
               <Link
                 href="/reviews"
-                className="type-meta group inline-flex items-center gap-2.5 pb-1 uppercase text-ink-muted transition-colors hover:text-clay"
+                className="type-meta group inline-flex items-center gap-2.5 pb-1 uppercase text-ink-muted transition-colors hover:text-pine"
               >
                 All reviews
                 <ArrowRight

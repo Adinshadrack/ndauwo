@@ -118,7 +118,7 @@ export function JourneyStrip({
                   <span
                     className={cn(
                       "type-badge absolute -translate-x-1/2 text-center",
-                      isActive ? "text-ember" : "text-ink-soft",
+                      isActive ? "text-gold" : "text-ink-soft",
                     )}
                     style={{ left, top: 0, width: 120 }}
                   >
@@ -133,14 +133,14 @@ export function JourneyStrip({
                     onClick={() => setActiveIndex(index)}
                     aria-pressed={isActive}
                     aria-label={`${dayLabel(item.day)}: ${item.title}`}
-                    className="absolute z-10 flex h-10 w-[70px] -translate-x-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+                    className="absolute z-10 flex h-10 w-[70px] -translate-x-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                     style={{ left, top: 30 }}
                   >
                     <span
                       className={cn(
                         "block rounded-full transition-all duration-300",
                         isActive
-                          ? "h-[22px] w-[22px] bg-ember shadow-[0_0_0_5px_#fff,0_0_0_6px_rgba(246,122,5,0.35)]"
+                          ? "h-[22px] w-[22px] bg-pine shadow-[0_0_0_5px_#fff,0_0_0_6px_rgba(22,54,31,0.35)]"
                           : "h-[11px] w-[11px] bg-[#d9d2c4]",
                       )}
                     />
@@ -222,7 +222,7 @@ export function JourneyStrip({
           <ol className="mt-2 divide-y divide-ink/10">
             {itinerary.map((item) => (
               <li key={`${item.day}-all-${item.title}`} className="py-4">
-                <p className="type-badge text-ember">{dayLabel(item.day)}</p>
+                <p className="type-badge text-gold">{dayLabel(item.day)}</p>
                 <p className="mt-1.5 text-[0.9375rem] font-bold text-ink">
                   {item.title}
                 </p>

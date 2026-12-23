@@ -256,7 +256,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
               viewBox="0 0 200 14"
               aria-hidden="true"
               preserveAspectRatio="none"
-              className="mt-1 h-[9px] w-[10rem] text-ember sm:w-[11.5rem]"
+              className="mt-1 h-[9px] w-[10rem] text-gold sm:w-[11.5rem]"
             >
               <path
                 d="M2 4.4C45 1.3 100 0.7 198 2.7l0 .9C120 7 60 9 2 11.4Z"
@@ -337,7 +337,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
                 type="button"
                 onClick={() => move(1)}
                 aria-label="Show next featured offer"
-                className="absolute -right-12 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_10px_30px_-8px_rgba(0,0,0,0.8)] transition-colors duration-300 hover:bg-ember hover:text-white lg:flex"
+                className="absolute -right-12 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_10px_30px_-8px_rgba(0,0,0,0.8)] transition-colors duration-300 hover:bg-pine hover:text-white lg:flex"
               >
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -392,7 +392,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
                       </div>
 
                       {discount && (
-                        <span className="shrink-0 rounded-full bg-clay px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
+                        <span className="shrink-0 rounded-full bg-pine px-2.5 py-1 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-white">
                           {discount.percentage}% off
                         </span>
                       )}
@@ -401,14 +401,14 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
 
                   {/* Discount ribbon */}
                   {active.tour.discount_tag?.trim() && (
-                    <p className="bg-clay px-5 py-2 text-[10px] font-bold uppercase leading-[1.45] tracking-[0.1em] text-white">
+                    <p className="bg-pine px-5 py-2 text-[10px] font-bold uppercase leading-[1.45] tracking-[0.1em] text-white">
                       {active.tour.discount_tag}
                     </p>
                   )}
 
                   {/* Offer details */}
                   <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                    <p className="type-badge text-ember">
+                    <p className="type-badge text-gold">
                       {active.tour.destination?.name?.trim() || "Tanzania"}
                     </p>
 
@@ -439,7 +439,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
                         </p>
                       </div>
 
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-forest-900 text-white transition-colors duration-300 group-hover/offer:bg-ember">
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-forest-900 text-white transition-colors duration-300 group-hover/offer:bg-pine">
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-300 group-hover/offer:translate-x-0.5"
                           strokeWidth={2.2}
@@ -473,7 +473,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
               {position < trustPoints.length - 1 && (
                 <Star
                   aria-hidden="true"
-                  className="hidden h-3.5 w-3.5 shrink-0 fill-current text-ember lg:block"
+                  className="hidden h-3.5 w-3.5 shrink-0 fill-current text-gold lg:block"
                   strokeWidth={0}
                 />
               )}

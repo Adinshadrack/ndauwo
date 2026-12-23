@@ -88,7 +88,7 @@ export function ContactDetails({
 
           const body = (
             <>
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ember text-white shadow-[0_10px_20px_-12px_rgba(246,122,5,0.9)]">
+              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-pine text-white shadow-[0_10px_20px_-12px_rgba(22,54,31,0.9)]">
                 <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
               </span>
 

@@ -11,10 +11,15 @@ export type CtaSize = "md" | "lg";
 export type CtaShape = "square" | "pill";
 
 const base =
-  "group inline-flex shrink-0 items-center justify-center gap-2.5 font-[family-name:var(--font-primary)] font-bold uppercase tracking-[0.14em] transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F67A05] disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex shrink-0 items-center justify-center gap-2.5 font-[family-name:var(--font-primary)] font-bold uppercase tracking-[0.14em] transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8873F] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<CtaVariant, string> = {
-  primary: "bg-ember text-white hover:bg-clay",
+  /*
+   * Gold carries the action, as it does in the client's own artwork: it holds up
+   * on a sunlit photograph and on ivory alike, where a dark green fill would
+   * disappear into the imagery. Pine stays the dark surface and hover tone.
+   */
+  primary: "bg-[#d8b46a] text-pine hover:bg-[#c39a4b]",
   outline: "border border-white/45 text-white hover:border-white hover:bg-white/10",
   cream: "bg-canvas text-forest-800 hover:bg-white",
   dark: "bg-forest-900 text-white hover:bg-forest-800",

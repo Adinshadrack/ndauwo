@@ -52,7 +52,7 @@ export function LegalDocument({
             {crossLink && (
               <Link
                 href={crossLink.href}
-                className="type-meta group mt-5 inline-flex items-center gap-2.5 border-b border-ink/20 pb-1.5 uppercase text-ink-muted transition-colors hover:border-ember hover:text-clay"
+                className="type-meta group mt-5 inline-flex items-center gap-2.5 border-b border-ink/20 pb-1.5 uppercase text-ink-muted transition-colors hover:border-gold hover:text-pine"
               >
                 {crossLink.label}
 
