@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import { getBlogPosts } from "@/lib/api/blog";
-import { getCategories } from "@/lib/api/categories";
-import { getDestinations } from "@/lib/api/destinations";
-import { getTours } from "@/lib/api/tours";
+import { apiFetch, publicEndpoint } from "@/lib/api/client";
 import { localePath } from "@/lib/seo/metadata";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-url";
+import type { BlogPost, Destination, TourCategory } from "@/types/api";
+import type { Tour } from "@/types/tour";
 
 /** Default-locale URLs are unprefixed, which is what Google should index. */
 function url(path: string): string {
@@ -25,6 +24,23 @@ function latest(...dates: (string | undefined)[]): Date | undefined {
 }
 
 /**
+ * The XML is regenerated at most every five minutes, but the CMS calls below are
+ * deliberately uncached.
+ *
+ * They previously went through the shared `getBlogPosts()`/`getTours()` helpers,
+ * which hold a five minute data-cache entry. That entry survived the route's own
+ * regeneration, so the sitemap could rebuild (serving `Age: 99`) while still
+ * listing a blog from before the latest posts were published — which is exactly
+ * how ten published articles failed to appear in it. A sitemap that lags its own
+ * regeneration is worse than useless, because it is the file search engines are
+ * told to trust for discovery.
+ *
+ * Uncached here, `revalidate` still bounds how often the whole document is built,
+ * so a crawler cannot turn each request into four API calls.
+ */
+export const revalidate = 300;
+
+/**
  * Served from the app root so it resolves at `/sitemap.xml`, the URL that
  * `robots.ts` advertises.
  *
@@ -33,10 +49,18 @@ function latest(...dates: (string | undefined)[]): Date | undefined {
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [tours, categories, destinations, posts] = await Promise.all([
-    getTours().catch(() => []),
-    getCategories().catch(() => []),
-    getDestinations().catch(() => []),
-    getBlogPosts().catch(() => []),
+    apiFetch<Tour[]>(publicEndpoint("tours"), { cache: "no-store" }).catch(
+      () => [],
+    ),
+    apiFetch<TourCategory[]>(publicEndpoint("categories"), {
+      cache: "no-store",
+    }).catch(() => []),
+    apiFetch<Destination[]>(publicEndpoint("destinations"), {
+      cache: "no-store",
+    }).catch(() => []),
+    apiFetch<BlogPost[]>(publicEndpoint("blog"), { cache: "no-store" }).catch(
+      () => [],
+    ),
   ]);
 
   const publishedTours = tours.filter((tour) => tour.is_published);
