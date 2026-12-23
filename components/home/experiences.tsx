@@ -69,7 +69,7 @@ export function Experiences() {
                   </span>
 
                   <Icon
-                    className="h-[18px] w-[18px] text-black/35 transition-colors duration-300 group-hover:text-[#C52A0E]"
+                    className="h-[18px] w-[18px] text-black/35 transition-colors duration-300 group-hover:text-forest-800"
                     strokeWidth={1.25}
                   />
                 </div>
@@ -83,7 +83,7 @@ export function Experiences() {
                   {experience.text}
                 </p>
 
-                <div className="mt-8 h-px w-8 bg-black/20 transition-all duration-500 group-hover:w-14 group-hover:bg-[#F67A05]" />
+                <div className="mt-8 h-px w-8 bg-black/20 transition-all duration-500 group-hover:w-14 group-hover:bg-gold" />
               </article>
             );
           })}

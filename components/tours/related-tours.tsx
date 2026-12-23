@@ -1,3 +1,5 @@
+import { Map as MapIcon } from "lucide-react";
+
 import { TourCard } from "@/components/tours/tour-card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -27,6 +29,7 @@ export function RelatedTours({ tours, className }: RelatedToursProps) {
             href="/tours"
             className="pill pill-outline h-10 px-4 text-[12.5px]"
           >
+            <MapIcon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
             View all safaris
           </Link>
         </div>

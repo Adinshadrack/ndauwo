@@ -321,7 +321,7 @@ export function SearchDialog({
                             )}
                           </div>
                           <div>
-                            <h4 className="text-[15px] font-bold uppercase tracking-wide text-[#1A402A] group-hover:text-[#F67A05] font-[family-name:var(--font-primary)]">
+                            <h4 className="text-[15px] font-bold uppercase tracking-wide text-[#1A402A] group-hover:text-pine font-[family-name:var(--font-primary)]">
                               {tour.name}
                             </h4>
                             <p className="mt-1 text-xs text-gray-500 font-[family-name:var(--font-primary)]">
@@ -359,7 +359,7 @@ export function SearchDialog({
                             )}
                           </div>
                           <div>
-                            <h4 className="text-[15px] font-bold uppercase tracking-wide text-[#1A402A] group-hover:text-[#F67A05] font-[family-name:var(--font-primary)]">
+                            <h4 className="text-[15px] font-bold uppercase tracking-wide text-[#1A402A] group-hover:text-pine font-[family-name:var(--font-primary)]">
                               {dest.name}
                             </h4>
                             <p className="mt-1 text-xs text-gray-500 font-[family-name:var(--font-primary)]">

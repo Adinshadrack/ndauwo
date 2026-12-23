@@ -1,5 +1,6 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { emailHref, phoneHref } from "@/lib/constants/contact";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ interface ContactRow {
 const icons = {
   phone: Phone,
   mail: Mail,
-  chat: MessageCircle,
+  chat: WhatsAppIcon,
   pin: MapPin,
 } as const;
 

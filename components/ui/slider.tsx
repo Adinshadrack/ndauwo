@@ -32,7 +32,7 @@ function Slider({
     >
       <SliderPrimitive.Control className="relative flex h-5 w-full items-center">
         <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-gray-200">
-          <SliderPrimitive.Indicator className="absolute h-full bg-[#F67A05]" />
+          <SliderPrimitive.Indicator className="absolute h-full bg-pine" />
         </SliderPrimitive.Track>
         {value.map((_, index) => (
           <SliderPrimitive.Thumb
@@ -42,7 +42,7 @@ function Slider({
               thumbIndex === 0 ? "Minimum price in USD" : "Maximum price in USD"
             }
             getAriaValueText={(formattedValue) => formattedValue + " US dollars"}
-            className="absolute block size-4 rounded-full border-2 border-[#F67A05] bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#F67A05] focus-visible:ring-offset-2"
+            className="absolute block size-4 rounded-full border-2 border-gold bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#F67A05] focus-visible:ring-offset-2"
           />
         ))}
       </SliderPrimitive.Control>

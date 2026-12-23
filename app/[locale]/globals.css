@@ -526,8 +526,8 @@ button {
 }
 
 ::selection {
-  background: var(--orange);
-  color: var(--white);
+  background: var(--gold);
+  color: var(--pine);
 }
 
 /* ---------------------------------
@@ -586,7 +586,7 @@ button {
 ---------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { motion } from "motion/react";
+import { LayoutGrid, Map as MapIcon } from "lucide-react";
 
 import { CategoryCard } from "@/components/categories/category-card";
 import { TourCard } from "@/components/tours/tour-card";
@@ -174,12 +175,35 @@ export function FeaturedTours({ categories, tours }: FeaturedToursProps) {
           transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
           className="mt-9 flex flex-wrap gap-4"
         >
-          <CtaLink href="/tours" size="lg" arrow={false}>
+          <CtaLink
+            href="/tours"
+            size="lg"
+            arrow={false}
+            icon={
+              <MapIcon
+                className="h-[18px] w-[18px]"
+                strokeWidth={1.7}
+                aria-hidden="true"
+              />
+            }
+          >
             View all safaris
           </CtaLink>
 
           {categoryLinks.length > 0 && (
-            <CtaLink href="/categories" variant="dark" size="lg" arrow={false}>
+            <CtaLink
+              href="/categories"
+              variant="dark"
+              size="lg"
+              arrow={false}
+              icon={
+                <LayoutGrid
+                  className="h-[18px] w-[18px]"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
+              }
+            >
               All categories
             </CtaLink>
           )}

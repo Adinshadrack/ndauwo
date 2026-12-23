@@ -8,7 +8,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const inputClassName =
-  "h-10 w-full border border-transparent bg-white px-3 font-[family-name:var(--font-secondary)] text-[13px] text-[#11110F] outline-none transition-colors placeholder:text-[#8A8780] focus:border-[#F67A05] aria-invalid:border-[#C52A0E]";
+  "h-10 w-full border border-transparent bg-white px-3 font-[family-name:var(--font-secondary)] text-[13px] text-[#11110F] outline-none transition-colors placeholder:text-[#8A8780] focus:border-gold aria-invalid:border-[#C52A0E]";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -107,10 +107,12 @@ export function NewsletterForm() {
           className={inputClassName}
         />
 
+        {/* Gold, not pine: this button sits on the pine footer, where a pine
+            fill would have no edge at all. */}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group flex h-10 shrink-0 items-center justify-center gap-1.5 bg-[#F67A05] px-4 font-[family-name:var(--font-primary)] text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#C52A0E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F67A05] disabled:cursor-not-allowed disabled:opacity-70"
+          className="group flex h-10 shrink-0 items-center justify-center gap-1.5 bg-[#d8b46a] px-4 font-[family-name:var(--font-primary)] text-[10px] font-bold uppercase tracking-[0.14em] text-pine transition-colors hover:bg-[#c39a4b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8b46a] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? (
             <>

@@ -3,7 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Clock, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Compass, Star } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { CtaLink } from "@/components/ui/cta";
@@ -288,6 +288,13 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
               variant="outline"
               size="lg"
               className="w-full sm:w-auto"
+              icon={
+                <Compass
+                  className="h-[18px] w-[18px]"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
+              }
               analytics={{ event: "contact_cta_click", label: "hero_secondary" }}
             >
               Explore Safaris

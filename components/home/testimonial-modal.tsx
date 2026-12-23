@@ -28,7 +28,7 @@ const PlatformIcon = ({ platform }: { platform: string }) => {
       );
     case "safaribookings":
       return (
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F67A05] text-white">
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-pine text-white">
           <span className="text-[12px] font-bold">SB</span>
         </div>
       );
@@ -107,7 +107,7 @@ export function TestimonialModal({ testimonial, onClose }: TestimonialModalProps
                   <Star
                     key={i}
                     className={`h-6 w-6 ${
-                      i < testimonial.rating ? "fill-[#F67A05] text-[#F67A05]" : "fill-gray-200 text-gray-200"
+                      i < testimonial.rating ? "fill-gold-light text-gold-light" : "fill-gray-200 text-gray-200"
                     }`}
                   />
                 ))}

@@ -143,7 +143,7 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="text-[1.75rem] font-semibold tracking-tight text-[#11110F] transition-colors hover:text-[#F67A05]"
+                  className="text-[1.75rem] font-semibold tracking-tight text-[#11110F] transition-colors hover:text-pine"
                 >
                   {item.label}
                 </Link>
@@ -186,7 +186,7 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                   onClick={() => setOpen(false)}
                   data-track="contact_cta_click"
                   data-track-label="mobile_menu_enquire"
-                  className="flex h-12 flex-[2] items-center justify-center rounded-md bg-[#F67A05] text-[13px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C52A0E]"
+                  className="flex h-12 flex-[2] items-center justify-center rounded-md bg-pine text-[13px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-pine"
                 >
                   Enquire
                 </Link>
@@ -200,7 +200,7 @@ export function MobileNav({ settings, onSearchClick }: MobileNavProps) {
                 data-track-label="mobile_menu_phone"
                 className="mt-2 flex h-11 items-center justify-center gap-2 rounded-md border border-gray-300 text-[13px] font-semibold text-[#11110F] font-[family-name:var(--font-secondary)]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#F67A05]" strokeWidth={2} aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 text-gold" strokeWidth={2} aria-hidden="true" />
                 {settings.phone || CONTACT_FALLBACK.phoneDisplay}
               </a>
             </div>

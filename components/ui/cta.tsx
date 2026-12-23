@@ -107,6 +107,12 @@ function CtaArrow() {
 interface CtaLinkProps extends CtaClassNameOptions {
   href: string;
   children: ReactNode;
+  /**
+   * Icon set before the label, for CTAs whose verb implies a thing —
+   * binoculars for destinations, a compass for safaris. It inherits the
+   * button's colour, so it needs no styling of its own.
+   */
+  icon?: ReactNode;
   arrow?: boolean;
   target?: string;
   rel?: string;
@@ -121,6 +127,7 @@ export function CtaLink({
   size = "md",
   shape = "square",
   className,
+  icon,
   arrow = true,
   target,
   rel,
@@ -140,6 +147,7 @@ export function CtaLink({
         className={classes}
         {...tracking}
       >
+        {icon}
         {children}
         {arrow && <CtaArrow />}
       </a>
@@ -148,6 +156,7 @@ export function CtaLink({
 
   return (
     <Link href={href} aria-label={ariaLabel} className={classes} {...tracking}>
+      {icon}
       {children}
       {arrow && <CtaArrow />}
     </Link>

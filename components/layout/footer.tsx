@@ -26,7 +26,7 @@ const columnHeadingClassName =
   "text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45";
 
 const columnLinkClassName =
-  "w-max text-[12.5px] leading-relaxed text-white/75 transition-colors hover:text-[#F67A05]";
+  "w-max text-[12.5px] leading-relaxed text-white/75 transition-colors hover:text-gold-light";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -82,7 +82,7 @@ export function Footer({ settings }: FooterProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="flex h-7 w-7 items-center justify-center border border-white/25 text-white/70 transition-colors hover:border-[#F67A05] hover:bg-[#F67A05] hover:text-white"
+                        className="flex h-7 w-7 items-center justify-center border border-white/25 text-white/70 transition-colors hover:border-gold hover:bg-pine hover:text-white"
                       >
                         <Icon className="h-3 w-3" aria-hidden="true" />
                       </a>
@@ -109,7 +109,7 @@ export function Footer({ settings }: FooterProps) {
 
             {/* Newsletter */}
             <div className="flex flex-col items-center border-t border-white/12 pt-9 text-center md:border-t-0 md:pt-0 lg:border-l lg:border-t-0 lg:px-12">
-              <h2 className="font-[family-name:var(--font-accent)] text-[1.85rem] leading-none text-[#F67A05]">
+              <h2 className="font-[family-name:var(--font-accent)] text-[1.85rem] leading-none text-gold">
                 Get Updates
               </h2>
               <p className="mt-3 max-w-[18rem] text-[11.5px] leading-[1.75] text-white/60">
@@ -139,7 +139,7 @@ export function Footer({ settings }: FooterProps) {
                   {settings.phone && (
                     <a
                       href={`tel:${phoneDial}`}
-                      className="w-max transition-colors hover:text-[#F67A05]"
+                      className="w-max transition-colors hover:text-gold-light"
                     >
                       {settings.phone}
                     </a>
@@ -154,7 +154,7 @@ export function Footer({ settings }: FooterProps) {
                   {settings.email && (
                     <a
                       href={`mailto:${settings.email}`}
-                      className="w-max break-all transition-colors hover:text-[#F67A05]"
+                      className="w-max break-all transition-colors hover:text-gold-light"
                     >
                       {settings.email}
                     </a>
@@ -178,7 +178,7 @@ export function Footer({ settings }: FooterProps) {
                     href="/"
                     className="text-xl font-bold tracking-tight text-white"
                   >
-                    NDAUWO<span className="text-[#F67A05]">.</span>
+                    NDAUWO<span className="text-gold">.</span>
                   </Link>
                 )}
               </div>

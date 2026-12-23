@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 
 import { CtaLink } from "@/components/ui/cta";
 import {
@@ -98,11 +98,7 @@ export function TourPlanCard({
             data-track-label="tour_plan_card_whatsapp"
             className="pill pill-cream h-[46px] w-full text-[13px]"
           >
-            <MessageCircle
-              className="h-4 w-4"
-              strokeWidth={1.9}
-              aria-hidden="true"
-            />
+            <WhatsAppIcon className="h-[17px] w-[17px]" />
             WhatsApp us
           </a>
         )}

@@ -59,7 +59,7 @@ const GoogleIcon = ({ className }: { className?: string }) => (
 
 const StarRating = ({ rating }: { rating: number }) => {
   return (
-    <div className="flex items-center gap-0.5 text-[#F67A05]">
+    <div className="flex items-center gap-0.5 text-gold">
       {[1, 2, 3, 4, 5].map((star) => (
         <svg
           key={star}
@@ -121,17 +121,17 @@ export function Header({
             <a
               href={phoneHref(settings.phone)}
               data-track-label="header_topbar_phone"
-              className="flex items-center gap-2 hover:text-[#F67A05] transition-colors"
+              className="flex items-center gap-2 hover:text-pine transition-colors"
             >
-              <Phone className="h-3 w-3 text-[#F67A05] lg:h-3.5 lg:w-3.5" strokeWidth={2} />
+              <Phone className="h-3 w-3 text-gold lg:h-3.5 lg:w-3.5" strokeWidth={2} />
               <span>{settings.phone || CONTACT_FALLBACK.phoneDisplay}</span>
             </a>
             <a
               href={emailHref(settings.email)}
               data-track-label="header_topbar_email"
-              className="hidden items-center gap-2 hover:text-[#F67A05] transition-colors sm:flex"
+              className="hidden items-center gap-2 hover:text-pine transition-colors sm:flex"
             >
-              <Mail className="h-3.5 w-3.5 text-[#F67A05]" strokeWidth={2} />
+              <Mail className="h-3.5 w-3.5 text-gold" strokeWidth={2} />
               <span>{settings.email || CONTACT_FALLBACK.email}</span>
             </a>
           </div>
@@ -189,7 +189,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-5 w-5 items-center justify-center rounded border border-[#F67A05] text-[#F67A05] hover:bg-[#F67A05] hover:text-white transition-colors lg:h-6 lg:w-6"
+                  className="flex h-5 w-5 items-center justify-center rounded border border-gold text-gold hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
                 >
                   <FaInstagram className="h-3 w-3" />
                 </a>
@@ -200,7 +200,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-5 w-5 items-center justify-center rounded border border-[#F67A05] text-[#F67A05] hover:bg-[#F67A05] hover:text-white transition-colors lg:h-6 lg:w-6"
+                  className="flex h-5 w-5 items-center justify-center rounded border border-gold text-gold hover:bg-pine hover:text-white transition-colors lg:h-6 lg:w-6"
                 >
                   <FaFacebookF className="h-3 w-3" />
                 </a>
@@ -233,7 +233,7 @@ export function Header({
                 />
               ) : (
                 <div className="flex flex-col items-center leading-none">
-                  <span className="text-[1.4rem] font-bold tracking-tight text-[#C52A0E]">
+                  <span className="text-[1.4rem] font-bold tracking-tight text-gold">
                     NDAUWO
                   </span>
                   <span className="text-[0.55rem] font-semibold tracking-[0.2em] text-gray-500 uppercase">
@@ -308,7 +308,7 @@ export function Header({
               href="/contact"
               data-track="contact_cta_click"
               data-track-label="header_mobile_enquire"
-              className="ml-auto inline-flex h-10 flex-none items-center justify-center rounded-[4px] bg-[#F67A05] px-4 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C52A0E] lg:hidden"
+              className="ml-auto inline-flex h-10 flex-none items-center justify-center rounded-[4px] bg-pine px-4 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-pine lg:hidden"
             >
               Enquire
             </Link>

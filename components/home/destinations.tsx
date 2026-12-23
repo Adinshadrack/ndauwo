@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { motion } from "motion/react";
+import { Binoculars } from "lucide-react";
 
 import { CtaLink } from "@/components/ui/cta";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -79,7 +80,19 @@ export function Destinations({ destinations, tours }: DestinationsProps) {
           transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
           className="mt-12 flex justify-center"
         >
-          <CtaLink href="/destinations" variant="cream" size="lg" arrow={false}>
+          <CtaLink
+            href="/destinations"
+            variant="cream"
+            size="lg"
+            arrow={false}
+            icon={
+              <Binoculars
+                className="h-[18px] w-[18px]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            }
+          >
             Explore Destinations
           </CtaLink>
         </motion.div>

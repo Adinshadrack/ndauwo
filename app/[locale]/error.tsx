@@ -16,7 +16,7 @@ export default function Error({
   return (
     <main className="flex min-h-[80vh] items-center justify-center bg-[#FCFAF4] px-6">
       <div className="max-w-xl text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F67A05]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">
           Something went wrong
         </p>
 
@@ -31,7 +31,7 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="mt-8 rounded-full bg-[#080808] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#F67A05]"
+          className="mt-8 rounded-full bg-[#080808] px-7 py-4 text-sm font-bold text-white transition hover:bg-pine"
         >
           Try Again
         </button>
