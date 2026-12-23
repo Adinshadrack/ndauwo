@@ -140,7 +140,7 @@ export function JourneyStrip({
                       className={cn(
                         "block rounded-full transition-all duration-300",
                         isActive
-                          ? "h-[22px] w-[22px] bg-pine shadow-[0_0_0_5px_#fff,0_0_0_6px_rgba(22,54,31,0.35)]"
+                          ? "h-[22px] w-[22px] bg-ember shadow-[0_0_0_5px_#fff,0_0_0_6px_rgba(246,122,5,0.35)]"
                           : "h-[11px] w-[11px] bg-[#d9d2c4]",
                       )}
                     />

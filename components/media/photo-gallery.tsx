@@ -157,7 +157,7 @@ export function PhotoGallery({
       onClick={() => setOpenIndex(0)}
       className="flex w-full flex-col items-center justify-center gap-2.5 rounded-xl bg-sand-muted px-2 text-ink ring-1 ring-inset ring-ink/10 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
     >
-      <Expand className="h-4 w-4 text-pine" strokeWidth={1.8} aria-hidden="true" />
+      <Expand className="h-4 w-4 text-ember" strokeWidth={1.8} aria-hidden="true" />
       <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.1em] text-center lg:text-[11px]">
         Open gallery
       </span>

@@ -53,7 +53,7 @@ export function DesktopNav({
           <span>Home</span>
         </Link>
         {/* Active Line */}
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname === "/" ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname === "/" ? "w-full" : "w-0 group-hover:w-full"}`} />
       </div>
 
       {/* 2. DESTINATIONS (Mega Menu) */}
@@ -67,7 +67,7 @@ export function DesktopNav({
           <span>Destinations</span>
           <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-[#0B3D1F] transition-transform group-hover:rotate-180" />
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname.startsWith("/destinations") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname.startsWith("/destinations") ? "w-full" : "w-0 group-hover:w-full"}`} />
 
         {/* MEGA MENU DROPDOWN — anchored to the viewport, not the trigger:
             a 900px panel centred under the second nav item would run off the
@@ -148,7 +148,7 @@ export function DesktopNav({
           <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-[#0B3D1F] transition-transform group-hover:rotate-180" />
         </Link>
         <span
-          className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${
+          className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${
             pathname.startsWith("/tours") || pathname.startsWith("/categories")
               ? "w-full"
               : "w-0 group-hover:w-full"
@@ -238,7 +238,7 @@ export function DesktopNav({
         <Link href="/gallery" className={`flex items-center gap-1 py-6 text-[14px] font-semibold transition-colors ${pathname.startsWith("/gallery") ? "text-[#0B3D1F]" : "text-[#11110F] hover:text-[#0B3D1F]"}`}>
           <span>Gallery</span>
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname.startsWith("/gallery") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname.startsWith("/gallery") ? "w-full" : "w-0 group-hover:w-full"}`} />
       </div>
 
       {/* 5. BLOG */}
@@ -246,7 +246,7 @@ export function DesktopNav({
         <Link href="/blog" className={`flex items-center gap-1 py-6 text-[14px] font-semibold transition-colors ${pathname.startsWith("/blog") ? "text-[#0B3D1F]" : "text-[#11110F] hover:text-[#0B3D1F]"}`}>
           <span>Blog</span>
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname.startsWith("/blog") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname.startsWith("/blog") ? "w-full" : "w-0 group-hover:w-full"}`} />
       </div>
 
       {/* 6. ABOUT US */}
@@ -254,7 +254,7 @@ export function DesktopNav({
         <Link href="/about" className={`flex items-center gap-1 py-6 text-[14px] font-semibold transition-colors ${pathname.startsWith("/about") ? "text-[#0B3D1F]" : "text-[#11110F] hover:text-[#0B3D1F]"}`}>
           <span>About us</span>
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname.startsWith("/about") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname.startsWith("/about") ? "w-full" : "w-0 group-hover:w-full"}`} />
       </div>
 
       {/* 7. HOW IT WORKS */}
@@ -262,7 +262,7 @@ export function DesktopNav({
         <Link href="/how-it-works" className={`flex items-center gap-1 py-6 text-[14px] font-semibold transition-colors ${pathname.startsWith("/how-it-works") ? "text-[#0B3D1F]" : "text-[#11110F] hover:text-[#0B3D1F]"}`}>
           <span>How it works</span>
         </Link>
-        <span className={`absolute bottom-4 left-0 h-[2px] bg-pine transition-all duration-300 ${pathname.startsWith("/how-it-works") ? "w-full" : "w-0 group-hover:w-full"}`} />
+        <span className={`absolute bottom-4 left-0 h-[2px] bg-ember transition-all duration-300 ${pathname.startsWith("/how-it-works") ? "w-full" : "w-0 group-hover:w-full"}`} />
       </div>
     </nav>
   );

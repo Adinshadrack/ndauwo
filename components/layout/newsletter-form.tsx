@@ -112,7 +112,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group flex h-10 shrink-0 items-center justify-center gap-1.5 bg-[#d8b46a] px-4 font-[family-name:var(--font-primary)] text-[10px] font-bold uppercase tracking-[0.14em] text-pine transition-colors hover:bg-[#c39a4b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8b46a] disabled:cursor-not-allowed disabled:opacity-70"
+          className="group flex h-10 shrink-0 items-center justify-center gap-1.5 bg-ember px-4 font-[family-name:var(--font-primary)] text-[10px] font-bold uppercase tracking-[0.14em] text-pine transition-colors hover:bg-clay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F67A05] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? (
             <>

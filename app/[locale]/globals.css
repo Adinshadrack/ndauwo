@@ -429,7 +429,7 @@ body {
     width: 1.4rem;
     height: 1.4rem;
     border-radius: 9999px;
-    background: var(--gold);
+    background: var(--orange);
     color: var(--pine);
   }
 
@@ -586,7 +586,7 @@ button {
 ---------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 

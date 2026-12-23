@@ -109,7 +109,7 @@ export function Footer({ settings }: FooterProps) {
 
             {/* Newsletter */}
             <div className="flex flex-col items-center border-t border-white/12 pt-9 text-center md:border-t-0 md:pt-0 lg:border-l lg:border-t-0 lg:px-12">
-              <h2 className="font-[family-name:var(--font-accent)] text-[1.85rem] leading-none text-gold">
+              <h2 className="font-[family-name:var(--font-accent)] text-[1.85rem] leading-none text-ember">
                 Get Updates
               </h2>
               <p className="mt-3 max-w-[18rem] text-[11.5px] leading-[1.75] text-white/60">

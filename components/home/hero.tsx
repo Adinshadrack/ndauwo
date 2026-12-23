@@ -256,7 +256,7 @@ export function Hero({ settings, tours, review = null }: HeroProps) {
               viewBox="0 0 200 14"
               aria-hidden="true"
               preserveAspectRatio="none"
-              className="mt-1 h-[9px] w-[10rem] text-gold sm:w-[11.5rem]"
+              className="mt-1 h-[9px] w-[10rem] text-ember sm:w-[11.5rem]"
             >
               <path
                 d="M2 4.4C45 1.3 100 0.7 198 2.7l0 .9C120 7 60 9 2 11.4Z"

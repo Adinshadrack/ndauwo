@@ -21,7 +21,7 @@ export function ReadingProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: reduce ? scrollYProgress : smooth }}
-      className="pointer-events-none fixed inset-x-0 top-[88px] z-40 h-[3px] origin-left bg-pine sm:top-[100px] lg:top-[114px]"
+      className="pointer-events-none fixed inset-x-0 top-[88px] z-40 h-[3px] origin-left bg-ember sm:top-[100px] lg:top-[114px]"
     />
   );
 }
