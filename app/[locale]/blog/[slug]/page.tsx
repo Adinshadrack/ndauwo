@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getBlogPost, getBlogPosts } from "@/lib/api/blog";
 import { getCategories } from "@/lib/api/categories";
 import { getSiteSettings } from "@/lib/api/settings";
+import { isApiNotFound } from "@/lib/api/client";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
@@ -31,6 +32,7 @@ export async function generateMetadata({
 
   try {
     const post = await getBlogPost(slug);
+    if (!post.is_published) notFound();
 
     return buildPageMetadata({
       locale,
@@ -49,8 +51,9 @@ export async function generateMetadata({
       publishedTime: post.published_at || post.created_at,
       modifiedTime: post.updated_at,
     });
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
 }
 
@@ -63,9 +66,12 @@ export default async function BlogDetailPage({
 
   try {
     post = await getBlogPost(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
+
+  if (!post || !post.is_published) notFound();
 
   const [posts, settings, categories] = await Promise.all([
     getBlogPosts(),

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getCategories, getCategory } from "@/lib/api/categories";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTours } from "@/lib/api/tours";
+import { isApiNotFound } from "@/lib/api/client";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
@@ -31,6 +32,7 @@ export async function generateMetadata({
 
   try {
     const category = await getCategory(slug);
+    if (!category.is_published) notFound();
     const packageCount = category.tours?.length || category.tour_count || 0;
 
     return buildPageMetadata({
@@ -59,8 +61,9 @@ export async function generateMetadata({
         "safari prices Tanzania",
       ],
     });
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
 }
 
@@ -73,11 +76,12 @@ export default async function CategoryDetailPage({
 
   try {
     category = await getCategory(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
 
-  if (!category) {
+  if (!category || !category.is_published) {
     notFound();
   }
 

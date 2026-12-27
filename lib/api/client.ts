@@ -22,6 +22,11 @@ export class ApiError extends Error {
   }
 }
 
+/** Only a real public API 404 means that a content route does not exist. */
+export function isApiNotFound(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 404;
+}
+
 export async function apiFetch<T>(
   endpoint: string,
   options: ApiOptions = {},

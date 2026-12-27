@@ -23,6 +23,7 @@ import {
 } from "@/lib/format";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTour, getTours } from "@/lib/api/tours";
+import { isApiNotFound } from "@/lib/api/client";
 import {
   ARUSHA_ORIGIN,
   coordinatesForPlace,
@@ -65,10 +66,12 @@ export async function generateMetadata({
 
   try {
     tour = await getTour(slug);
-  } catch {
-    // A missing safari should be a real 404, not a 200 carrying fallback metadata.
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
+
+  if (!tour.is_published) notFound();
 
   const duration = tourDuration(tour);
   const price =
@@ -123,11 +126,12 @@ export default async function TourDetailsPage({
 
   try {
     tour = await getTour(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
 
-  if (!tour) {
+  if (!tour || !tour.is_published) {
     notFound();
   }
 

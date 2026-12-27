@@ -9,6 +9,7 @@ import {
 } from "@/lib/api/destinations";
 import { getSiteSettings } from "@/lib/api/settings";
 import { getTours } from "@/lib/api/tours";
+import { isApiNotFound } from "@/lib/api/client";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
@@ -36,9 +37,12 @@ export async function generateMetadata({
 
   try {
     destination = await getDestination(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
+
+  if (!destination.is_published) notFound();
 
   const tours = await getTours().catch(() => []);
   const programmeCount = tours.filter(
@@ -81,9 +85,12 @@ export default async function DestinationDetailPage({
 
   try {
     destination = await getDestination(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isApiNotFound(error)) notFound();
+    throw error;
   }
+
+  if (!destination || !destination.is_published) notFound();
 
   const [tours, settings] = await Promise.all([getTours(), getSiteSettings()]);
 

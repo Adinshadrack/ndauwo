@@ -13,6 +13,7 @@ import { RelatedLinks } from "@/components/seo/related-links";
 import { CtaLink } from "@/components/ui/cta";
 import { ImageCta } from "@/components/ui/image-cta";
 import { PhotoHero } from "@/components/ui/photo-hero";
+import { SITE_URL } from "@/lib/site-url";
 import type { BlogPost } from "@/types/api";
 
 /** Words per minute used by most long-form desks. */
@@ -117,7 +118,7 @@ export function BlogPostPage({
     `${minutes} min read`,
   ].filter((item): item is string => Boolean(item));
 
-  const shareUrl = `https://ndauwosafaris.com/blog/${post.slug}`;
+  const shareUrl = `${SITE_URL}/blog/${post.slug}`;
 
   const shareLinks = [
     {

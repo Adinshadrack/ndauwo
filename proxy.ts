@@ -34,10 +34,10 @@ export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   /*
-   * 1. Untranslated locale prefixes, including the default locale's own prefix
-   *    (`/en`, `/en/...`). next-intl answered `/en/about` with a 307 and `/en/`
-   *    with a chain of 308 → 307 → `/`; handling it here makes it one permanent
-   *    hop to the URL that is actually canonical.
+   * 1. Untranslated non-default locale prefixes. The default locale is left to
+   *    next-intl: it also uses `/en/...` internally while rewriting as-needed
+   *    English URLs, and redirecting that internal path here sent `/about` back
+   *    to itself with a 308.
    */
   const localePrefix = pathname.match(
     new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`),
@@ -47,7 +47,14 @@ export default function proxy(request: NextRequest) {
     const locale = localePrefix[1];
     const rest = pathname.slice(localePrefix[0].length) || "/";
 
-    if (locale === routing.defaultLocale || !translated.includes(locale)) {
+    if (locale === routing.defaultLocale) {
+      // next-intl internally rewrites unprefixed English URLs to `/en/...`.
+      // Pass that internal path through without running locale detection again.
+      // Explicit `/en/...` requests still carry the canonical on their page.
+      return NextResponse.next();
+    }
+
+    if (!translated.includes(locale)) {
       return redirect(request, rest === "" ? "/" : rest);
     }
   }
